@@ -1,0 +1,14 @@
+{
+  "name": "minh-an-wedding",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test slide-navigation.test.js transition-runtime.test.js depth-gallery.test.js album-library.test.js"
+  },
+  "dependencies": {
+    "sharp": "0.35.5",
+    "three": "0.183.0"
+  }
+}
