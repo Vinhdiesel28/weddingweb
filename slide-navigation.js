@@ -24,7 +24,7 @@ export class Gesture {
     this.distance = distance;
     const direction = Math.sign(distance);
     this.target = Math.max(0, Math.min(this.count - 1, this.index + direction));
-    this.progress = this.target === this.index ? 0 : Math.min(.92, Math.abs(distance) / this.threshold * .72);
+    this.progress = this.target === this.index ? 0 : Math.min(.94, Math.abs(distance) / this.threshold * .78);
     return { target: this.target, progress: this.progress, direction };
   }
   release() { return Math.abs(this.distance) >= this.threshold && this.target !== this.index ? this.target : this.index; }

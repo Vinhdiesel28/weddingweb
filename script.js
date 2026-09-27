@@ -142,7 +142,7 @@ function settle(target, focus = false) {
   const commit = target !== index;
   const direction = Math.sign(candidate - index);
   let previousTime = performance.now(), elapsed = 0, speed = 1;
-  const duration = motionPreference.matches ? 0 : commit ? Math.max(240, 600 * (1 - start)) : 260;
+  const duration = motionPreference.matches ? 0 : commit ? Math.max(220, 500 * (1 - start)) : 220;
   function tick(now) {
     const dt = Math.min(48, now - previousTime); previousTime = now;
     // A fresh queued gesture gently accelerates the landing instead of snapping
@@ -222,7 +222,7 @@ function begin(event) {
     traceSwipe("Không nhận: intro/hộp thoại/ô nhập liệu"); return;
   }
   // Keep an independent gesture while an earlier transition finishes.
-  const model = new Gesture(slides.length, Math.max(150, Math.min(240, innerHeight * .26)));
+  const model = new Gesture(slides.length, Math.max(110, Math.min(180, innerHeight * .2)));
   model.reset(busy ? settlingTarget : index);
   clearTimeout(wheelTimer);
 
