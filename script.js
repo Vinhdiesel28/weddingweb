@@ -366,7 +366,7 @@ const albumLoaded = (async () => {
       } catch {}
     }
     if (!library) return;
-    photos = library;
+    photos = library.slice(0, 5);
     document.querySelectorAll('.album-mosaic [data-photo]').forEach((button, i) => {
       button.hidden = !photos.length;
       if (!photos.length) return;
