@@ -356,10 +356,16 @@ if (opened && !new URLSearchParams(location.search).has("intro")) revealPage(); 
 let photos = [...document.querySelectorAll("[data-photo] img")];
 const albumLoaded = (async () => {
   try {
-    const response = await fetch('/api/album', {cache:'no-store'});
-    if (!response.ok) return;
-    const library = await response.json();
-    if (!Array.isArray(library)) return;
+    let library = null;
+    for (const source of ['/api/album', 'album/manifest.json']) {
+      try {
+        const response = await fetch(source, {cache:'no-store'});
+        if (!response.ok) continue;
+        const candidate = await response.json();
+        if (Array.isArray(candidate)) { library = candidate; break; }
+      } catch {}
+    }
+    if (!library) return;
     photos = library;
     document.querySelectorAll('.album-mosaic [data-photo]').forEach((button, i) => {
       button.hidden = !photos.length;
@@ -367,7 +373,7 @@ const albumLoaded = (async () => {
       const n = i % photos.length, photo = photos[n];
       button.dataset.photo = String(n);
       button.setAttribute('aria-label', 'Xem ảnh: ' + photo.alt);
-      const img = button.querySelector('img'); img.src = photo.thumb; img.alt = photo.alt;
+      const img = button.querySelector('img'); img.src = photo.thumb || photo.src; img.alt = photo.alt;
     });
     const openButton = $('.album-view-hint');
     openButton.disabled = !photos.length;
