@@ -260,6 +260,7 @@ img { display:block; max-width:100%; }
 .album-view-hint:hover { background:#fff2d51f; }
 .album-view-hint:focus-visible { outline:2px solid #fff2d5; outline-offset:4px; }
 .album-mosaic { min-width:0; min-height:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); gap:clamp(10px,1.3vw,20px); }
+.album-mosaic .memory-stamp:nth-child(n+6) { grid-area:auto; min-height:120px; }
 .memory-stamp { display:block; min-width:0; min-height:0; width:100%; height:100%; padding:3px; border:1px solid #fff2d5b3; background:transparent; overflow:hidden; border-radius:0; }
 .memory-stamp img { width:100%; height:100%; object-fit:cover; pointer-events:none; }
 .memory-stamp[hidden] { display:none; }
