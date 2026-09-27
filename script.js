@@ -391,16 +391,17 @@ document.querySelectorAll("[data-photo]").forEach(button => button.addEventListe
   showPhoto(+button.dataset.photo); photoDialog.showModal();
   const session = ++photoSession;
   try {
-    const { createDepthGallery } = await import('./depth-gallery.js?v=2');
+    const { createDepthGallery } = await import('./depth-gallery.js?v=3');
     if (session !== photoSession || !photoDialog.open) return;
     depthViewer = createDepthGallery(photoDialog, photos, photoIndex, showPhoto);
   } catch (error) {
     // The ordinary image viewer stays usable if WebGL or the module is unavailable.
+    photoDialog.classList.add('depth-fallback');
     console.warn('Depth viewer unavailable; using the photo viewer.', error);
   }
 }));
 photoDialog.addEventListener('close', () => {
-  photoSession++; depthViewer?.dispose(); depthViewer = null;
+  photoSession++; depthViewer?.dispose(); depthViewer = null; photoDialog.classList.remove('depth-fallback');
 });
 $("#previousPhoto").addEventListener("click", () => depthViewer?.alive ? depthViewer.go(-1) : showPhoto(photoIndex - 1));
 $("#nextPhoto").addEventListener("click", () => depthViewer?.alive ? depthViewer.go(1) : showPhoto(photoIndex + 1));

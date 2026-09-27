@@ -382,6 +382,9 @@ dialog.lightbox { --depth-color:#53645a; width:100vw; height:100dvh; max-width:n
 .depth-canvas { position:absolute; inset:0; width:100%; height:100%; }
 .lightbox figure { position:absolute; inset:12% 12% 18%; margin:0; display:grid; place-items:center; pointer-events:none; }
 .lightbox figure img { max-height:65dvh; max-width:100%; object-fit:contain; }
+.lightbox.depth-fallback figure { perspective:900px; }
+.lightbox.depth-fallback figure img { animation:depth-fallback-in .7s cubic-bezier(.2,.8,.2,1) both; transform-origin:center; }
+@keyframes depth-fallback-in { from { opacity:0; transform:perspective(900px) rotateY(18deg) rotateX(5deg) translateZ(-80px) scale(.86); } to { opacity:1; transform:perspective(900px) rotateY(0) rotateX(0) translateZ(0) scale(1); } }
 .lightbox.depth-ready figure img { opacity:0; }
 .lightbox figcaption { position:fixed; left:15%; right:15%; bottom:max(94px,calc(env(safe-area-inset-bottom) + 78px)); margin:0; font:400 16px/1.5 var(--serif); text-align:center; letter-spacing:.05em; }
 .lightbox .dialog-close { top:max(18px,env(safe-area-inset-top)); right:20px; width:44px; height:44px; color:#fff4dd; background:#ffffff0f; border:1px solid #ffffff30; border-radius:50%; }
