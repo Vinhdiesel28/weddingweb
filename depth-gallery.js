@@ -1,4 +1,4 @@
-import * as THREE from './node_modules/three/build/three.module.js';
+import * as THREE from 'three';
 
 // Original lightweight depth viewer inspired by the linked Codrops experiment.
 export function createDepthGallery(dialog, photos, initial, onChange) {
