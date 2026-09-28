@@ -4,7 +4,7 @@
 @import url("tokens.css?v=52");
 :root {
   --paper:#f0ede6; --ink:#38412c; --olive:#57613d; --rose:#9a5e60; --line:rgba(73,80,48,.23);
-  --serif:"Cormorant Garamond",Georgia,serif; --script:"Pinyon Script","Segoe Script",cursive; --sans:var(--serif);
+  --serif:"Lora",Georgia,serif; --script:"Pinyon Script","Segoe Script",cursive; --sans:var(--serif);
 }
 * { box-sizing:border-box; }
 #swipe-debug { position:fixed; z-index:9999; bottom:8px; left:8px; right:8px; max-width:550px; margin:0; padding:10px; background:#132019ed; color:#fff; border:1px solid #93b59d; border-radius:6px; font:11px/1.5 var(--sans); white-space:pre-wrap; pointer-events:none; }
@@ -730,10 +730,10 @@ dialog.lightbox { --depth-color:#53645a; width:100vw; height:100dvh; max-width:n
   #invitation.is-active .inv-couple > div:last-child .script,
   #invitation.is-active .inv-closing { animation:none; opacity:1; clip-path:none; transform:none; filter:none; }
 }
-/* Show full couple in the new photo: cover + center vertically */
+/* Mobile portrait: dùng invitation-new-portrait.jpg, đủ thấy cô dâu chú rể */
 #invitation { background-size:100% 100%,cover; background-position:center,center center; }
 @media (orientation:portrait) {
-  #invitation { background-size:100% 100%,cover; background-position:center,center 55%; }
+  #invitation { background-size:100% 100%,cover; background-position:center,center 60%; }
 }
 
 /* =========================================================
