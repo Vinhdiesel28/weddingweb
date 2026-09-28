@@ -209,9 +209,9 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
 .venue-times b { font-weight:500; color:var(--rose); padding-right:15px; }
 
 /* A naturally soft photograph, shaded without a costly animated blur layer. */
-#invitation { background:linear-gradient(180deg,rgba(13,25,34,.35),rgba(13,25,34,.28) 48%,rgba(13,25,34,.4)),url("assets/invitation-ai-wide.png") center/cover no-repeat; background-color:#627987; color:#f5edda; }
+#invitation { background:linear-gradient(180deg,rgba(13,25,34,.2),rgba(13,25,34,.15) 48%,rgba(13,25,34,.3)),url("assets/invitation-new-wide.jpg") center/cover no-repeat; background-color:#4a6070; color:#f5edda; }
 @media (orientation:portrait) {
-  #invitation { background-image:linear-gradient(180deg,rgba(13,25,34,.35),rgba(13,25,34,.28) 48%,rgba(13,25,34,.4)),url("assets/invitation-ai-portrait.png"); background-position:center,center bottom; }
+  #invitation { background-image:linear-gradient(180deg,rgba(13,25,34,.2),rgba(13,25,34,.15) 48%,rgba(13,25,34,.3)),url("assets/invitation-new-portrait.jpg"); background-position:center,center center; }
 }
 .slide-scroll.invitation-full { width:100%; height:100%; padding:18px; }
 .formal-invitation { position:relative; min-height:100%; padding:42px clamp(28px,6vw,100px); display:flex; flex-direction:column; justify-content:space-evenly; gap:20px; text-align:center; background:transparent; text-shadow:0 1px 5px #07141b66; }
@@ -672,35 +672,47 @@ dialog.lightbox { --depth-color:#53645a; width:100vw; height:100dvh; max-width:n
   #invitation .inv-closing { align-self:start; padding-top:24px; font-size:24px; }
 }
 
-/* Hallmark · pre-emit critique: P4 H4 E3 S5 R5 V4.
-   User-approved centered calligraphy is retained; photo owns the lower space. */
 #invitation .invitation-full { padding:clamp(20px,3dvh,36px) 24px 24px; }
 #invitation .formal-invitation { width:min(980px,100%); height:auto; min-height:0; padding:0; display:flex; flex-direction:column; justify-content:flex-start; gap:var(--space-inv-md); color:var(--color-inv-text); }
-#invitation .inv-top-copy { width:100%; display:grid; gap:var(--space-inv-md); padding:0; align-self:auto; }
-#invitation .inv-family-lines { width:min(620px,100%); grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-inv-lg); }
-#invitation .inv-family-lines p { margin:0; font:400 18px/1.4 var(--font-inv-body); text-transform:none; text-align:center; }
+#invitation .inv-top-copy { width:100%; display:flex; flex-direction:column; gap:6px; padding:0; align-self:auto; text-align:center; }
+/* Nhà trai + Nhà gái nằm ngang 1 hàng */
+#invitation .inv-family-lines { display:flex; flex-direction:row; justify-content:center; gap:32px; width:100%; }
+#invitation .inv-family-lines p { margin:0; font:400 13px/1.5 var(--font-inv-body); text-transform:none; text-align:center; }
 #invitation .inv-family-lines span { display:block; }
-#invitation .inv-family-label { font-size:13px; letter-spacing:.1em; text-transform:uppercase; margin-bottom:var(--space-inv-xs); }
-#invitation .inv-announcement { display:grid; gap:var(--space-inv-xs); }
-#invitation .inv-announcement > .inv-kicker,#invitation .inv-announcement > h2 { position:static; margin:0; font:400 14px/1.4 var(--font-inv-body); letter-spacing:.06em; }
-#invitation .inv-announcement > .inv-kicker { font-size:12px; }
-#invitation .inv-couple { gap:0; margin:0; min-width:0; }
+#invitation .inv-family-label { font-size:10px; letter-spacing:.12em; text-transform:uppercase; margin-bottom:2px; opacity:.8; }
+/* Announcement cùng kích thước nhỏ */
+#invitation .inv-announcement { display:grid; gap:3px; }
+#invitation .inv-announcement > .inv-kicker,#invitation .inv-announcement > h2 { position:static; margin:0; font:400 11px/1.4 var(--font-inv-body); letter-spacing:.1em; text-transform:uppercase; }
+#invitation .inv-announcement > .inv-kicker { font-size:10px; }
+#invitation .inv-couple { gap:0; margin:clamp(24px,4dvh,48px) 0 0; min-width:0; text-align:center; }
 #invitation .inv-couple > div { min-width:0; max-width:100%; }
-#invitation .inv-couple p { font:400 var(--text-inv-name)/1.12 var(--font-inv-display); color:var(--color-inv-text); overflow-wrap:anywhere; }
-#invitation .inv-couple > div:last-child p { font-size:var(--text-inv-bride); }
+#invitation .inv-couple p { font:400 var(--text-inv-name)/1.12 var(--font-inv-display); color:var(--color-inv-text); white-space:nowrap; }
+#invitation .inv-couple > div:last-child p { font-size:var(--text-inv-name); }
 #invitation .inv-couple .inv-amp { font:400 18px/1 var(--font-inv-body); margin:var(--space-inv-xs) 0; color:var(--color-inv-text); }
-#invitation .inv-closing { margin:var(--space-inv-xs) 0 0; padding:0; align-self:center; max-width:48ch; font:400 16px/1.45 var(--font-inv-body); color:var(--color-inv-text); text-wrap:balance; }
-#invitation .formal-invitation > *,#invitation .formal-invitation .script { animation:none; opacity:1; clip-path:none; transform:none; filter:none; }
-#invitation.is-active .formal-invitation { animation:invitation-composed-in var(--dur-inv-reveal) var(--ease-inv-out) both; }
-@keyframes invitation-composed-in { from { opacity:0; } to { opacity:1; } }
+#invitation .inv-closing { margin:var(--space-inv-xs) 0 0; padding:0; align-self:center; max-width:none; font:400 16px/1.45 var(--font-inv-body); color:var(--color-inv-text); white-space:nowrap; }
+/* Cho phép animation chạy — bỏ override animation:none cũ */
+/* inv-top-copy (nhà trai/gái + announcement) → text-block-reveal lần lượt */
+#invitation.is-active .inv-top-copy { animation:text-block-reveal 1.6s cubic-bezier(.16,1,.3,1) .1s both; }
+/* Tên cô dâu chú rể → handwriting-reveal (như welcome) với delay stagger */
+#invitation.is-active .inv-couple > div:first-child .script { animation:handwriting-reveal 2.65s cubic-bezier(.16,1,.3,1) .7s both !important; }
+#invitation.is-active .inv-couple .inv-amp { animation:text-block-reveal 1.4s cubic-bezier(.16,1,.3,1) 1.5s both !important; opacity:0; }
+#invitation.is-active .inv-couple > div:last-child .script { animation:handwriting-reveal 2.65s cubic-bezier(.16,1,.3,1) 1.9s both !important; }
+/* Dòng kết → fade in sau cùng */
+#invitation.is-active .inv-closing { animation:text-block-reveal 1.4s cubic-bezier(.16,1,.3,1) 3s both; opacity:0; }
 @media (orientation:portrait) {
   #invitation .invitation-full { padding:clamp(24px,5dvh,56px) 16px 24px; }
   #invitation .formal-invitation { gap:var(--space-inv-lg); }
-  #invitation .inv-family-lines { gap:var(--space-inv-sm); }
-  #invitation .inv-family-lines p { font-size:clamp(15px,4vw,19px); }
-  #invitation .inv-couple p { font-size:clamp(62.4px,16.9vw,101.4px); }
-  #invitation .inv-couple > div:last-child p { font-size:clamp(41.6px,11.96vw,78px); }
-  #invitation .inv-closing { font-size:16px; max-width:34ch; }
+  #invitation .inv-family-lines { flex-direction:row; gap:20px; flex-wrap:wrap; }
+  #invitation .inv-family-lines p { font-size:12px; }
+  #invitation .inv-couple { width:100%; }
+  #invitation .inv-couple > div { width:100%; }
+  #invitation .inv-couple p {
+    font-size:clamp(28px,7.8vw,42px);
+    letter-spacing:-.01em;
+    white-space:nowrap;
+  }
+  #invitation .inv-couple > div:last-child p { font-size:inherit; }
+  #invitation .inv-closing { font-size:13px; white-space:nowrap; max-width:none; }
 }
 @media (max-height:650px) {
   #invitation .invitation-full { padding-top:16px; }
@@ -708,10 +720,117 @@ dialog.lightbox { --depth-color:#53645a; width:100vw; height:100dvh; max-width:n
   #invitation .inv-top-copy { gap:var(--space-inv-sm); }
 }
 @media (prefers-reduced-motion:reduce) {
-  #invitation.is-active .formal-invitation { animation:none; }
+  #invitation.is-active .inv-top-copy,
+  #invitation.is-active .inv-couple > div:first-child .script,
+  #invitation.is-active .inv-couple .inv-amp,
+  #invitation.is-active .inv-couple > div:last-child .script,
+  #invitation.is-active .inv-closing { animation:none; opacity:1; clip-path:none; transform:none; filter:none; }
 }
-/* Anchor the sky at the top; crop more of the lower lake to lower the couple. */
-#invitation { background-size:100% 100%,max(100%,222.22dvh) auto; background-position:center,center top; }
+/* Show full couple in the new photo: cover + center vertically */
+#invitation { background-size:100% 100%,cover; background-position:center,center center; }
 @media (orientation:portrait) {
-  #invitation { background-size:100% 100%,max(100%,70.3125dvh) auto; }
+  #invitation { background-size:100% 100%,cover; background-position:center,center 55%; }
+}
+
+/* =========================================================
+   INVITATION - CÔ DÂU & CHÚ RỂ CÙNG KÍCH THƯỚC CHỮ
+   DÁN TOÀN BỘ ĐOẠN NÀY XUỐNG CUỐI FILE CSS
+   ========================================================= */
+
+#invitation .inv-couple {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+}
+
+#invitation .inv-couple > div {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Hai tên sử dụng CHÍNH XÁC cùng font-size */
+#invitation .inv-couple > div:first-child p,
+#invitation .inv-couple > div:last-child p {
+  margin: 0;
+
+  font-family: var(--font-inv-display);
+  font-weight: 400;
+
+  /* DESKTOP — tên ngắn, cho to */
+  font-size: clamp(72px, 8.5vw, 120px) !important;
+
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+
+  color: var(--color-inv-text);
+  white-space: nowrap;
+}
+
+/* Dấu & */
+#invitation .inv-couple .inv-amp {
+  margin: 3px 0;
+
+  font-family: var(--font-inv-body);
+  font-size: 18px !important;
+  font-weight: 400;
+  line-height: 1;
+
+  color: var(--color-inv-text);
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 720px) {
+
+  #invitation .inv-couple {
+    width: 100%;
+    margin: clamp(20px, 3dvh, 40px) auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 4px;
+  }
+
+  #invitation .inv-couple > div {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+  }
+
+  #invitation .inv-couple > div:first-child p,
+  #invitation .inv-couple > div:last-child p {
+    margin: 0 auto;
+    font-size: clamp(56px, 15vw, 80px) !important;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  #invitation .inv-couple .inv-amp {
+    display: block;
+    width: 100%;
+    margin: 6px auto;
+    font-size: 24px !important;
+    text-align: center;
+  }
+}
+
+/* Mobile rất nhỏ */
+@media (max-width: 390px) {
+  #invitation .inv-couple > div:first-child p,
+  #invitation .inv-couple > div:last-child p {
+    font-size: clamp(48px, 13vw, 64px) !important;
+  }
 }
