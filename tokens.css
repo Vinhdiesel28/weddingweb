@@ -1,0 +1,14 @@
+/* Invitation-only tokens: preserve the existing wedding type pairing. */
+:root {
+  --font-inv-display:var(--script);
+  --font-inv-body:var(--serif);
+  --color-inv-text:oklch(96% .025 85);
+  --space-inv-xs:4px;
+  --space-inv-sm:8px;
+  --space-inv-md:12px;
+  --space-inv-lg:24px;
+  --text-inv-name:clamp(72.8px,10.4dvh,104px);
+  --text-inv-bride:clamp(59.8px,8.84dvh,88.4px);
+  --ease-inv-out:cubic-bezier(.16,1,.3,1);
+  --dur-inv-reveal:420ms;
+}

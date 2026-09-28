@@ -1,3 +1,5 @@
+/* Hallmark · scope: Invitation · photographic, top-weighted · existing wedding palette */
+@import url("tokens.css?v=52");
 :root {
   --paper:#f0ede6; --ink:#38412c; --olive:#57613d; --rose:#9a5e60; --line:rgba(73,80,48,.23);
   --serif:"Cormorant Garamond",Georgia,serif; --script:"Pinyon Script","Segoe Script",cursive; --sans:var(--serif);
@@ -207,8 +209,10 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
 .venue-times b { font-weight:500; color:var(--rose); padding-right:15px; }
 
 /* A naturally soft photograph, shaded without a costly animated blur layer. */
-#invitation { background:linear-gradient(180deg,rgba(13,25,34,.7),rgba(13,25,34,.65) 48%,rgba(13,25,34,.72)),url("assets/welcome-lake-balanced.jpg") 52% 70%/cover no-repeat; background-color:#233640; color:#f5edda; }
-@media (max-width:720px) { #invitation { background-position:center,52% center; } }
+#invitation { background:linear-gradient(180deg,rgba(13,25,34,.35),rgba(13,25,34,.28) 48%,rgba(13,25,34,.4)),url("assets/invitation-ai-wide.png") center/cover no-repeat; background-color:#627987; color:#f5edda; }
+@media (orientation:portrait) {
+  #invitation { background-image:linear-gradient(180deg,rgba(13,25,34,.35),rgba(13,25,34,.28) 48%,rgba(13,25,34,.4)),url("assets/invitation-ai-portrait.png"); background-position:center,center bottom; }
+}
 .slide-scroll.invitation-full { width:100%; height:100%; padding:18px; }
 .formal-invitation { position:relative; min-height:100%; padding:42px clamp(28px,6vw,100px); display:flex; flex-direction:column; justify-content:space-evenly; gap:20px; text-align:center; background:transparent; text-shadow:0 1px 5px #07141b66; }
 .formal-invitation { border:0; }
@@ -302,7 +306,7 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
 /* Lyrics and edge-to-edge photo mosaic share one full-screen album slide. */
 #album { background:linear-gradient(90deg,#25312488,#29332222 65%),url("assets/album-background.jpg") center/cover; color:#fff6e5; }
 .slide-scroll.album-split { width:100%; height:100%; padding:clamp(16px,2vw,32px); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(24px,3vw,56px); }
-.album-lyrics { align-self:center; text-align:left; padding:24px 12px; text-shadow:0 2px 8px #18261966; }
+.album-lyrics { align-self:center; text-align:center; padding:24px 12px; text-shadow:0 2px 8px #18261966; }
 .album-lyrics h2 { font-size:clamp(40px,4.8vw,78px); line-height:1.2; margin:0 0 30px; }
 .album-verse { font-size:clamp(16px,1.4vw,23px); line-height:2; margin:0; }
 .album-view-hint { font:500 10px/1.6 var(--sans); letter-spacing:.08em; margin:32px 0 0; min-height:44px; padding:12px 24px; border:1px solid #fff2d5a6; border-radius:0; color:inherit; background:#22312633; transition:background .2s ease; }
@@ -633,14 +637,14 @@ dialog.lightbox { --depth-color:#53645a; width:100vw; height:100dvh; max-width:n
   .thanks-letter h2 { font-size:36px; margin-bottom:8px; }
   .thanks-qr { width:96px; }
 }
-.inv-family-lines { display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,7vw,90px); width:min(980px,100%); margin:0 auto; text-align:left; }
+.inv-family-lines { display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,7vw,90px); width:min(980px,100%); margin:0 auto; text-align:center; }
 .inv-family-lines p { margin:4px 0; font:400 15px/1.7 var(--serif); text-transform:uppercase; }
-.inv-family-lines p:last-child { text-align:right; }
+.inv-family-lines p:last-child { text-align:center; }
 #invitation .inv-couple p { font-size:clamp(52px,6vw,90px); }
 @media (max-width:720px) {
   .inv-family-lines { gap:12px; }
   .inv-family-lines p { font-size:clamp(8.5px,2.4vw,14px); line-height:1.8; margin:3px 0; }
-  .inv-family-lines p:last-child { text-align:right; }
+  .inv-family-lines p:last-child { text-align:center; }
   .inv-announcement > .inv-kicker { font-size:9px; }
   .inv-announcement h2 { font-size:10px; }
   #invitation .inv-couple p { font-size:clamp(30px,9.4vw,60px); line-height:1.22; }
@@ -666,4 +670,48 @@ dialog.lightbox { --depth-color:#53645a; width:100vw; height:100dvh; max-width:n
   #invitation .formal-invitation { min-height:600px; padding:24px 14px; gap:12px; }
   #invitation .inv-top-copy { align-self:end; padding-bottom:20px; gap:14px; }
   #invitation .inv-closing { align-self:start; padding-top:24px; font-size:24px; }
+}
+
+/* Hallmark · pre-emit critique: P4 H4 E3 S5 R5 V4.
+   User-approved centered calligraphy is retained; photo owns the lower space. */
+#invitation .invitation-full { padding:clamp(20px,3dvh,36px) 24px 24px; }
+#invitation .formal-invitation { width:min(980px,100%); height:auto; min-height:0; padding:0; display:flex; flex-direction:column; justify-content:flex-start; gap:var(--space-inv-md); color:var(--color-inv-text); }
+#invitation .inv-top-copy { width:100%; display:grid; gap:var(--space-inv-md); padding:0; align-self:auto; }
+#invitation .inv-family-lines { width:min(620px,100%); grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-inv-lg); }
+#invitation .inv-family-lines p { margin:0; font:400 18px/1.4 var(--font-inv-body); text-transform:none; text-align:center; }
+#invitation .inv-family-lines span { display:block; }
+#invitation .inv-family-label { font-size:13px; letter-spacing:.1em; text-transform:uppercase; margin-bottom:var(--space-inv-xs); }
+#invitation .inv-announcement { display:grid; gap:var(--space-inv-xs); }
+#invitation .inv-announcement > .inv-kicker,#invitation .inv-announcement > h2 { position:static; margin:0; font:400 14px/1.4 var(--font-inv-body); letter-spacing:.06em; }
+#invitation .inv-announcement > .inv-kicker { font-size:12px; }
+#invitation .inv-couple { gap:0; margin:0; min-width:0; }
+#invitation .inv-couple > div { min-width:0; max-width:100%; }
+#invitation .inv-couple p { font:400 var(--text-inv-name)/1.12 var(--font-inv-display); color:var(--color-inv-text); overflow-wrap:anywhere; }
+#invitation .inv-couple > div:last-child p { font-size:var(--text-inv-bride); }
+#invitation .inv-couple .inv-amp { font:400 18px/1 var(--font-inv-body); margin:var(--space-inv-xs) 0; color:var(--color-inv-text); }
+#invitation .inv-closing { margin:var(--space-inv-xs) 0 0; padding:0; align-self:center; max-width:48ch; font:400 16px/1.45 var(--font-inv-body); color:var(--color-inv-text); text-wrap:balance; }
+#invitation .formal-invitation > *,#invitation .formal-invitation .script { animation:none; opacity:1; clip-path:none; transform:none; filter:none; }
+#invitation.is-active .formal-invitation { animation:invitation-composed-in var(--dur-inv-reveal) var(--ease-inv-out) both; }
+@keyframes invitation-composed-in { from { opacity:0; } to { opacity:1; } }
+@media (orientation:portrait) {
+  #invitation .invitation-full { padding:clamp(24px,5dvh,56px) 16px 24px; }
+  #invitation .formal-invitation { gap:var(--space-inv-lg); }
+  #invitation .inv-family-lines { gap:var(--space-inv-sm); }
+  #invitation .inv-family-lines p { font-size:clamp(15px,4vw,19px); }
+  #invitation .inv-couple p { font-size:clamp(62.4px,16.9vw,101.4px); }
+  #invitation .inv-couple > div:last-child p { font-size:clamp(41.6px,11.96vw,78px); }
+  #invitation .inv-closing { font-size:16px; max-width:34ch; }
+}
+@media (max-height:650px) {
+  #invitation .invitation-full { padding-top:16px; }
+  #invitation .formal-invitation { gap:var(--space-inv-sm); }
+  #invitation .inv-top-copy { gap:var(--space-inv-sm); }
+}
+@media (prefers-reduced-motion:reduce) {
+  #invitation.is-active .formal-invitation { animation:none; }
+}
+/* Anchor the sky at the top; crop more of the lower lake to lower the couple. */
+#invitation { background-size:100% 100%,max(100%,222.22dvh) auto; background-position:center,center top; }
+@media (orientation:portrait) {
+  #invitation { background-size:100% 100%,max(100%,70.3125dvh) auto; }
 }
