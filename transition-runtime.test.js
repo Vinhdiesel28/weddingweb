@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { Gesture, consumeScroll, verticalPose, IntentQueue } from './slide-navigation.js';
+import { prepareImage } from './image-loading.js';
 
 // Isolated DOM/event doubles: exercise the production controller without a browser.
 function runtime(initial = 'welcome', reduced = false) {
@@ -35,7 +36,7 @@ function runtime(initial = 'welcome', reduced = false) {
   const schedule = (fn, delay) => { jobs.set(++id, {fn,time:now+delay}); return id; };
   const window = new Element();
   const context = {
-    Gesture, consumeScroll, verticalPose, IntentQueue, document, window,
+    Gesture, consumeScroll, verticalPose, IntentQueue, prepareImage, document, window,
     location:{hash:'#'+initial,pathname:'/',search:''}, history:{replaceState(){}},
     innerWidth:390, innerHeight:800, navigator:{}, URLSearchParams,
     performance:{now:()=>now},
@@ -45,7 +46,7 @@ function runtime(initial = 'welcome', reduced = false) {
     setTimeout:(fn,delay)=>schedule(fn,delay),clearTimeout:key=>jobs.delete(key),
     requestAnimationFrame:fn=>schedule(fn,16),cancelAnimationFrame:key=>jobs.delete(key),
   };
-  const source = readFileSync(new URL('./script.js',import.meta.url),'utf8').replace(/^import .*?;\r?\n/, '');
+  const source = readFileSync(new URL('./script.js',import.meta.url),'utf8').replace(/^import .*?;\r?\n/gm, '');
   vm.runInNewContext(source, context);
   function advance(ms) {
     const until = now + ms;
@@ -73,10 +74,19 @@ function runtime(initial = 'welcome', reduced = false) {
   }
   return {slides, advance, swipe, wheel, active:()=>slides.find(s=>s.classes.has('is-active')).id};
 }
-test('continuous wheel input queues the next page without a quiet gap', () => {
+test('a strong continuous wheel burst only advances one page', () => {
   const r = runtime();
-  for (let i=0;i<6;i++) { r.wheel(120); r.advance(20); }
+  for (let i=0;i<60;i++) { r.wheel(120); r.advance(20); }
   r.advance(1600);
+  assert.equal(r.active(),'invitation');
+});
+
+test('a new wheel burst after quiet can advance again', () => {
+  const r = runtime();
+  for (let i=0;i<3;i++) { r.wheel(120); r.advance(20); }
+  r.advance(400);
+  for (let i=0;i<3;i++) { r.wheel(120); r.advance(20); }
+  r.advance(1000);
   assert.equal(r.active(),'venue');
 });
 test('a second swipe accelerates the first landing without skipping a page', () => {

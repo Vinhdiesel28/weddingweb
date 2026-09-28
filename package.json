@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test slide-navigation.test.js transition-runtime.test.js depth-gallery.test.js album-library.test.js"
+    "test": "node --test slide-navigation.test.js transition-runtime.test.js depth-gallery.test.js album-library.test.js image-loading.test.js"
   },
   "dependencies": {
     "sharp": "0.35.5",

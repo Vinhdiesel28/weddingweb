@@ -1,4 +1,5 @@
 import { Gesture, consumeScroll, verticalPose, IntentQueue } from "./slide-navigation.js";
+import { prepareImage } from "./image-loading.js";
 const $ = selector => document.querySelector(selector);
 const slides = [...document.querySelectorAll(".slide")];
 const deck = $(".deck");
@@ -156,7 +157,9 @@ function settle(target, focus = false) {
     if (t < 1) frame = requestAnimationFrame(tick);
     else {
       busy = false; settlingTarget = null;
-      wheelConsumed = false; wheelDistance = 0;
+      // The wheel burst can outlast this animation (trackpad momentum).
+      // Only a fresh burst may unlock it, not the animation finishing.
+      wheelDistance = 0;
       activate(target, focus);
       drainIntent();
     }
@@ -201,6 +204,7 @@ deck.addEventListener("wheel", event => {
   if (wheelNative) return;
   event.preventDefault();
   if (!ready || document.querySelector("dialog[open]") || drag) return;
+  if (wheelConsumed) return;
   const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
   gesture.threshold = 360; gesture.index = index;
   wheelDistance += Math.max(-120, Math.min(120, delta));
@@ -354,6 +358,7 @@ try { opened = sessionStorage.getItem("invitationOpened") === "true"; } catch {}
 if (opened && !new URLSearchParams(location.search).has("intro")) revealPage(); else syncIntroVideo();
 
 let photos = [...document.querySelectorAll("[data-photo] img")];
+document.querySelectorAll(".hero-background, .memory-stamp img").forEach(image => prepareImage(image));
 const albumLoaded = (async () => {
   try {
     let library = null;
@@ -373,7 +378,7 @@ const albumLoaded = (async () => {
       const n = i % photos.length, photo = photos[n];
       button.dataset.photo = String(n);
       button.setAttribute('aria-label', 'Xem ảnh: ' + photo.alt);
-      const img = button.querySelector('img'); img.src = photo.thumb || photo.src; img.alt = photo.alt;
+      const img = button.querySelector('img'); img.alt = photo.alt; prepareImage(img, photo.thumb || photo.src);
     });
     const openButton = $('.album-view-hint');
     openButton.disabled = !photos.length;
