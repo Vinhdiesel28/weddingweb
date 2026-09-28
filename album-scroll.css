@@ -1,0 +1,42 @@
+/* Scroll-led album: pinned reading, staggered photographs, solid backdrop. */
+#album { background:#223b35; color:#fff6e5; }
+#album .album-split { display:block; width:100%; padding:0; }
+.album-story { position:relative; isolation:isolate; }
+#album .album-lyrics {
+  position:sticky; top:0; z-index:2; width:100%; height:100dvh;
+  min-height:0; padding:24px; margin:0;
+  display:flex; justify-content:center; align-items:center;
+  pointer-events:none; text-shadow:0 2px 12px #10201bd9;
+}
+#album .album-lyrics > * { animation:none; opacity:1; clip-path:none; filter:none; transform:none; }
+#album .album-lyrics h2 { font-size:clamp(42px,5vw,76px); margin:0 0 24px; }
+#album .album-verse { font-size:clamp(22px,2.5vw,38px); line-height:1.6; }
+.album-line { display:block; }
+#album .album-footer { position:relative; text-align:center; padding:24px 16px 40px; }
+#album .album-view-hint { pointer-events:auto; margin:0; min-height:44px; padding:8px 16px; font-size:11px; line-height:1.4; letter-spacing:.04em; white-space:nowrap; background:#223b35e6; }
+#album .album-mosaic {
+  position:relative; width:94%; height:250dvh; margin:-100dvh auto 0; padding:8dvh 0 12dvh;
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:repeat(22,minmax(0,1fr));
+  gap:clamp(16px,3vw,40px); aspect-ratio:auto; z-index:0;
+}
+#album .album-mosaic .memory-stamp {
+  position:relative; inset:auto; width:100%; height:100%; margin:0;
+  filter:brightness(.67); aspect-ratio:auto; transform-origin:center;
+}
+#album .album-mosaic .memory-stamp:nth-child(1) { grid-area:1/1/7/2; }
+#album .album-mosaic .memory-stamp:nth-child(2) { grid-area:1/2/10/3; }
+#album .album-mosaic .memory-stamp:nth-child(3) { grid-area:7/1/16/2; }
+#album .album-mosaic .memory-stamp:nth-child(4) { grid-area:10/2/16/3; }
+#album .album-mosaic .memory-stamp:nth-child(5) { grid-area:16/1/23/3; }
+#album .memory-stamp img { position:absolute; inset:0; }
+@media (max-width:720px) {
+  #album .album-lyrics { padding:20px 14px; }
+  #album .album-lyrics h2 { font-size:clamp(32px,8vw,48px); margin-bottom:20px; }
+  #album .album-verse { font-size:clamp(17px,4.3vw,26px); line-height:1.8; }
+  #album .album-mosaic { width:96%; height:185dvh; gap:16px; padding:6dvh 0 8dvh; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #album .album-line { opacity:1 !important; transform:none !important; }
+  #album .memory-stamp { transform:none !important; }
+}

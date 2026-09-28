@@ -10,7 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=inv-anim-v57" />
+<link rel="stylesheet" href="styles.css?v=album-scroll-v63" />
+<link rel="stylesheet" href="album-scroll.css?v=67" />
+<script type="module" src="album-scroll.js?v=67"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.183.0/build/three.module.js"}}</script>
 <script type="module" src="script.js?v=wheel-burst-v42"></script>
 </head>
@@ -46,22 +48,22 @@
     <section class="slide" id="invitation" data-title="Kính mời" aria-label="2 trên 6: Kính mời" aria-roledescription="trang" tabindex="-1" inert aria-hidden="true">
       <div class="slide-scroll invitation-full" data-scroll>
         <article class="formal-invitation">
+          <!-- <p class="inv-closing">Sự hiện diện của bạn là niềm vinh hạnh của gia đình.</p> -->
           <div class="inv-top-copy">
           <div class="inv-family-lines">
-            <p><span class="inv-family-label">Nhà trai</span><span>Ông Đỗ Văn Thiêng</span><span>Bà Nguyễn Thị Hà</span></p>
-            <p><span class="inv-family-label">Nhà gái</span><span>Ông Nguyễn Minh Linh</span><span>Bà Đỗ Thị Phượng</span></p>
+            <!-- <p><span class="inv-family-label">Nhà trai</span><span>Ông Đỗ Văn Thiêng</span><span>Bà Nguyễn Thị Hà</span></p>
+            <p><span class="inv-family-label">Nhà gái</span><span>Ông Nguyễn Minh Linh</span><span>Bà Đỗ Thị Phượng</span></p> -->
           </div>
           <div class="inv-announcement">
-            <p class="inv-kicker">Trân trọng báo tin</p>
-            <h2>Lễ thành hôn của hai con chúng tôi</h2>
+            <p class="inv-kicker">Trân trọng mời anh/chị/bạn</p>
+            <h2>Đến chung vui trong ngày đặc biệt của chúng tôi</h2>
           </div>
           </div>
             <div class="inv-couple">
               <div><p class="script">Đức Thiệp</p></div>
-              <span class="inv-amp script" aria-hidden="true">&</span>
+              <span class="inv-amp">&amp;</span>
               <div><p class="script">Mai Trang</p></div>
             </div>
-          <p class="inv-closing">Sự hiện diện của bạn là niềm vinh hạnh của gia đình.</p>
         </article>
       </div>
     </section>
@@ -92,10 +94,10 @@
     </section>
     <section class="slide" id="album" data-title="Album" aria-label="4 trên 6: Album" aria-roledescription="trang" tabindex="-1" inert aria-hidden="true">
       <div class="slide-scroll album-split" data-scroll>
+        <div class="album-story">
         <div class="album-lyrics">
           <h2 class="script">Hẹn ước từ hư vô</h2>
           <p class="album-verse">Hay là đôi ta hẹn ước từ hư vô<br />Để gặp nhau chỉ khi vừa ngày giờ<br />Anh và em bước chung đoạn đường đời<br />Mình yêu nhau có trời đất biết</p>
-          <button class="album-view-hint" type="button" data-photo="0" aria-haspopup="dialog" aria-controls="photoDialog">Ấn để xem thêm</button>
         </div>
         <div class="album-mosaic" aria-label="Album ảnh kỷ niệm">
           <button class="memory-stamp is-landscape" data-photo="0" aria-label="Xem ảnh album 01"><img src="album/01.JPG" alt="Ảnh album 01" decoding="async" draggable="false" /></button>
@@ -103,6 +105,10 @@
           <button class="memory-stamp is-portrait" data-photo="2" aria-label="Xem ảnh album 03"><img src="album/03.jpg" alt="Ảnh album 03" decoding="async" draggable="false" /></button>
           <button class="memory-stamp is-portrait" data-photo="3" aria-label="Xem ảnh album 04"><img src="album/04.JPG" alt="Ảnh album 04" decoding="async" draggable="false" /></button>
           <button class="memory-stamp is-portrait" data-photo="4" aria-label="Xem ảnh album 05"><img src="album/05.jpg" alt="Ảnh album 05" decoding="async" draggable="false" /></button>
+        </div>
+        </div>
+        <div class="album-footer">
+          <button class="album-view-hint" type="button" data-photo="0" aria-haspopup="dialog" aria-controls="photoDialog">Ấn để xem thêm</button>
         </div>
       </div>
     </section>
