@@ -29,7 +29,9 @@ export function createDepthGallery(dialog, photos, initial, onChange) {
   function fit(entry) {
     const height = 2 * 6 * Math.tan(THREE.MathUtils.degToRad(21));
     const width = height * camera.aspect;
-    const h = Math.min(height * .69, width * (mobile ? .88 : .57) / entry.aspect);
+    const base = Math.min(height * .69, width * (mobile ? .88 : .57) / entry.aspect);
+    // Enlarge by 30%, capped to keep the photo and viewer controls on screen.
+    const h = Math.min(base * 1.3, height * .84, width * .94 / entry.aspect);
     entry.mesh.scale.set(h * entry.aspect, h, 1);
   }
   function ensure() {

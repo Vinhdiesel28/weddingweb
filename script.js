@@ -402,7 +402,7 @@ document.querySelectorAll("[data-photo]").forEach(button => button.addEventListe
   showPhoto(+button.dataset.photo); photoDialog.showModal();
   const session = ++photoSession;
   try {
-    const { createDepthGallery } = await import('./depth-gallery.js?v=3');
+    const { createDepthGallery } = await import('./depth-gallery.js?v=4');
     if (session !== photoSession || !photoDialog.open) return;
     depthViewer = createDepthGallery(photoDialog, photos, photoIndex, showPhoto);
   } catch (error) {
