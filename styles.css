@@ -9,7 +9,7 @@
 * { box-sizing:border-box; }
 #swipe-debug { position:fixed; z-index:9999; bottom:8px; left:8px; right:8px; max-width:550px; margin:0; padding:10px; background:#132019ed; color:#fff; border:1px solid #93b59d; border-radius:6px; font:11px/1.5 var(--sans); white-space:pre-wrap; pointer-events:none; }
 html,body { width:100%; height:100%; margin:0; overflow:hidden; overscroll-behavior:none; }
-body { height:100dvh; background:var(--paper) url("ảnh/nền giấy.jpg") center/cover; color:var(--ink); font:20px/1.5 var(--serif); }
+body { height:100dvh; background:var(--paper) url("assets/webp/paper.webp") center/cover; color:var(--ink); font:20px/1.5 var(--serif); }
 button,input,select,textarea { font:inherit; }
 button,a { -webkit-tap-highlight-color:transparent; }
 button { color:inherit; cursor:pointer; }
@@ -38,9 +38,10 @@ img { display:block; max-width:100%; }
 .slide.is-active .rsvp-copy > :nth-child(2),.slide.is-active .rsvp-form > :nth-child(2) { animation-delay:.95s; }
 .slide.is-active .rsvp-copy > :nth-child(3),.slide.is-active .rsvp-form > :nth-child(3) { animation-delay:1.7s; }
 @keyframes handwriting-reveal {
-  0% { opacity:0; clip-path:inset(0 100% 0 0); filter:blur(3px); transform:translate3d(-14px,2px,0) skewX(-2deg); }
+  0% { opacity:0; clip-path:inset(-.35em 100% -.5em -.3em); filter:blur(3px); transform:translate3d(-14px,2px,0) skewX(-2deg); }
   42% { opacity:.78; filter:blur(1px); }
-  100% { opacity:1; clip-path:inset(0 0 0 0); filter:blur(0); transform:translate3d(0,0,0) skewX(0); }
+  99% { clip-path:inset(-.35em -.3em -.5em -.3em); }
+  100% { opacity:1; clip-path:none; filter:blur(0); transform:translate3d(0,0,0) skewX(0); }
 }
 @keyframes text-block-reveal {
   from { opacity:0; filter:blur(2px); transform:translateY(10px); }
@@ -74,10 +75,19 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
 .section-script { font-size:clamp(44px,6vw,88px); line-height:1; color:var(--rose); margin:10px 0 18px; }
 
 /* The intro retains the supplied artwork and the two responsive videos. */
-.opening { position:fixed; z-index:900; inset:0; display:grid; place-items:center; overflow:hidden; background:var(--paper) url("ảnh/nền giấy.jpg") center/cover; transition:transform .9s cubic-bezier(.65,0,.25,1); }
+.opening { position:fixed; z-index:900; inset:0; display:grid; place-items:center; overflow:hidden; background:var(--paper) url("assets/webp/paper.webp") center/cover; transition:transform .9s cubic-bezier(.65,0,.25,1); }
 .opening[hidden] { display:none; }
+.opening-loader { position:absolute; inset:0; z-index:20; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; background:var(--paper); color:var(--ink); text-align:center; padding:24px; }
+.opening-loader[hidden] { display:none; }
+.opening-loader .script { font-size:clamp(36px,8vw,58px); }
+.opening-loader small { font:400 12px/1.6 var(--serif); }
+.opening:not(.opening-assets-ready) .envelope-button { visibility:hidden; }
+.opening img:not(.opening-image-ready) { visibility:hidden; }
+.opening.opening-assets-ready .envelope-button { animation:opening-assets-fade .5s linear both; }
+.opening.opening-assets-ready .open-label { background:var(--paper); }
+@keyframes opening-assets-fade { from { opacity:0; } to { opacity:1; } }
 .opening.is-open { transform:translate3d(0,-100%,0); pointer-events:none; }
-.opening-film { position:absolute; inset:0; pointer-events:none; overflow:hidden; background:url("ảnh/hồ thiên nga.jpg") center/cover; }
+.opening-film { position:absolute; inset:0; pointer-events:none; overflow:hidden; background:url("assets/webp/intro-poster.webp") center/cover; }
 .opening-film video { width:100%; height:100%; object-fit:cover; transform:scale(1.16); }
 .opening-film::after { content:""; position:absolute; inset:0; background:linear-gradient(rgba(244,241,234,.7),rgba(244,241,234,.18) 42%,rgba(244,241,234,.25) 72%,rgba(244,241,234,.65)); transition:opacity .9s ease; }
 .opening__copy { position:absolute; top:max(35px,9svh); z-index:2; text-align:center; transition:opacity .4s; }
@@ -91,7 +101,7 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
 .envelope-photo--open { z-index:2; width:92%; left:4%; opacity:0; transition:opacity .55s ease .15s; }
 .envelope-flower { position:absolute; z-index:6; width:21%; right:12%; top:-10%; transform:rotate(22deg); }
 .envelope-butterfly { position:absolute; z-index:7; width:25%; left:-8%; top:28%; transform:rotate(-24deg); }
-.wax-seal { position:absolute; z-index:8; top:54%; left:50%; width:19%; aspect-ratio:681/799; display:flex; align-items:center; justify-content:center; background:url("ảnh/Bas-relief2.png") center/contain no-repeat; font:clamp(17px,2.5vw,28px) var(--script); color:#784349; transform:translate(-50%,-50%) rotate(7deg); transition:opacity .35s,transform .65s; }
+.wax-seal { position:absolute; z-index:8; top:54%; left:50%; width:19%; aspect-ratio:681/799; display:flex; align-items:center; justify-content:center; background:url("assets/webp/wax-seal.webp") center/contain no-repeat; font:clamp(17px,2.5vw,28px) var(--script); color:#784349; transform:translate(-50%,-50%) rotate(7deg); transition:opacity .35s,transform .65s; }
 .wax-seal span { font-size:.55em; }
 .open-label { position:absolute; bottom:0; left:0; width:100%; padding:8px 12px; font:600 10px var(--sans); letter-spacing:.22em; text-transform:uppercase; color:#303924; text-shadow:0 1px 3px #f5f2eb; transition:opacity .25s ease; }
 .opening.is-opening .open-label { opacity:0; }
@@ -107,7 +117,7 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
 /* One fixed stage: only the current and preview slides are painted. */
 #presentation { height:100%; }
 .deck { position:absolute; top:env(safe-area-inset-top); bottom:env(safe-area-inset-bottom); left:0; right:0; overflow:hidden; touch-action:none; touch-action:pinch-zoom; }
-.slide { position:absolute; inset:0; visibility:hidden; opacity:0; pointer-events:none; background:var(--paper) url("ảnh/nền giấy.jpg") center/cover; outline:none; overflow:hidden; transform-origin:center; }
+.slide { position:absolute; inset:0; visibility:hidden; opacity:0; pointer-events:none; background:var(--paper) url("assets/webp/paper.webp") center/cover; outline:none; overflow:hidden; transform-origin:center; }
 .slide.is-active,.slide.is-preview { visibility:visible; }
 .slide.is-active { opacity:1; z-index:2; pointer-events:auto; }
 .slide.is-preview { z-index:1; }
@@ -211,9 +221,9 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
 .venue-times b { font-weight:500; color:var(--rose); padding-right:15px; }
 
 /* A naturally soft photograph, shaded without a costly animated blur layer. */
-#invitation { background:linear-gradient(180deg,rgba(13,25,34,.2),rgba(13,25,34,.15) 48%,rgba(13,25,34,.3)),url("assets/invitation-new-wide.jpg") center/cover no-repeat; background-color:#4a6070; color:#f5edda; }
+#invitation { background:linear-gradient(180deg,rgba(13,25,34,.2),rgba(13,25,34,.15) 48%,rgba(13,25,34,.3)),url("assets/webp/invitation-wide.webp") center/cover no-repeat; background-color:#4a6070; color:#f5edda; }
 @media (orientation:portrait) {
-  #invitation { background-image:linear-gradient(180deg,rgba(13,25,34,.2),rgba(13,25,34,.15) 48%,rgba(13,25,34,.3)),url("assets/invitation-new-portrait.jpg"); background-position:center,center center; }
+  #invitation { background-image:linear-gradient(180deg,rgba(13,25,34,.2),rgba(13,25,34,.15) 48%,rgba(13,25,34,.3)),url("assets/webp/invitation-portrait.webp"); background-position:center,center center; }
 }
 .slide-scroll.invitation-full { width:100%; height:100%; padding:18px; }
 .formal-invitation { position:relative; min-height:100%; padding:42px clamp(28px,6vw,100px); display:flex; flex-direction:column; justify-content:space-evenly; gap:20px; text-align:center; background:transparent; text-shadow:0 1px 5px #07141b66; }
@@ -242,7 +252,7 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
 .inv-lunar { font-size:15px; margin:7px 0 13px; font-style:normal; }
 .inv-reception h3 { font-size:46px; font-weight:400; margin:0 0 5px; line-height:1.1; color:#fff3d6; }
 .inv-reception address { font-style:normal; font-size:14px; line-height:1.5; }
-.inv-map { display:inline-flex; align-items:center; gap:12px; min-height:36px; margin-top:10px; padding:6px 14px; border:1px solid #c7b66e88; background:transparent; color:inherit; border-radius:20px; font:500 9px/1.4 var(--sans); text-transform:uppercase; letter-spacing:.12em; }
+.inv-map { display:inline-flex; align-items:center; justify-content:center; text-align:center; min-height:36px; margin-top:10px; padding:6px 14px; border:1px solid #c7b66e88; background:transparent; color:inherit; border-radius:20px; font:500 9px/1.4 var(--sans); text-transform:uppercase; letter-spacing:.12em; }
 .inv-map:hover { background:#c7b66e18; }
 .inv-map:focus-visible { outline-color:#efdfa6; }
 .inv-closing { font-size:clamp(22px,2.3vw,32px); line-height:1.3; margin:0; color:#e9dbb6; }
@@ -306,7 +316,7 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
 }
 
 /* Album becomes a long editorial contact sheet instead of a fitted card grid. */
-#album { background:linear-gradient(90deg,#25312488,#29332222 65%),url("assets/album-background.jpg") center/cover; color:#fff6e5; }
+#album { background:linear-gradient(90deg,#25312488,#29332222 65%),url("assets/webp/album-background.webp") center/cover; color:#fff6e5; }
 .slide-scroll.album-split { width:100%; height:100%; padding:0 clamp(8px,2vw,32px) clamp(28px,5vw,72px); display:flex; flex-direction:column; align-items:center; gap:clamp(16px,2vw,28px); }
 .album-lyrics { flex:0 0 auto; min-height:min(72dvh,720px); width:min(760px,100%); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:clamp(56px,9dvh,110px) 12px 32px; text-shadow:0 2px 8px #18261966; }
 .album-lyrics h2 { font-size:clamp(40px,4.8vw,78px); line-height:1.2; margin:0 0 30px; }
@@ -332,7 +342,7 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
 .memory-stamp[hidden] { display:none; }
 .memory-stamp:focus-visible { outline:2px solid #fff6df; outline-offset:3px; }
 @media (max-width:720px) {
-  #album { background-image:linear-gradient(#25312477,#29332222),url("assets/album-background.jpg"); }
+  #album { background-image:linear-gradient(#25312477,#29332222),url("assets/webp/album-background.webp"); }
   .slide-scroll.album-split { gap:12px; padding:0 6px 28px; }
   .album-lyrics { min-height:72dvh; padding:48px 14px 24px; }
   .album-lyrics h2 { font-size:clamp(34px,8.7vw,48px); margin-bottom:12px; }
@@ -366,7 +376,7 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
 .album-hint { margin:12px 0 0; font:10px var(--sans); color:var(--olive); }
 
 /* 04 */
-#rsvp { background:linear-gradient(90deg,#0f1b2559,#0f1b2526),url("assets/rsvp-pine-lake.jpg") right bottom/max(135vw,202.5dvh) auto no-repeat; color:#fff3de; --ink:#fff3de; --line:#fff3de66; --olive:#fff3de; --rose:#fff3de; }
+#rsvp { background:linear-gradient(90deg,#0f1b2559,#0f1b2526),url("assets/webp/rsvp.webp") right bottom/max(135vw,202.5dvh) auto no-repeat; color:#fff3de; --ink:#fff3de; --line:#fff3de66; --olive:#fff3de; --rose:#fff3de; }
 #rsvp .rsvp-copy { text-shadow:0 2px 8px #0c182a99; }
 #rsvp .rsvp-copy .section-script { font-size:clamp(76px,7.6vw,118px); line-height:1.05; }
 #rsvp .rsvp-copy .small-note { font-size:clamp(20px,1.65vw,25px); line-height:1.55; }
@@ -409,7 +419,7 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
 .closing-script { font-size:35px; margin:20px 0 0; color:var(--rose); }
 
 /* A single gift frame and a personal closing letter. */
-#thanks { background:linear-gradient(90deg,#17231988,#17231933),url("ảnh/thiên nga 2.jpg") center/cover no-repeat; color:#fff1d4; }
+#thanks { background:linear-gradient(90deg,#17231988,#17231933),url("assets/webp/thanks.webp") center/cover no-repeat; color:#fff1d4; }
 .slide-scroll.thanks-finale { width:min(1280px,94%); display:grid; grid-template-columns:1.3fr 1fr; grid-template-rows:1fr auto; align-items:center; gap:20px 8%; padding:40px 24px 24px; }
 .thanks-letter { text-shadow:0 2px 6px #14211877; }
 .thanks-letter .eyebrow { color:#ead9ad; }
@@ -687,7 +697,7 @@ dialog.lightbox { --depth-color:#53645a; width:100vw; height:100dvh; max-width:n
 /* Announcement cùng kích thước nhỏ */
 #invitation .inv-announcement { display:grid; gap:3px; }
 #invitation .inv-announcement > .inv-kicker,#invitation .inv-announcement > h2 { position:static; margin:0; font:400 11px/1.4 var(--font-inv-body); letter-spacing:.1em; text-transform:uppercase; }
-#invitation .inv-announcement > .inv-kicker { font-size:10px; }
+#invitation .inv-announcement > .inv-kicker { font-size:8px; line-height:1.6; letter-spacing:.12em; }
 #invitation .inv-couple { gap:0; margin:clamp(24px,4dvh,48px) 0 0; min-width:0; text-align:center; }
 #invitation .inv-couple > div { min-width:0; max-width:100%; }
 #invitation .inv-couple p { font:400 var(--text-inv-name)/1.12 var(--font-inv-display); color:var(--color-inv-text); white-space:nowrap; }

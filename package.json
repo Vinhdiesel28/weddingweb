@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "images:webp": "node scripts/export-webp.mjs",
     "start": "node server.mjs",
     "test": "node --test slide-navigation.test.js transition-runtime.test.js depth-gallery.test.js album-library.test.js image-loading.test.js"
   },

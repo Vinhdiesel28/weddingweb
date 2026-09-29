@@ -1,12 +1,62 @@
 [
-  {"src":"album/01.JPG","alt":"Anh album 01"},
-  {"src":"album/02.JPG","alt":"Anh album 02"},
-  {"src":"album/03.jpg","alt":"Anh album 03"},
-  {"src":"album/04.JPG","alt":"Anh album 04"},
-  {"src":"album/05.jpg","alt":"Anh album 05"},
-  {"src":"album/06.jpg","alt":"Anh album 06"},
-  {"src":"album/07.jpg","alt":"Anh album 07"},
-  {"src":"album/08.jpg","alt":"Anh album 08"},
-  {"src":"album/09.JPG","alt":"Anh album 09"},
-  {"src":"album/010.JPG","alt":"Anh album 010"}
+  {
+    "alt": "Ảnh album 01",
+    "thumb": "album/webp/01-jpg-640.webp",
+    "mobileSrc": "album/webp/01-jpg-1024.webp",
+    "src": "album/webp/01-jpg-1920.webp"
+  },
+  {
+    "alt": "Ảnh album 02",
+    "thumb": "album/webp/02-jpg-640.webp",
+    "mobileSrc": "album/webp/02-jpg-1024.webp",
+    "src": "album/webp/02-jpg-1920.webp"
+  },
+  {
+    "alt": "Ảnh album 03",
+    "thumb": "album/webp/03-jpg-640.webp",
+    "mobileSrc": "album/webp/03-jpg-1024.webp",
+    "src": "album/webp/03-jpg-1920.webp"
+  },
+  {
+    "alt": "Ảnh album 04",
+    "thumb": "album/webp/04-jpg-640.webp",
+    "mobileSrc": "album/webp/04-jpg-1024.webp",
+    "src": "album/webp/04-jpg-1920.webp"
+  },
+  {
+    "alt": "Ảnh album 05",
+    "thumb": "album/webp/05-jpg-640.webp",
+    "mobileSrc": "album/webp/05-jpg-1024.webp",
+    "src": "album/webp/05-jpg-1920.webp"
+  },
+  {
+    "alt": "Ảnh album 06",
+    "thumb": "album/webp/06-jpg-640.webp",
+    "mobileSrc": "album/webp/06-jpg-1024.webp",
+    "src": "album/webp/06-jpg-1920.webp"
+  },
+  {
+    "alt": "Ảnh album 07",
+    "thumb": "album/webp/07-jpg-640.webp",
+    "mobileSrc": "album/webp/07-jpg-1024.webp",
+    "src": "album/webp/07-jpg-1920.webp"
+  },
+  {
+    "alt": "Ảnh album 08",
+    "thumb": "album/webp/08-jpg-640.webp",
+    "mobileSrc": "album/webp/08-jpg-1024.webp",
+    "src": "album/webp/08-jpg-1920.webp"
+  },
+  {
+    "alt": "Ảnh album 09",
+    "thumb": "album/webp/09-jpg-640.webp",
+    "mobileSrc": "album/webp/09-jpg-1024.webp",
+    "src": "album/webp/09-jpg-1920.webp"
+  },
+  {
+    "alt": "Ảnh album 010",
+    "thumb": "album/webp/010-jpg-640.webp",
+    "mobileSrc": "album/webp/010-jpg-1024.webp",
+    "src": "album/webp/010-jpg-1920.webp"
+  }
 ]

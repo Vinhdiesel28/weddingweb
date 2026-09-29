@@ -15,11 +15,12 @@ if (scroller && verse) {
     frame = 0;
     const story = scroller.querySelector('.album-story');
     const travel = story ? story.offsetHeight - scroller.clientHeight : scroller.clientHeight * 2.2;
-    const progress = scroller.scrollTop / Math.max(1, travel * .82);
+    const progress = scroller.scrollTop / Math.max(1, travel);
     // Layout measurements ignore scale, preventing scroll/transform feedback.
     const positions = images.map(image => image.offsetTop + image.parentElement.offsetTop);
     lines.forEach((line, i) => {
-      const amount = reduced.matches ? 1 : Math.max(0, Math.min(1, (progress - i * .19) / .16));
+      const reveal = Math.max(0, Math.min(1, (progress - i * .21) / .27));
+      const amount = reduced.matches ? 1 : reveal * reveal * (3 - 2 * reveal);
       line.style.opacity = String(amount);
       line.style.transform = 'translateY(' + (1 - amount) * 12 + 'px)';
     });

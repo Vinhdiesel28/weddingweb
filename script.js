@@ -346,7 +346,7 @@ $("#openInvitation").addEventListener("click", async () => {
   if ($("#openInvitation").disabled) return;
   $("#openInvitation").disabled = true;
   startWeddingMusic();
-  await Promise.all([...opening.querySelectorAll("img")].map(img => img.decode().catch(() => {})));
+  // Assets decode before reveal; do not block entry on a slow image.
   activate(0);
   opening.classList.add("is-opening");
   await new Promise(resolve => setTimeout(resolve, 500));
