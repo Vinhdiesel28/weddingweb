@@ -320,7 +320,7 @@ window.addEventListener("resize", () => {
   cancelAnimationFrame(frame); clearTimeout(wheelTimer); intentQueue.clear(); drag = null; busy = false; settlingTarget = null; activate(index);
 });
 function syncIntroVideo() {
-  if (opening.hidden || document.hidden || motionPreference.matches || navigator.connection?.saveData) { introVideo.pause(); return; }
+  if (!opening.classList.contains('is-opening') || opening.hidden || document.hidden || motionPreference.matches || navigator.connection?.saveData) { introVideo.pause(); return; }
   const source = mobileVideoLayout.matches ? introVideo.dataset.mobileSrc : introVideo.dataset.src;
   if (introVideo.getAttribute("src") !== source) introVideo.src = source;
   introVideo.muted = true; introVideo.play().catch(() => {});
@@ -349,6 +349,7 @@ $("#openInvitation").addEventListener("click", async () => {
   // Assets decode before reveal; do not block entry on a slow image.
   activate(0);
   opening.classList.add("is-opening");
+  syncIntroVideo();
   await new Promise(resolve => setTimeout(resolve, 500));
   revealPage();
 });
@@ -357,14 +358,16 @@ let opened = false;
 try { opened = sessionStorage.getItem("invitationOpened") === "true"; } catch {}
 if (opened && !new URLSearchParams(location.search).has("intro")) revealPage(); else syncIntroVideo();
 
-let photos = [...document.querySelectorAll("[data-photo] img")];
-document.querySelectorAll(".hero-background, .memory-stamp img").forEach(image => prepareImage(image));
+let photos = [...document.querySelectorAll("[data-photo] img")].map(image => ({ src: image.dataset.src || image.src, alt: image.alt }));
+document.querySelectorAll(".hero-background[src], .memory-stamp img[src]").forEach(image => prepareImage(image));
 const albumLoaded = (async () => {
+  await new Promise(resolve => document.addEventListener('album-needed', resolve, { once: true }));
   try {
     let library = null;
-    for (const source of ['/api/album', 'album/manifest.json']) {
+    const sources = location.hostname?.endsWith('github.io') ? ['album/manifest.json'] : ['/api/album', 'album/manifest.json'];
+    for (const source of sources) {
       try {
-        const response = await fetch(source, {cache:'no-store'});
+        const response = await fetch(source);
         if (!response.ok) continue;
         const candidate = await response.json();
         if (Array.isArray(candidate)) { library = candidate; break; }
@@ -387,6 +390,10 @@ const albumLoaded = (async () => {
 })();
 let photoIndex = 0;
 let depthViewer = null, photoSession = 0;
+// Warm local libraries only when Album is near, never during envelope loading.
+document.addEventListener('album-needed', () => {
+  import('./demo6-gallery.js').then(module => module.warmDemo6()).catch(() => {});
+}, { once: true });
 const photoDialog = $("#photoDialog");
 function showPhoto(i) {
   if (!photos.length) return;
@@ -400,19 +407,29 @@ document.querySelectorAll("[data-photo]").forEach(button => button.addEventListe
   await albumLoaded;
   if (!photos.length) return;
   showPhoto(+button.dataset.photo); photoDialog.showModal();
+  photoDialog.classList.add('demo6-viewer', 'demo6-loading');
+  photoDialog.querySelector('.depth-hint').textContent = 'Chạm ảnh hoặc vuốt ngang để chuyển · Esc để đóng';
   const session = ++photoSession;
   try {
-    const { createDepthGallery } = await import('./depth-gallery.js?v=4');
+    const { warmDemo6 } = await import('./demo6-gallery.js');
+    const { createDemo6 } = await warmDemo6();
     if (session !== photoSession || !photoDialog.open) return;
-    depthViewer = createDepthGallery(photoDialog, photos, photoIndex, showPhoto);
+    depthViewer = createDemo6({ dialog: photoDialog, photos, initial: photoIndex, onChange: showPhoto });
   } catch (error) {
     // The ordinary image viewer stays usable if WebGL or the module is unavailable.
     photoDialog.classList.add('depth-fallback');
+    photoDialog.classList.remove('demo6-loading');
     console.warn('Depth viewer unavailable; using the photo viewer.', error);
   }
 }));
 photoDialog.addEventListener('close', () => {
-  photoSession++; depthViewer?.dispose(); depthViewer = null; photoDialog.classList.remove('depth-fallback');
+  photoSession++; depthViewer?.dispose(); depthViewer = null; photoDialog.classList.remove('depth-fallback', 'demo6-ready', 'demo6-loading');
+});
+photoDialog.addEventListener('keydown', event => {
+  if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  const direction = event.key === 'ArrowLeft' ? -1 : 1;
+  if (depthViewer?.alive) depthViewer.go(direction); else showPhoto(photoIndex + direction);
 });
 $("#previousPhoto").addEventListener("click", () => depthViewer?.alive ? depthViewer.go(-1) : showPhoto(photoIndex - 1));
 $("#nextPhoto").addEventListener("click", () => depthViewer?.alive ? depthViewer.go(1) : showPhoto(photoIndex + 1));

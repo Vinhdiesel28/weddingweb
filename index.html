@@ -10,17 +10,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pinyon+Script&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=webp-v75" />
-<script type="module" src="opening-loading.js?v=73"></script>
-<link rel="stylesheet" href="album-scroll.css?v=lora-v69" />
+<link rel="stylesheet" href="styles.css?v=loading-system-font-v80" />
+<script type="module" src="opening-loading.js?v=77"></script>
+<link rel="stylesheet" href="album-scroll.css?v=script-verse-v83" />
 <script type="module" src="album-scroll.js?v=74"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.183.0/build/three.module.js"}}</script>
-<script type="module" src="script.js?v=opening-loading-v73"></script>
+<script type="module" src="script.js?v=demo6-v81"></script>
+<link rel="stylesheet" href="demo6-gallery.css?v=81" />
+<script type="module" src="deferred-media.js?v=80"></script>
 </head>
 <body class="is-locked">
 <audio id="weddingMusic" src="assets/wedding-music.mp3" preload="none" loop hidden></audio>
 <div class="opening" id="opening" role="dialog" aria-modal="true" aria-label="Mở thiệp cưới">
-  <div class="opening-loader" role="status" aria-live="polite"><span class="script">Một chút chờ đợi…</span><small>Thiệp của chúng mình đang mở</small></div>
+  <div class="opening-loader" role="status" aria-live="polite"><span class="loading-title">Một chút chờ đợi…</span><small>Thiệp của chúng mình đang mở</small></div>
   <div class="opening-film" aria-hidden="true"><video id="introVideo" muted loop playsinline preload="none" poster="assets/webp/intro-poster.webp" data-src="video/PixVerse_V6_Image_Text_540P_4–5s_seamless_loop.mp4" data-mobile-src="video/PixVerse_V6_Image_Text_540P_4–5s_seamless_loop dienthoai.mp4" tabindex="-1" disablepictureinpicture></video></div>
   <div class="opening__copy"><p class="eyebrow"></p><h1 class="script"> <span></span> </h1></div>
   <button class="envelope-button" id="openInvitation" type="button" disabled aria-label="Mở thiệp cưới của Thiệp và Trang">
@@ -37,7 +39,7 @@
   <main class="deck" id="main" aria-label="Thiệp cưới gồm 6 trang" aria-roledescription="trình chiếu">
     <section class="slide is-active" id="welcome" data-title="Chào mừng" aria-label="1 trên 6: Chào mừng" aria-roledescription="trang" tabindex="-1">
       <div class="slide-scroll welcome-cover" data-scroll>
-        <img class="hero-background" src="assets/webp/welcome.webp" alt="Thiệp và Trang bên hồ Đà Lạt lúc bình minh" width="4528" height="3024" fetchpriority="high" decoding="async" draggable="false" />
+        <img class="hero-background" data-src="assets/webp/welcome.webp" alt="Thiệp và Trang bên hồ Đà Lạt lúc bình minh" width="4528" height="3024" fetchpriority="high" decoding="async" draggable="false" />
         <div class="hero-shade" aria-hidden="true"></div>
         <div class="hero-copy">
           <p class="hero-eyebrow"></p>
@@ -69,7 +71,7 @@
       </div>
     </section>
     <section class="slide" id="venue" data-title="Địa điểm" aria-label="3 trên 6: Địa điểm" aria-roledescription="trang" tabindex="-1" inert aria-hidden="true">
-      <div class="venue-film" aria-hidden="true"><video data-slide-video data-src="video/venue-background.mp4" muted loop playsinline preload="none" poster="assets/webp/venue-poster.webp" tabindex="-1" disablepictureinpicture></video></div>
+      <div class="venue-film" aria-hidden="true"><video data-slide-video data-src="video/venue-background.mp4" muted loop playsinline preload="none" data-poster="assets/webp/venue-poster.webp" tabindex="-1" disablepictureinpicture></video></div>
       <div class="slide-scroll venue-layout" data-scroll>
         <article class="venue-content">
           <p class="venue-eyebrow">Địa điểm tiệc cưới</p>
@@ -101,11 +103,11 @@
           <p class="album-verse">Hay là đôi ta hẹn ước từ hư vô<br />Để gặp nhau chỉ khi vừa ngày giờ<br />Anh và em bước chung đoạn đường đời<br />Mình yêu nhau có trời đất biết</p>
         </div>
         <div class="album-mosaic" aria-label="Album ảnh kỷ niệm">
-          <button class="memory-stamp is-landscape" data-photo="0" aria-label="Xem ảnh album 01"><img src="album/webp/01-jpg-640.webp" alt="Ảnh album 01" decoding="async" draggable="false" /></button>
-          <button class="memory-stamp is-portrait" data-photo="1" aria-label="Xem ảnh album 02"><img src="album/webp/02-jpg-640.webp" alt="Ảnh album 02" decoding="async" draggable="false" /></button>
-          <button class="memory-stamp is-portrait" data-photo="2" aria-label="Xem ảnh album 03"><img src="album/webp/03-jpg-640.webp" alt="Ảnh album 03" decoding="async" draggable="false" /></button>
-          <button class="memory-stamp is-portrait" data-photo="3" aria-label="Xem ảnh album 04"><img src="album/webp/04-jpg-640.webp" alt="Ảnh album 04" decoding="async" draggable="false" /></button>
-          <button class="memory-stamp is-portrait" data-photo="4" aria-label="Xem ảnh album 05"><img src="album/webp/05-jpg-640.webp" alt="Ảnh album 05" decoding="async" draggable="false" /></button>
+          <button class="memory-stamp is-landscape" data-photo="0" aria-label="Xem ảnh album 01"><img data-src="album/webp/01-jpg-640.webp" alt="Ảnh album 01" decoding="async" draggable="false" /></button>
+          <button class="memory-stamp is-portrait" data-photo="1" aria-label="Xem ảnh album 02"><img data-src="album/webp/02-jpg-640.webp" alt="Ảnh album 02" decoding="async" draggable="false" /></button>
+          <button class="memory-stamp is-portrait" data-photo="2" aria-label="Xem ảnh album 03"><img data-src="album/webp/03-jpg-640.webp" alt="Ảnh album 03" decoding="async" draggable="false" /></button>
+          <button class="memory-stamp is-portrait" data-photo="3" aria-label="Xem ảnh album 04"><img data-src="album/webp/04-jpg-640.webp" alt="Ảnh album 04" decoding="async" draggable="false" /></button>
+          <button class="memory-stamp is-portrait" data-photo="4" aria-label="Xem ảnh album 05"><img data-src="album/webp/05-jpg-640.webp" alt="Ảnh album 05" decoding="async" draggable="false" /></button>
         </div>
         </div>
         <div class="album-footer">

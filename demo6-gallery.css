@@ -1,0 +1,16 @@
+/* Component: demo-6 photo viewer. Uses the wedding site's existing palette/type. */
+.demo6-stage { position:absolute; inset:0; z-index:1; touch-action:pan-y; cursor:pointer; }
+.demo6-stage canvas { display:block; width:100%; height:100%; }
+.lightbox.demo6-viewer figure { inset:0; }
+.lightbox.demo6-viewer figure img { width:100%; height:100%; max-height:100%; object-fit:cover; }
+.lightbox.demo6-ready figure img { opacity:0; }
+.lightbox.demo6-viewer .depth-hint { z-index:2; max-width:65%; text-shadow:0 1px 5px var(--ink); }
+.lightbox.demo6-viewer figcaption { z-index:2; text-shadow:0 1px 5px var(--ink); }
+.lightbox.demo6-viewer .lightbox-controls button,
+.lightbox.demo6-viewer .dialog-close { background:var(--ink); color:var(--paper); }
+.lightbox.demo6-viewer .lightbox-controls button:active { transform:scale(.96); }
+.lightbox.demo6-loading .lightbox-controls { opacity:.65; }
+.lightbox.demo6-loading::after { content:'Đang tải ảnh…'; position:absolute; z-index:2; top:72px; left:24px; font:13px/1.5 var(--sans); color:var(--paper); background:var(--ink); padding:8px 12px; pointer-events:none; }
+@media (prefers-reduced-motion:reduce) {
+  .lightbox.demo6-viewer figure img { animation:none; }
+}
