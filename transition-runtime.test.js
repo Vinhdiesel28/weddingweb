@@ -42,7 +42,7 @@ function runtime(initial = 'welcome', reduced = false) {
     performance:{now:()=>now},
     matchMedia:q=>({matches:q.includes('reduced-motion') && reduced,addEventListener(){}}),
     sessionStorage:{getItem:()=> 'true',setItem(){}},
-    getComputedStyle:()=>({touchAction:'pinch-zoom'}),
+    getComputedStyle:element=>({touchAction:'pinch-zoom',overflowY:element.overflowY || 'auto'}),
     setTimeout:(fn,delay)=>schedule(fn,delay),clearTimeout:key=>jobs.delete(key),
     requestAnimationFrame:fn=>schedule(fn,16),cancelAnimationFrame:key=>jobs.delete(key),
   };
@@ -81,6 +81,15 @@ test('a strong continuous wheel burst only advances one page', () => {
   assert.equal(r.active(),'invitation');
 });
 
+test('Welcome decorative overflow does not trap wheel navigation', () => {
+  const r = runtime();
+  r.slides[0].content.overflowY = 'hidden';
+  r.slides[0].content.scrollHeight = 1000;
+  for (let i=0;i<3;i++) { r.wheel(120); r.advance(20); }
+  r.advance(1000);
+  assert.equal(r.active(), 'invitation');
+});
+
 test('a new wheel burst after quiet can advance again', () => {
   const r = runtime();
   for (let i=0;i<3;i++) { r.wheel(120); r.advance(20); }
@@ -88,6 +97,18 @@ test('a new wheel burst after quiet can advance again', () => {
   for (let i=0;i<3;i++) { r.wheel(120); r.advance(20); }
   r.advance(1000);
   assert.equal(r.active(),'venue');
+});
+
+test('wheel up leaves a long album after reaching its top without a pause', () => {
+  const r = runtime('album');
+  const content = r.slides[3].content;
+  content.scrollHeight = 2400; content.scrollTop = 120;
+  r.wheel(-120); r.advance(20);
+  // The browser consumed the native scroll to the top.
+  content.scrollTop = 0;
+  for (let i=0;i<3;i++) { r.wheel(-120); r.advance(20); }
+  r.advance(1000);
+  assert.equal(r.active(), 'venue');
 });
 test('a second swipe accelerates the first landing without skipping a page', () => {
   const r = runtime(); r.swipe(260); r.advance(30); r.swipe(260,2);

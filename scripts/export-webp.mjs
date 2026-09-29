@@ -15,6 +15,8 @@ const assets = [
   ['ảnh/nhành hoa.png', 'envelope-flower', 900],
   ['ảnh/con bướm giấy trang trí bao thư2.png', 'envelope-butterfly', 640],
   ['assets/thiep-trang-lake.jpg', 'welcome', 2400],
+  ['ảnh/cô dâu chú rể.png', 'welcome-couple', 1600],
+  ['ảnh/cảnh vật đằng sau.png', 'welcome-scenery', 1920],
   ['assets/venue-poster.jpg', 'venue-poster', 1920],
   ['assets/invitation-new-wide.jpg', 'invitation-wide', 2400],
   ['assets/invitation-new-portrait.jpg', 'invitation-portrait', 1920],

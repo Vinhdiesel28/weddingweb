@@ -12,7 +12,7 @@ export function warmDemo6() {
   if (!libraries) libraries = (async () => {
     if (!window.THREE) await loadScript('./vendor/demo6/js/three.js');
     if (!window.TweenMax) await loadScript('./vendor/demo6/js/gsap.js');
-    return import('./vendor/demo6/js/demo6.js');
+    return import('./vendor/demo6/js/demo6.js?v=86');
   })().catch(error => { libraries = null; throw error; });
   return libraries;
 }

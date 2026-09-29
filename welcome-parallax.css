@@ -1,0 +1,13 @@
+.welcome-scene { position:absolute; inset:0; z-index:-2; opacity:0; pointer-events:none; transition:opacity .5s; }
+.welcome-scene.is-ready { opacity:1; }
+.welcome-scene .welcome-layer { width:100%; height:100%; }
+.welcome-layer img { position:absolute; max-width:none; pointer-events:none; }
+.welcome-layer--back img { inset:-4%; width:108%; height:108%; object-fit:cover; object-position:center 65%; }
+.welcome-layer--front img { bottom:-2%; left:50%; transform:translateX(-50%); width:min(105dvh,100%); height:auto; }
+.welcome-cover:has(.welcome-scene.is-ready) > .hero-background { opacity:0; }
+@media (max-width:720px) {
+  .welcome-layer--front img { width:140%; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .welcome-scene { transition:none; }
+}

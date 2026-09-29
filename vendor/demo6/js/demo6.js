@@ -1,5 +1,5 @@
 // Demo 6 shader from Codrops WebGL Image Transitions (2019).
-import { Sketch } from './sketch.js';
+import { Sketch } from './sketch.js?v=86';
 export function createDemo6(options) { return new Sketch({
     ...options,
 	debug: false,

@@ -33,7 +33,7 @@ export class Sketch {
       if (!this.drag || this.drag.id !== event.pointerId) return;
       const dx = event.clientX - this.drag.x, dy = event.clientY - this.drag.y; this.drag = null;
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) this.go(dx < 0 ? 1 : -1);
-      else if (Math.abs(dx) < 12 && Math.abs(dy) < 12) this.go(1);
+      // A tap reveals the modal controls; only a swipe changes the photo.
     });
     this.listen(this.stage, 'pointercancel', () => { this.drag = null; });
     this.listen(document, 'visibilitychange', () => {

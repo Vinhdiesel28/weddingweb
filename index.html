@@ -15,9 +15,11 @@
 <link rel="stylesheet" href="album-scroll.css?v=mobile-verse-v84" />
 <script type="module" src="album-scroll.js?v=74"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.183.0/build/three.module.js"}}</script>
-<script type="module" src="script.js?v=demo6-v81"></script>
-<link rel="stylesheet" href="demo6-gallery.css?v=81" />
+<script type="module" src="script.js?v=welcome-scroll-v90"></script>
+<link rel="stylesheet" href="demo6-gallery.css?v=controls-v86" />
 <script type="module" src="deferred-media.js?v=80"></script>
+<link rel="stylesheet" href="welcome-parallax.css?v=88" />
+<script type="module" src="welcome-parallax.js?v=88"></script>
 </head>
 <body class="is-locked">
 <audio id="weddingMusic" src="assets/wedding-music.mp3" preload="none" loop hidden></audio>
@@ -40,6 +42,10 @@
     <section class="slide is-active" id="welcome" data-title="Chào mừng" aria-label="1 trên 6: Chào mừng" aria-roledescription="trang" tabindex="-1">
       <div class="slide-scroll welcome-cover" data-scroll>
         <img class="hero-background" data-src="assets/webp/welcome.webp" alt="Thiệp và Trang bên hồ Đà Lạt lúc bình minh" width="4528" height="3024" fetchpriority="high" decoding="async" draggable="false" />
+        <div class="welcome-scene" id="welcomeScene" aria-hidden="true">
+          <div class="welcome-layer welcome-layer--back" data-depth="0.15"><img data-src="assets/webp/welcome-scenery.webp" alt="" width="1448" height="1086" decoding="async" /></div>
+          <div class="welcome-layer welcome-layer--front" data-depth="0.55"><img data-src="assets/webp/welcome-couple.webp" alt="" width="1448" height="1086" decoding="async" /></div>
+        </div>
         <div class="hero-shade" aria-hidden="true"></div>
         <div class="hero-copy">
           <p class="hero-eyebrow"></p>

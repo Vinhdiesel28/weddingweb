@@ -183,6 +183,8 @@ function go(target, focus = true) {
 }
 function canScroll(target, direction) {
   const scroller = target.closest("[data-scroll]");
+  // Decorative overflow (Welcome parallax) cannot consume native wheel input.
+  if (!scroller || ['hidden', 'clip'].includes(getComputedStyle(scroller).overflowY)) return false;
   return scroller && (direction > 0
     ? scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 2
     : scroller.scrollTop > 2);
@@ -201,7 +203,13 @@ deck.addEventListener("wheel", event => {
     clearTimeout(wheelTimer);
     wheelConsumed = false; wheelNative = canScroll(event.target, direction); wheelDistance = 0;
   }
-  if (wheelNative) return;
+  if (wheelNative) {
+    if (canScroll(event.target, direction)) return;
+    // Reaching the top/bottom of a long section must hand control back
+    // to page navigation, even when the wheel gesture is still continuing.
+    wheelNative = false;
+    wheelDistance = 0;
+  }
   event.preventDefault();
   if (!ready || document.querySelector("dialog[open]") || drag) return;
   if (wheelConsumed) return;
@@ -392,9 +400,20 @@ let photoIndex = 0;
 let depthViewer = null, photoSession = 0;
 // Warm local libraries only when Album is near, never during envelope loading.
 document.addEventListener('album-needed', () => {
-  import('./demo6-gallery.js').then(module => module.warmDemo6()).catch(() => {});
+  import('./demo6-gallery.js?v=86').then(module => module.warmDemo6()).catch(() => {});
 }, { once: true });
 const photoDialog = $("#photoDialog");
+let photoControlsTimer;
+function revealPhotoControls() {
+  clearTimeout(photoControlsTimer);
+  photoDialog.classList.remove('controls-hidden');
+  photoControlsTimer = setTimeout(() => {
+    if (photoDialog.open) photoDialog.classList.add('controls-hidden');
+  }, 2500);
+}
+photoDialog.addEventListener('pointerdown', revealPhotoControls);
+photoDialog.addEventListener('keydown', revealPhotoControls);
+photoDialog.addEventListener('focusin', revealPhotoControls);
 function showPhoto(i) {
   if (!photos.length) return;
   photoIndex = (i + photos.length) % photos.length;
@@ -407,11 +426,12 @@ document.querySelectorAll("[data-photo]").forEach(button => button.addEventListe
   await albumLoaded;
   if (!photos.length) return;
   showPhoto(+button.dataset.photo); photoDialog.showModal();
+  revealPhotoControls();
   photoDialog.classList.add('demo6-viewer', 'demo6-loading');
-  photoDialog.querySelector('.depth-hint').textContent = 'Chạm ảnh hoặc vuốt ngang để chuyển · Esc để đóng';
+  photoDialog.querySelector('.depth-hint').textContent = 'Chạm để hiện nút · Vuốt ngang để chuyển ảnh · Esc để đóng';
   const session = ++photoSession;
   try {
-    const { warmDemo6 } = await import('./demo6-gallery.js');
+    const { warmDemo6 } = await import('./demo6-gallery.js?v=86');
     const { createDemo6 } = await warmDemo6();
     if (session !== photoSession || !photoDialog.open) return;
     depthViewer = createDemo6({ dialog: photoDialog, photos, initial: photoIndex, onChange: showPhoto });
@@ -423,6 +443,8 @@ document.querySelectorAll("[data-photo]").forEach(button => button.addEventListe
   }
 }));
 photoDialog.addEventListener('close', () => {
+  clearTimeout(photoControlsTimer);
+  photoDialog.classList.remove('controls-hidden');
   photoSession++; depthViewer?.dispose(); depthViewer = null; photoDialog.classList.remove('depth-fallback', 'demo6-ready', 'demo6-loading');
 });
 photoDialog.addEventListener('keydown', event => {
