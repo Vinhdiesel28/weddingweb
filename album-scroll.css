@@ -42,10 +42,11 @@ body.is-ready #album.is-active .album-lyrics > h2 {
 #album .album-mosaic .memory-stamp:nth-child(5) { grid-area:16/1/23/3; }
 #album .memory-stamp img { position:absolute; inset:0; }
 @media (max-width:720px) {
-  #album .album-lyrics { padding:20px 14px; }
-  #album .album-lyrics h2 { font-size:clamp(32px,8vw,48px); margin-bottom:20px; }
-  #album .album-verse { font-size:clamp(20px,4.7vw,32px); line-height:1.8; }
-  #album .album-mosaic { width:96%; height:185dvh; gap:16px; padding:6dvh 0 8dvh; }
+  #album .album-lyrics { padding:clamp(64px,12dvh,104px) 16px 20px; }
+  #album .album-lyrics h2 { font-size:clamp(36px,9vw,56px); margin-bottom:16px; }
+  #album .album-verse { font-size:clamp(23px,5.7vw,36px); line-height:1.65; margin:0; }
+  /* Give the final full-width photograph enough height for the complete verse. */
+  #album .album-mosaic { width:96%; height:205dvh; gap:16px; padding:6dvh 0 8dvh; grid-template-rows:repeat(15,minmax(0,1fr)) repeat(7,minmax(0,1.45fr)); }
 }
 @media (prefers-reduced-motion:reduce) {
   #album .album-line { opacity:1 !important; transform:none !important; }
