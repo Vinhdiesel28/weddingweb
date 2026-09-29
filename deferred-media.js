@@ -8,7 +8,10 @@ function loadSlide(slide) {
   loaded.add(slide);
   slide.classList.add('media-ready');
   slide.querySelectorAll('img[data-src]').forEach(image => prepareImage(image, image.dataset.src));
-  slide.querySelectorAll('video[data-poster]').forEach(video => { video.poster = video.dataset.poster; });
+  slide.querySelectorAll('video[data-poster]').forEach(video => {
+    video.poster = video.dataset.poster;
+    video.parentElement.style.backgroundImage = `url("${video.dataset.poster}")`;
+  });
   if (slide.id === 'album') document.dispatchEvent(new Event('album-needed'));
 }
 function sync() {

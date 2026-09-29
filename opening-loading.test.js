@@ -31,5 +31,5 @@ test('offscreen image URLs are deferred in HTML', () => {
   const html = readFileSync(new URL('./index.html', import.meta.url), 'utf8');
   assert.doesNotMatch(html, /<img[^>]*\ssrc="album\//);
   assert.match(html, /data-src="assets\/webp\/welcome.webp"/);
-  assert.match(html, /data-poster="assets\/webp\/venue-poster.webp"/);
+  assert.match(html, /data-poster="assets\/webp\/venue-first-frame.webp"/);
 });

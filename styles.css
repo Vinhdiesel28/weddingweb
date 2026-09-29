@@ -294,8 +294,9 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
 
 /* Venue video stays behind the gesture/scroll surface and never captures input. */
 #venue { background:#18272d; color:#fff3de; }
-.venue-film { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
-.venue-film video { width:100%; height:100%; object-fit:cover; }
+.venue-film { position:absolute; inset:0; pointer-events:none; overflow:hidden; background-size:cover; background-position:center; }
+.venue-film video { width:100%; height:100%; object-fit:cover; opacity:0; }
+.venue-film video.has-video-frame { opacity:1; }
 .venue-film::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,#101e281a,#101e2859 55%,#101e2873); }
 .slide-scroll.venue-layout { position:relative; width:100%; padding:32px 24px; display:flex; }
 .venue-content { width:min(1060px,100%); position:relative; margin:auto; text-align:center; padding:40px 24px; border:1px solid #deca9270; text-shadow:0 2px 6px #000c,0 1px 2px #0009; }

@@ -11,6 +11,11 @@ const mobileVideoLayout = matchMedia("(max-width: 720px)");
 const opening = $("#opening");
 const introVideo = $("#introVideo");
 const slideVideos = [...document.querySelectorAll("[data-slide-video]")];
+slideVideos.forEach(video => {
+  const reveal = () => video.classList.add('has-video-frame');
+  if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(reveal);
+  else video.addEventListener('playing', reveal, { once: true });
+});
 function syncSlideVideos() {
   slideVideos.forEach(video => {
     const visible = opening.hidden && !document.hidden && video.closest(".slide").classList.contains("is-active");
