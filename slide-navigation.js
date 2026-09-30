@@ -19,7 +19,17 @@ export class IntentQueue {
 }
 export class Gesture {
   constructor(count, threshold = 150) { this.count = count; this.threshold = threshold; this.reset(0); }
-  reset(index) { this.index = index; this.target = index; this.distance = 0; this.progress = 0; }
+  reset(index) { this.index = index; this.target = index; this.distance = 0; this.progress = 0; this.samples = []; }
+  track(distance, time) {
+    this.samples.push({ distance, time });
+    while (this.samples.length > 2 && this.samples[1].time < time - 120) this.samples.shift();
+  }
+  releaseFlick(time) {
+    const last = this.samples.at(-1), first = this.samples[0];
+    if (!last || !first || time - last.time > 120 || Math.abs(this.distance) < 72) return this.index;
+    const velocity = (last.distance - first.distance) / Math.max(16, time - first.time);
+    return Math.abs(velocity) >= .65 && Math.sign(velocity) === Math.sign(this.distance) ? this.target : this.index;
+  }
   move(distance) {
     this.distance = distance;
     const direction = Math.sign(distance);

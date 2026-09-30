@@ -1,6 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Gesture, consumeScroll, verticalPose, IntentQueue } from './slide-navigation.js';
+
+test('touch flick requires recent speed, not just a long drag', () => {
+  const g = new Gesture(6, 400); g.reset(1);
+  g.track(0, 0); g.move(150); g.track(150, 120);
+  assert.equal(g.releaseFlick(130), 2);
+  assert.equal(g.releaseFlick(400), 1);
+  g.reset(1); g.track(0, 0); g.move(300); g.track(300, 1200);
+  assert.equal(g.releaseFlick(1210), 1);
+  g.reset(1); g.track(0, 0); g.move(-120); g.track(-120, 100);
+  assert.equal(g.releaseFlick(110), 0);
+  g.reset(1); g.track(0, 0); g.move(35); g.track(35, 20);
+  assert.equal(g.releaseFlick(25), 1);
+});
 test('vertical reveal matches the outgoing edge in both directions', () => {
   assert.equal(verticalPose(.5, 1).outgoingY, -50);
   assert.equal(verticalPose(.5, 1).clip, 'inset(50% 0 0 0)');

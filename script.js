@@ -1,4 +1,4 @@
-import { Gesture, consumeScroll, verticalPose, IntentQueue } from "./slide-navigation.js";
+import { Gesture, consumeScroll, verticalPose, IntentQueue } from "./slide-navigation.js?v=92";
 import { prepareImage } from "./image-loading.js";
 const $ = selector => document.querySelector(selector);
 const slides = [...document.querySelectorAll(".slide")];
@@ -239,8 +239,9 @@ function begin(event) {
     traceSwipe("Không nhận: intro/hộp thoại/ô nhập liệu"); return;
   }
   // Keep an independent gesture while an earlier transition finishes.
-  const model = new Gesture(slides.length, Math.max(78, Math.min(135, innerHeight * .15)));
+  const model = new Gesture(slides.length, event.pointerType === 'touch' ? innerHeight * .5 : Math.max(78, Math.min(135, innerHeight * .15)));
   model.reset(busy ? settlingTarget : index);
+  model.track(0, performance.now());
   clearTimeout(wheelTimer);
 
   drag = {
@@ -275,6 +276,7 @@ function dragging(event) {
     drag.mode = "deck";
   }
   drag.distance += delta;
+  drag.model.track(drag.distance, performance.now());
   traceSwipe("Kéo: " + Math.round(drag.distance) + "/" + Math.round(drag.model.threshold) + "px · " + drag.pointerType, true);
   move(drag.distance, drag.model);
 }
@@ -285,7 +287,7 @@ function end(cancelled = false) {
   if (deck.hasPointerCapture(finished.pointerId)) deck.releasePointerCapture(finished.pointerId);
   if (finished.mode === "deck" || finished.mode === "scroll") suppressClickUntil = performance.now() + 400;
   if (finished.mode === "deck") {
-    const target = finished.model.release();
+    const target = finished.pointerType === 'touch' ? finished.model.releaseFlick(performance.now()) : finished.model.release();
     if (busy) {
       if (!cancelled && target !== finished.model.index) intentQueue.put({ direction: Math.sign(target - finished.model.index), focus: true });
     } else {
