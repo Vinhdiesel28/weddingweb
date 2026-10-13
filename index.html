@@ -5,19 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="description" content="Thiệp cưới Thiệp & Trang — cùng viết tiếp câu chuyện của chúng mình." />
 <meta name="theme-color" content="#f0ede6" />
-<title>tinh & iu</title>
+<title>Thiệp và Trang</title>
 <link rel="icon" href="assets/monogram.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pinyon+Script&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=venue-poster-v91" />
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pinyon+Script&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css?v=venue-vertical-v127" />
 <script type="module" src="opening-loading.js?v=77"></script>
-<link rel="stylesheet" href="album-scroll.css?v=mobile-type-v93" />
-<script type="module" src="album-scroll.js?v=74"></script>
+<link rel="stylesheet" href="album-scroll.css?v=album-spacing-v124" />
+<script type="module" src="album-scroll.js?v=mountain-overlap-v125"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.183.0/build/three.module.js"}}</script>
-<script type="module" src="script.js?v=velocity-swipe-v92"></script>
+<script type="module" src="script.js?v=direct-map-v127"></script>
 <link rel="stylesheet" href="demo6-gallery.css?v=controls-v86" />
-<script type="module" src="deferred-media.js?v=91"></script>
+<script type="module" src="deferred-media.js?v=venue-warm-v126"></script>
+<link rel="stylesheet" href="couple-portraits.css?v=scroll-reveal-v5" />
+<script type="module" src="couple-portraits.js?v=scroll-reveal-v5"></script>
 </head>
 <body class="is-locked">
 <audio id="weddingMusic" src="assets/wedding-music.mp3" preload="none" loop hidden></audio>
@@ -46,6 +48,17 @@
           <h2 class="hero-names script"><span class="hero-person">Đức Thiệp</span> <span class="hero-amp">&</span> <span class="hero-person">Mai Trang</span></h2>
           <p class="hero-details"><span>20 . 10 . 2026</span></p>
         </div>
+        <div class="welcome-swipe-hint" aria-label="Vuốt lên để xem thêm">
+  <span class="welcome-swipe-arrow" aria-hidden="true">
+    <svg width="24" height="24" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor"
+         stroke-width="1.5" stroke-linecap="round"
+         stroke-linejoin="round">
+      <path d="m6 15 6-6 6 6"/>
+    </svg>
+  </span>
+  <span>Vuốt để xem thêm</span>
+</div>
       </div>
     </section>
     <section class="slide" id="invitation" data-title="Kính mời" aria-label="2 trên 6: Kính mời" aria-roledescription="trang" tabindex="-1" inert aria-hidden="true">
@@ -70,6 +83,26 @@
         </article>
       </div>
     </section>
+    <section class="slide" id="couple" data-title="Cô dâu và chú rể" aria-label="Cô dâu và chú rể" tabindex="-1">
+      <div class="slide-scroll couple-portraits" data-scroll>
+        <header class="couple-intro" data-couple-reveal>
+          <img class="couple-corner-flower" data-src="ảnh/hoaa1.png" alt="" aria-hidden="true" decoding="async" />
+          <h2>Hai trái tim<br />chung một nhịp</h2>
+          <span class="couple-rule" aria-hidden="true"></span>
+          <p>Đức Thiệp &amp; Mai Trang</p>
+        </header>
+        <div class="couple-portrait-list">
+          <figure class="couple-portrait" data-couple-reveal>
+            <img data-src="assets/webp/groom-portrait.webp" alt="Chú rể Đỗ Đức Thiệp cầm hoa bên hồ Đà Lạt" width="1000" height="1500" decoding="async" />
+            <figcaption><span>Chú rể</span><h3>Đỗ Đức Thiệp</h3></figcaption>
+          </figure>
+          <figure class="couple-portrait" data-couple-reveal>
+            <img data-src="assets/webp/bride-portrait.webp" alt="Cô dâu Nguyễn Thị Mai Trang bên hồ trong nắng" width="1000" height="1500" decoding="async" />
+            <figcaption><span>Cô dâu</span><h3>Nguyễn Thị Mai Trang</h3></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
     <section class="slide" id="venue" data-title="Địa điểm" aria-label="3 trên 6: Địa điểm" aria-roledescription="trang" tabindex="-1" inert aria-hidden="true">
       <div class="venue-film" aria-hidden="true"><video data-slide-video data-src="video/venue-background.mp4" muted loop playsinline preload="none" data-poster="assets/webp/venue-first-frame.webp" tabindex="-1" disablepictureinpicture></video></div>
       <div class="slide-scroll venue-layout" data-scroll>
@@ -81,14 +114,14 @@
               <!-- <p class="inv-kicker">Lễ gia tiên · Tại tư gia</p> -->
               <!-- <p class="inv-time">09:00 <span>|</span> 29.11.2025</p> -->
               <div class="inv-divider" aria-hidden="true">✧</div>
-              <p class="inv-welcome">Trân trọng kính mời Anh / Chị / Bạn<br />đến chung vui lễ cưới của hai con chúng tôi.</p>
+              <p class="inv-welcome">Trân trọng kính mời Quý khách <br />tới dự lễ thành hôn chung vui cùng chúng tôi.</p>
             </div>
             <div class="inv-reception">
               <p class="inv-kicker">Tiệc cưới · Thứ Bảy</p>
               <p class="inv-time">17:00 <span>|</span> 29.11.2025</p>
               <p class="inv-lunar">Nhằm ngày 10 tháng 10 năm Ất Tỵ</p>
               <address>03 Đường Micae<br />Xã Phượng Dực, TP.Hà Nội</address>
-              <button class="inv-map" id="openMap" aria-label="Xem bản đồ Royal Lotus Đà Nẵng">Bản đồ</button>
+              <a class="inv-map" id="openMap" href="https://www.google.com/maps/search/?api=1&amp;query=Nh%C3%A0%20th%E1%BB%9D%20T%C3%A2n%20%C4%90%E1%BB%99%2C%20H%E1%BB%93ng%20Minh%2C%20H%C3%A0%20N%E1%BB%99i" target="_blank" rel="noopener noreferrer" aria-label="Mở Google Maps đến Nhà thờ Tân Độ, Hồng Minh, Hà Nội">Bản đồ</a>
             </div>
           </div>
           <p class="venue-note script">Hẹn gặp bạn trong ngày chung đôi.</p>
@@ -98,9 +131,15 @@
     <section class="slide" id="album" data-title="Album" aria-label="4 trên 6: Album" aria-roledescription="trang" tabindex="-1" inert aria-hidden="true">
       <div class="slide-scroll album-split" data-scroll>
         <div class="album-story">
+        <div class="album-mountain-scene">
+        <div class="album-mountain-stage">
+          <img class="album-sky-layer" data-src="assets/webp/album-sky-ai.webp" alt="" aria-hidden="true" decoding="async" />
         <div class="album-lyrics">
-          <h2 class="script">Hẹn uớc từ hư vô</h2>
+          <img class="album-corner-flower" data-src="ảnh/hoaa1.png" alt="" aria-hidden="true" decoding="async" />
           <p class="album-verse">Hay là đôi ta hẹn ước từ hư vô<br />Để gặp nhau chỉ khi vừa ngày giờ<br />Anh và em bước chung đoạn đường đời<br />Mình yêu nhau có trời đất biết</p>
+        </div>
+          <div class="album-mountain-front" aria-hidden="true"><img data-src="assets/webp/album-mountain-ai.webp" alt="" decoding="async" /></div>
+        </div>
         </div>
         <div class="album-mosaic" aria-label="Album ảnh kỷ niệm">
           <button class="memory-stamp is-landscape" data-photo="0" aria-label="Xem ảnh album 01"><img data-src="album/webp/01-jpg-640.webp" alt="Ảnh album 01" decoding="async" draggable="false" /></button>
@@ -108,6 +147,9 @@
           <button class="memory-stamp is-portrait" data-photo="2" aria-label="Xem ảnh album 03"><img data-src="album/webp/03-jpg-640.webp" alt="Ảnh album 03" decoding="async" draggable="false" /></button>
           <button class="memory-stamp is-portrait" data-photo="3" aria-label="Xem ảnh album 04"><img data-src="album/webp/04-jpg-640.webp" alt="Ảnh album 04" decoding="async" draggable="false" /></button>
           <button class="memory-stamp is-portrait" data-photo="4" aria-label="Xem ảnh album 05"><img data-src="album/webp/05-jpg-640.webp" alt="Ảnh album 05" decoding="async" draggable="false" /></button>
+          <button class="memory-stamp is-portrait" data-photo="5" aria-label="Xem ảnh album 06"><img data-src="album/webp/06-jpg-640.webp" alt="Ảnh album 06" decoding="async" draggable="false" /></button>
+          <button class="memory-stamp is-portrait" data-photo="6" aria-label="Xem ảnh album 07"><img data-src="album/webp/07-jpg-640.webp" alt="Ảnh album 07" decoding="async" draggable="false" /></button>
+          <button class="memory-stamp is-portrait" data-photo="7" aria-label="Xem ảnh album 08"><img data-src="album/webp/08-jpg-640.webp" alt="Ảnh album 08" decoding="async" draggable="false" /></button>
         </div>
         </div>
         <div class="album-footer">

@@ -60,81 +60,44 @@ function runtime(initial = 'welcome', reduced = false) {
   const deck = get('.deck');
   function swipe(delta, pointerId = 1, cancel = false) {
     const active = slides.find(slide=>slide.classes.has('is-active'));
+    let prevented = false;
     const base = {pointerId,pointerType:'touch',isPrimary:true,button:0,clientX:150,
-      clientY:450,target:active.content,cancelable:true,preventDefault(){}};
+      clientY:450,target:active.content,cancelable:true,preventDefault(){ prevented = true; }};
     deck.fire('pointerdown',base);
     document.fire('pointermove',{...base,clientY:450-delta});
     advance(16);
     document.fire(cancel?'pointercancel':'pointerup',{...base,clientY:450-delta});
+    return prevented;
   }
   advance(1000);
   function wheel(delta) {
     const active = slides.find(slide=>slide.classes.has('is-active'));
-    deck.fire('wheel',{deltaY:delta,deltaX:0,deltaMode:0,ctrlKey:false,target:active.content,preventDefault(){}});
+    let prevented = false;
+    deck.fire('wheel',{deltaY:delta,deltaX:0,deltaMode:0,ctrlKey:false,target:active.content,preventDefault(){ prevented = true; }});
+    return prevented;
   }
   return {slides, advance, swipe, wheel, active:()=>slides.find(s=>s.classes.has('is-active')).id};
 }
-test('a strong continuous wheel burst only advances one page', () => {
+test('wheel input stays native instead of advancing a slide controller', () => {
   const r = runtime();
-  for (let i=0;i<60;i++) { r.wheel(120); r.advance(20); }
-  r.advance(1600);
-  assert.equal(r.active(),'invitation');
-});
-
-test('Welcome decorative overflow does not trap wheel navigation', () => {
-  const r = runtime();
-  r.slides[0].content.overflowY = 'hidden';
-  r.slides[0].content.scrollHeight = 1000;
-  for (let i=0;i<3;i++) { r.wheel(120); r.advance(20); }
-  r.advance(1000);
-  assert.equal(r.active(), 'invitation');
-});
-
-test('a new wheel burst after quiet can advance again', () => {
-  const r = runtime();
-  for (let i=0;i<3;i++) { r.wheel(120); r.advance(20); }
-  r.advance(400);
-  for (let i=0;i<3;i++) { r.wheel(120); r.advance(20); }
-  r.advance(1000);
-  assert.equal(r.active(),'venue');
-});
-
-test('wheel up leaves a long album after reaching its top without a pause', () => {
-  const r = runtime('album');
-  const content = r.slides[3].content;
-  content.scrollHeight = 2400; content.scrollTop = 120;
-  r.wheel(-120); r.advance(20);
-  // The browser consumed the native scroll to the top.
-  content.scrollTop = 0;
-  for (let i=0;i<3;i++) { r.wheel(-120); r.advance(20); }
-  r.advance(1000);
-  assert.equal(r.active(), 'venue');
-});
-test('a second swipe accelerates the first landing without skipping a page', () => {
-  const r = runtime(); r.swipe(260); r.advance(30); r.swipe(260,2);
-  r.advance(1100); assert.equal(r.active(),'venue');
-});
-test('touch swipe transitions vertically then resets all transient styles', () => {
-  const r = runtime(); r.swipe(260); r.advance(900);
-  assert.equal(r.active(),'invitation');
-  assert.equal(r.slides[1].style.clipPath,'');
-  assert.equal(r.slides[1].content.style.transform,'');
-});
-test('second touch swipe queues without interrupting the first animation', () => {
-  const r = runtime(); r.swipe(260); r.advance(80); r.swipe(260,2);
+  assert.equal(r.wheel(120), false);
   assert.equal(r.active(),'welcome');
-  r.advance(1800); assert.equal(r.active(),'venue');
 });
-test('opposite queued swipe returns to the starting page', () => {
-  const r = runtime(); r.swipe(260); r.advance(80); r.swipe(-260,2);
-  r.advance(1800); assert.equal(r.active(),'welcome');
+
+test('touch movement stays native instead of being captured as a swipe', () => {
+  const r = runtime();
+  assert.equal(r.swipe(300), false);
+  assert.equal(r.active(),'welcome');
 });
-test('short and cancelled touch swipes do not navigate', () => {
-  const r = runtime(); r.swipe(60); r.advance(500); assert.equal(r.active(),'welcome');
-  r.swipe(260,2,true); r.advance(500); assert.equal(r.active(),'welcome');
+
+test('all sections remain available in the continuous document flow', () => {
+  const r = runtime();
+  assert.ok(r.slides.every(slide => slide.inert === false));
 });
-test('last slide can swipe backward and reduced motion still navigates', () => {
-  const r = runtime('thanks'); r.swipe(-260); r.advance(900); assert.equal(r.active(),'rsvp');
-  const minimal = runtime('welcome',true); minimal.swipe(260); minimal.advance(32);
-  assert.equal(minimal.active(),'invitation');
+
+test('layout stylesheet keeps sections in normal flow with native touch action', () => {
+  const css = readFileSync(new URL('./styles.css',import.meta.url),'utf8');
+  assert.match(css, /\.deck\s*\{[^}]*position:relative[^}]*touch-action:auto/s);
+  assert.match(css, /\.slide\s*\{[^}]*position:relative[^}]*min-height:100dvh/s);
+  assert.match(css, /\.slide-scroll\s*\{[^}]*min-height:100dvh[^}]*overflow:visible[^}]*touch-action:auto/s);
 });

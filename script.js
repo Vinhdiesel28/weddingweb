@@ -3,7 +3,10 @@ import { prepareImage } from "./image-loading.js";
 const $ = selector => document.querySelector(selector);
 const slides = [...document.querySelectorAll(".slide")];
 const deck = $(".deck");
+deck.setAttribute('aria-label', 'Thiệp cưới gồm ' + slides.length + ' phần');
+slides.forEach((slide, i) => slide.setAttribute('aria-label', (i + 1) + ' trên ' + slides.length + ': ' + slide.dataset.title));
 const slideContents = slides.map(slide => slide.querySelector("[data-scroll]"));
+const continuousFlow = true;
 const intentQueue = new IntentQueue();
 let visualProgress = 0;
 const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
@@ -18,11 +21,20 @@ slideVideos.forEach(video => {
 });
 function syncSlideVideos() {
   slideVideos.forEach(video => {
-    const visible = opening.hidden && !document.hidden && video.closest(".slide").classList.contains("is-active");
+    const slide = video.closest('.slide');
+    const rect = slide.getBoundingClientRect();
+    const visible = opening.hidden && !document.hidden && rect.top < innerHeight && rect.bottom > 0;
+    const previous = slides[slides.indexOf(slide) - 1];
+    const near = opening.hidden && (previous?.classList.contains('is-active') || (rect.top < innerHeight + 400 && rect.bottom > 0));
+    if (near && !motionPreference.matches && !navigator.connection?.saveData && !video.getAttribute('src')) {
+      video.preload = 'auto';
+      video.src = video.dataset.src;
+      video.load();
+    }
     if (!visible || motionPreference.matches || navigator.connection?.saveData) { video.pause(); return; }
     if (!video.getAttribute("src")) video.src = video.dataset.src;
     video.muted = true;
-    video.play().catch(() => {}); // Keep the poster if mobile autoplay is unavailable.
+    if (video.paused) video.play().catch(() => {}); // Keep the poster if mobile autoplay is unavailable.
   });
 }
 const weddingMusic = $("#weddingMusic");
@@ -82,8 +94,8 @@ function activate(next, focus = false) {
   slides.forEach((slide, i) => {
     slide.classList.toggle("is-active", i === index);
     slide.classList.remove("is-preview");
-    slide.inert = i !== index;
-    slide.setAttribute("aria-hidden", String(i !== index));
+    slide.inert = continuousFlow ? false : i !== index;
+    slide.setAttribute("aria-hidden", continuousFlow ? "false" : String(i !== index));
     slide.style.opacity = ""; slide.style.transform = ""; slide.style.borderRadius = ""; slide.style.clipPath = "";
     slideContents[i].style.transform = ""; slideContents[i].style.opacity = "";
   });
@@ -194,8 +206,13 @@ function canScroll(target, direction) {
     ? scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 2
     : scroller.scrollTop > 2);
 }
-document.querySelectorAll("[data-go]").forEach(button => button.addEventListener("click", () => go(+button.dataset.go)));
+document.querySelectorAll("[data-go]").forEach(button => button.addEventListener("click", () => {
+  const target = Math.max(0, Math.min(slides.length - 1, +button.dataset.go));
+  if (continuousFlow) slides[target].scrollIntoView({ behavior: motionPreference.matches ? "auto" : "smooth", block: "start" });
+  else go(target);
+}));
 deck.addEventListener("wheel", event => {
+  if (continuousFlow) return;
   traceSwipe("Kéo: bánh xe " + Math.round(event.deltaY) + "px · tổng " + Math.round(wheelDistance) + "/360 · khóa " + busy, true);
   if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || editable(event.target)) return;
   const now = performance.now();
@@ -303,6 +320,7 @@ deck.addEventListener("click", event => {
 // A single Pointer Events pipeline for mouse, touch and pen. CSS reserves vertical
 // movement before the gesture starts, so native panning cannot cancel the swipe.
 deck.addEventListener("pointerdown", event => {
+  if (continuousFlow) return;
   if (!event.isPrimary) { end(true); return; }
   if (event.pointerType === "mouse" && event.button !== 0) return;
   begin(event);
@@ -319,8 +337,9 @@ deck.addEventListener("lostpointercapture", event => {
   if (event.target === deck && drag?.pointerId === event.pointerId) { traceSwipe("Mất quyền bắt pointer của trang"); end(true); }
 });
 window.addEventListener("blur", () => end(true));
-deck.addEventListener("dragstart", event => event.preventDefault());
+deck.addEventListener("dragstart", event => { if (!continuousFlow) event.preventDefault(); });
 document.addEventListener("keydown", event => {
+  if (continuousFlow) return;
   if (!ready || document.querySelector("dialog[open]") || interactive(event.target) || event.altKey || event.ctrlKey || event.metaKey) return;
   const direction = ["ArrowDown", "PageDown", " "].includes(event.key) ? 1 : ["ArrowUp", "PageUp"].includes(event.key) ? -1 : 0;
   if (direction && canScroll(slides[index].querySelector("[data-scroll]"), direction)) return;
@@ -329,11 +348,32 @@ document.addEventListener("keydown", event => {
   }
 });
 window.addEventListener("resize", () => {
+  if (continuousFlow) return;
   // Mobile address-bar/keyboard height changes must not cancel a live swipe.
   if (innerWidth === layoutWidth) return;
   layoutWidth = innerWidth;
   cancelAnimationFrame(frame); clearTimeout(wheelTimer); intentQueue.clear(); drag = null; busy = false; settlingTarget = null; activate(index);
 });
+let continuousSectionFrame = 0;
+function syncContinuousSection() {
+  continuousSectionFrame = 0;
+  if (!continuousFlow || !ready || document.querySelector("dialog[open]")) return;
+  syncSlideVideos();
+  const marker = Math.min(innerHeight - 1, Math.max(1, innerHeight * .42));
+  const next = slides.findIndex(slide => {
+    const rect = slide.getBoundingClientRect();
+    return rect.top <= marker && rect.bottom > marker;
+  });
+  if (next >= 0 && next !== index) activate(next);
+}
+if (continuousFlow) {
+  window.addEventListener("scroll", () => {
+    if (!continuousSectionFrame) continuousSectionFrame = requestAnimationFrame(syncContinuousSection);
+  }, { passive: true });
+  window.addEventListener("resize", () => {
+    if (!continuousSectionFrame) continuousSectionFrame = requestAnimationFrame(syncContinuousSection);
+  });
+}
 function syncIntroVideo() {
   if (!opening.classList.contains('is-opening') || opening.hidden || document.hidden || motionPreference.matches || navigator.connection?.saveData) { introVideo.pause(); return; }
   const source = mobileVideoLayout.matches ? introVideo.dataset.mobileSrc : introVideo.dataset.src;
@@ -389,7 +429,7 @@ const albumLoaded = (async () => {
       } catch {}
     }
     if (!library) return;
-    photos = library.slice(0, 5);
+    photos = library.slice(0, 8);
     document.querySelectorAll('.album-mosaic [data-photo]').forEach((button, i) => {
       button.hidden = !photos.length;
       if (!photos.length) return;
@@ -462,10 +502,6 @@ photoDialog.addEventListener('keydown', event => {
 });
 $("#previousPhoto").addEventListener("click", () => depthViewer?.alive ? depthViewer.go(-1) : showPhoto(photoIndex - 1));
 $("#nextPhoto").addEventListener("click", () => depthViewer?.alive ? depthViewer.go(1) : showPhoto(photoIndex + 1));
-function openVenueMap() {
-  $("#venueMap").src ||= $("#venueMap").dataset.src; $("#mapDialog").showModal();
-}
-$("#openMap").addEventListener("click", openVenueMap);
 document.querySelectorAll("[data-close]").forEach(button => button.addEventListener("click", () => document.getElementById(button.dataset.close).close()));
 const rsvpEndpoint = "https://script.google.com/macros/s/AKfycbwEhrSjdu_WBvdB24Q9ziQUxF0k0tmdR7gD9WuoAQ8MehRa5CNYJTfSi1_FhXF0_ghH/exec";
 $("#rsvpForm").addEventListener("submit", async event => {
