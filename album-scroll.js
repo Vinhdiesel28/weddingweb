@@ -14,6 +14,7 @@ if (scroller && verse) {
   const mountainScene = scroller.querySelector('.album-mountain-scene');
   const mountain = scroller.querySelector('.album-mountain-front');
   const mosaic = scroller.querySelector('.album-mosaic');
+  const ground = scroller.querySelector('.album-ground-block');
   let layout;
   function measure() {
     verse.style.fontSize = '';
@@ -23,36 +24,11 @@ if (scroller && verse) {
       verse.style.fontSize = (parseFloat(getComputedStyle(verse).fontSize) * availableWidth / widestLine * .97) + 'px';
     }
     const viewportHeight = mountainScene.querySelector('.album-mountain-stage').offsetHeight;
-    const mountainImage = mountain.querySelector('img');
-    const mountainHeight = mountainImage.offsetHeight || mountain.offsetWidth * 517 / 2171;
-    mountain.style.setProperty('--mountain-image-height', Math.max(0, mountainHeight - 1) + 'px');
-    // Compute the join once, outside scrolling. The gallery overlaps the lower
-    // half of the mountain at the end of its rise, in normal document flow.
-    // Reset khoảng cách cũ
-mosaic.style.transform = '';
-mosaic.style.marginBottom = '';
-mosaic.style.marginTop = '0px';
-
-// Vị trí đáy ảnh núi khi chuyển động kết thúc
-const travel = mountainScene.offsetHeight - viewportHeight;
-
-const mountainBottom =
-  mountainScene.getBoundingClientRect().top +
-  travel +
-  mountain.offsetTop +
-  mountainHeight -
-  viewportHeight * 0.92;
-
-// Vị trí bắt đầu thực tế của album
-const mosaicTop = mosaic.getBoundingClientRect().top;
-
-// Kéo album lên đúng sát chân núi
-const gap = mosaicTop - mountainBottom;
-
-mosaic.style.marginTop = reduced.matches
-  ? '0px'
-  : `${Math.round(-gap - 2)}px`;
-    const positions = images.map(image => image.offsetTop + image.parentElement.offsetTop);
+    ground.style.setProperty('--mountain-height', mountain.offsetHeight + 'px');
+    mosaic.style.transform = '';
+    mosaic.style.marginBottom = '';
+    mosaic.style.marginTop = '';
+    const positions = images.map(image => image.offsetTop + mosaic.offsetTop + ground.offsetTop);
     layout = { viewportHeight, positions, width: window.innerWidth };
   }
   let frame = 0;
@@ -60,15 +36,19 @@ mosaic.style.marginTop = reduced.matches
     frame = 0;
     const storyRect = story?.getBoundingClientRect();
     const { viewportHeight, positions } = layout;
-    if (mountainScene && mountain) {
+    let groundShift = 0;
+    if (mountainScene && ground) {
       const sceneRect = mountainScene.getBoundingClientRect();
       const stageHeight = mountainScene.querySelector('.album-mountain-stage').offsetHeight;
       const travel = Math.max(1, mountainScene.offsetHeight - stageHeight);
       const progress = Math.max(0, Math.min(1, -sceneRect.top / travel));
-      mountain.style.transform = reduced.matches ? 'none' : 'translate3d(0,' + (-progress * stageHeight * .92) + 'px,0)';
+      // Native document scrolling supplies the rest of the movement. Apply
+      // the original mountain speed to the shared mountain/gallery block.
+      groundShift = reduced.matches ? 0 : progress * (travel - stageHeight * 1.12);
+      ground.style.transform = 'translate3d(0,' + groundShift + 'px,0)';
     }
     images.forEach((image, i) => {
-      const entrance = Math.max(0, Math.min(1, (viewportHeight - storyRect.top - positions[i]) / Math.max(1, viewportHeight * .7)));
+      const entrance = Math.max(0, Math.min(1, (viewportHeight - storyRect.top - positions[i] - groundShift) / Math.max(1, viewportHeight * .7)));
       const eased = entrance * entrance * (3 - 2 * entrance);
       const scale = .84 + .16 * eased;
       image.style.transform = i === 0 || reduced.matches ? 'none' : 'scale(' + scale.toFixed(4) + ')';
