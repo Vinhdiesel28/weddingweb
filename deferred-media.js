@@ -3,6 +3,15 @@ import { prepareImage } from './image-loading.js';
 const opening = document.querySelector('#opening');
 const slides = [...document.querySelectorAll('.slide')];
 const loaded = new WeakSet();
+const warmedImages = new WeakSet();
+function warmAlbumLayers() {
+  document.querySelectorAll('.album-sky-layer[data-src], .album-mountain-front img[data-src]').forEach(image => {
+    if (warmedImages.has(image)) return;
+    warmedImages.add(image);
+    image.fetchPriority = 'high';
+    prepareImage(image, image.dataset.src);
+  });
+}
 let venuePosterRequested = false;
 function warmVenuePoster() {
   if (venuePosterRequested) return;
@@ -20,7 +29,9 @@ function loadSlide(slide) {
   if (!slide || loaded.has(slide)) return;
   loaded.add(slide);
   slide.classList.add('media-ready');
-  slide.querySelectorAll('img[data-src]').forEach(image => prepareImage(image, image.dataset.src));
+  slide.querySelectorAll('img[data-src]').forEach(image => {
+    if (!warmedImages.has(image)) prepareImage(image, image.dataset.src);
+  });
   slide.querySelectorAll('video[data-poster]').forEach(video => {
     video.poster = video.dataset.poster;
     video.parentElement.style.backgroundImage = `url("${video.dataset.poster}")`;
@@ -30,6 +41,7 @@ function loadSlide(slide) {
 function sync() {
   if (!opening.hidden && !opening.classList.contains('is-open')) return;
   warmVenuePoster();
+  warmAlbumLayers();
   slides.filter(slide => slide.classList.contains('is-active') || slide.classList.contains('is-preview')).forEach(loadSlide);
   // Warm only the next slide; do not start its video or preload the whole deck.
   const activeIndex = slides.findIndex(slide => slide.classList.contains('is-active'));
@@ -38,6 +50,6 @@ function sync() {
 const observer = new MutationObserver(sync);
 observer.observe(opening, { attributes: true, attributeFilter: ['class', 'hidden'] });
 slides.forEach(slide => observer.observe(slide, { attributes: true, attributeFilter: ['class'] }));
-document.addEventListener('opening-assets-ready', () => { loadSlide(slides[0]); warmVenuePoster(); }, { once: true });
-if (opening.classList.contains('opening-assets-ready')) { loadSlide(slides[0]); warmVenuePoster(); }
+document.addEventListener('opening-assets-ready', () => { loadSlide(slides[0]); warmVenuePoster(); warmAlbumLayers(); }, { once: true });
+if (opening.classList.contains('opening-assets-ready')) { loadSlide(slides[0]); warmVenuePoster(); warmAlbumLayers(); }
 sync();

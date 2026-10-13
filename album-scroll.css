@@ -1,10 +1,5 @@
 /* Static poem introduction followed by the photo album. */
-#album { --album-sky-height:max(320px,36.3vw); --album-heading-font:"Dela Gothic One",var(--sans); --album-body-font:var(--album-heading-font); --album-text:#ffdc62; background:#425819; color:var(--album-text); isolation:isolate; }
-#album::before { content:""; position:absolute; inset:var(--album-sky-height) 0 0; z-index:-2; background-position:center; background-size:100% 100%; pointer-events:none; }
-#album::after { content:""; position:absolute; top:0; left:50%; width:max(100%,calc(var(--album-sky-height) * 2.755)); transform:translateX(-50%); aspect-ratio:1598/941; z-index:-1; background-position:top center; background-size:100% 100%; mask-image:linear-gradient(to bottom,#000 0%,#000 72%,transparent 100%); pointer-events:none; }
-#album.media-ready::before { background-image:url("assets/webp/album-meadow-grass.webp"); }
-#album.media-ready::after { background-image:url("assets/webp/album-meadow-landscape.webp"); }
-#album::before, #album::after { filter:brightness(.7); }
+#album { --album-sky-height:max(320px,36.3vw); --album-ground:#3d451c; --album-heading-font:"Dela Gothic One",var(--sans); --album-body-font:var(--album-heading-font); --album-text:#ffdc62; background:var(--album-ground); color:var(--album-text); isolation:isolate; }
 #album .album-split { display:block; width:100%; padding:0; }
 .album-story { position:relative; isolation:isolate; }
 #album .album-lyrics {
@@ -23,11 +18,11 @@
 .album-line { display:block; white-space:nowrap; }
 .album-mountain-scene { position:relative; height:180svh; }
 .album-mountain-stage { position:sticky; top:0; height:100svh; overflow:clip; isolation:isolate; }
-#album .album-sky-layer { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(.7); z-index:0; }
+#album .album-sky-layer { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter: saturate(.5) brightness(.75) contrast(1.05);; z-index:0; }
 #album .album-mountain-stage .album-lyrics { height:64%; min-height:0; padding:24px 16px; z-index:1; }
-.album-mountain-front { position:absolute; top:68%; left:0; width:100%; height:160%; z-index:3; pointer-events:none; will-change:transform; }
-.album-mountain-front img { width:100%; height:42%; object-fit:fill; filter:brightness(.7); }
-.album-mountain-front::after { content:""; position:absolute; top:41%; bottom:0; left:0; right:0; background:#344516 url("assets/webp/album-meadow-grass.webp") center/100% 100%; filter:brightness(.7); }
+.album-mountain-front { position:absolute; top:68%; left:50%; width:max(100%,200svh); height:160svh; margin-left:calc(max(100%,200svh) / -2); z-index:3; pointer-events:none; will-change:transform; }
+.album-mountain-front img { width:100%; height:auto; max-width:none; filter:brightness(.7); }
+.album-mountain-front::after { content:""; position:absolute; top:var(--mountain-image-height,48svh); bottom:0; left:0; right:0; background:var(--album-ground); }
 @media (prefers-reduced-motion:reduce) {
   .album-mountain-scene { height:100svh; }
   .album-mountain-front { transform:none !important; }
@@ -65,4 +60,11 @@
   #album .album-mosaic { margin-top:0; }
   #album .album-line { opacity:1 !important; transform:none !important; }
   #album .memory-stamp { transform:none !important; }
+}
+
+
+#album .album-mosaic {
+  position: relative;
+  margin: 0 auto;
+  z-index: 4;
 }
