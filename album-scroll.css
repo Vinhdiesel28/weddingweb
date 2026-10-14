@@ -62,6 +62,10 @@
   #album .album-line { opacity:1 !important; transform:none !important; }
   #album .memory-stamp { transform:none !important; }
 }
+@media (pointer:coarse) {
+  .album-ground-block { transform:none !important; will-change:auto; margin-bottom:0; }
+  #album .memory-stamp { transform:none !important; }
+}
 
 
 #album .album-mosaic {
