@@ -2,8 +2,15 @@ const scroller = document.querySelector('#album [data-scroll]');
 const verse = document.querySelector('.album-verse');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const iosDevice = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const messengerBrowser = iosDevice && /FBAN|FBAV|FB_IAB|Messenger/i.test(navigator.userAgent);
+const appUserAgent = /FBAN|FBAV|FB_IAB|Messenger/i.test(navigator.userAgent);
+const standaloneBrowser = /Version\/[\d.]+.*Safari\/|CriOS\/|FxiOS\/|EdgiOS\//i.test(navigator.userAgent);
+const messengerBrowser = iosDevice && (appUserAgent || !standaloneBrowser);
 document.documentElement.classList.toggle('ios-messenger', messengerBrowser);
+let appViewportWidth = window.innerWidth;
+function freezeAppViewport() {
+  document.documentElement.style.setProperty('--album-app-height', window.innerHeight + 'px');
+}
+if (messengerBrowser) freezeAppViewport();
 if (scroller && verse) {
   const lines = verse.innerHTML.split(/<br\s*\/?\s*>/i).map(text => {
     const line = document.createElement('span');
@@ -67,7 +74,13 @@ if (scroller && verse) {
   function schedule() { if (!frame) frame = requestAnimationFrame(paint); }
   if (!messengerBrowser) window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', () => {
-    if (window.innerWidth !== layout.width) { measure(); schedule(); }
+    if (window.innerWidth !== layout.width) {
+      if (messengerBrowser && window.innerWidth !== appViewportWidth) {
+        appViewportWidth = window.innerWidth;
+        freezeAppViewport();
+      }
+      measure(); schedule();
+    }
   });
   mountain?.querySelector('img').addEventListener('load', () => { measure(); schedule(); });
   document.addEventListener('visibilitychange', schedule);

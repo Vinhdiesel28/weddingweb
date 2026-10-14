@@ -24,9 +24,10 @@
 .album-mountain-front { position:relative; width:100%; overflow:clip; pointer-events:none; }
 .album-mountain-front img { position:relative; width:max(100%,200svh); margin-left:calc((100% - max(100%,200svh)) / 2); height:auto; max-width:none; filter:brightness(.6); }
 /* The iOS Meta in-app browser uses native flow for the joined foreground. */
-.ios-messenger .album-mountain-scene { height:100svh; }
-.ios-messenger .album-mountain-stage { position:relative; }
-.ios-messenger .album-ground-block { margin-top:-32svh; margin-bottom:0; transform:none !important; will-change:auto; }
+.ios-messenger .album-mountain-scene { height:var(--album-app-height,100svh); }
+.ios-messenger .album-mountain-stage { position:relative; height:var(--album-app-height,100svh); }
+.ios-messenger .album-ground-block { margin-top:calc(var(--album-app-height,100svh) * -.32); margin-bottom:0; transform:none !important; will-change:auto; }
+.ios-messenger .album-mountain-front img { width:max(100%,calc(var(--album-app-height,100svh) * 2)); margin-left:calc((100% - max(100%,calc(var(--album-app-height,100svh) * 2))) / 2); }
 .ios-messenger #album .memory-stamp { transform:none !important; }
 .ios-messenger #album::after { content:none; }
 @media (prefers-reduced-motion:reduce) {
