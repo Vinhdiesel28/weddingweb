@@ -1,18 +1,15 @@
 const section = document.querySelector('#couple');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 if (section && 'IntersectionObserver' in window && !reduced.matches) {
-  const touch = matchMedia('(pointer:coarse)').matches;
   section.classList.add('couple-motion');
-  section.classList.toggle('couple-touch', touch);
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-      if (!entry.isIntersecting || (!touch && entry.target.classList.contains('couple-portrait'))) return;
+      if (!entry.isIntersecting || entry.target.classList.contains('couple-portrait')) return;
       entry.target.classList.add('is-revealed');
       observer.unobserve(entry.target);
     });
   }, { threshold:.12 });
   section.querySelectorAll('[data-couple-reveal]').forEach(element => observer.observe(element));
-  if (!touch) {
   const portraits = [...section.querySelectorAll('.couple-portrait')];
   const shifts = new WeakMap();
   const revealed = new WeakMap();
@@ -37,5 +34,4 @@ if (section && 'IntersectionObserver' in window && !reduced.matches) {
   window.addEventListener('resize', schedule);
   reduced.addEventListener('change', schedule);
   paint();
-  }
 }
