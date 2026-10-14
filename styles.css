@@ -151,7 +151,7 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
 #welcome { background:#597a89; }
 .slide-scroll.welcome-cover { position:relative; width:100%; height:100svh; min-height:100svh; padding:0; overflow:hidden; color:#fffaf0; isolation:isolate; }
 /* Static full-cover photograph, without extra enlargement or spatial motion. */
-.hero-background { position:absolute; inset:0; width:100%; height:100%; max-width:none; transform:none; object-fit:cover; object-position:43.5% 70%; z-index:-2; pointer-events:none; opacity:0; transition:opacity .8s ease; }
+.hero-background { position:absolute; inset:0; width:100%; height:100%; max-width:none; transform:none; object-fit:cover; object-position:center; z-index:-2; pointer-events:none; opacity:0; transition:opacity .8s ease; }
 .hero-background.is-loaded { opacity:1; }
 .hero-shade { position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,rgba(20,41,49,.10),rgba(20,41,49,.18) 40%,transparent 62%,rgba(14,25,25,.28)); pointer-events:none; }
 .hero-monogram { position:absolute; top:7%; left:50%; transform:translateX(-50%); width:76px; height:96px; border:1px solid #f5efdb; border-radius:50%; background:#f4f0dfed; display:flex; align-items:center; justify-content:center; color:#667048; box-shadow:0 0 0 3px #f4f0df55; font:35px var(--script); }
@@ -174,7 +174,7 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
   .hero-names { font-size:clamp(72px,9vw,160px); }
 }
 @media (max-width:720px) {
-  .hero-background { object-position:50% 100%; }
+  .hero-background { object-position:center; }
   .hero-monogram { top:6%; width:59px; height:76px; font-size:29px; }
   .hero-copy { top:9%; left:5%; width:90%; }
   .hero-eyebrow { font-size:8px; letter-spacing:.14em; margin-bottom:13px; }
@@ -590,7 +590,7 @@ dialog.lightbox { --depth-color:#53645a; width:100vw; height:100dvh; max-width:n
   .hero-names > .hero-person { display:block; white-space:nowrap; }
   .hero-names > .hero-amp { display:block; font-size:.4em; line-height:1; margin:4px 0; }
   .hero-details { font-size:13px; letter-spacing:.18em; margin-top:22px; }
-  .hero-background { object-position:50% 100%; }
+  .hero-background { object-position:center; }
   .hero-enter { bottom:max(20px,4dvh); }
   .hero-arrow { width:40px; height:40px; font-size:25px; }
   #rsvp { background-size:auto,cover; background-position:center,58% bottom; }
