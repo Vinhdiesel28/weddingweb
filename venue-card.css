@@ -47,6 +47,7 @@
 #venue .inv-divider { color:var(--venue-card-gold); margin:8px auto 24px; }
 #venue .inv-divider::before,#venue .inv-divider::after { background:var(--venue-card-rule); width:44px; }
 #venue .inv-welcome { font-size:19px; line-height:1.65; }
+#venue .inv-welcome > span { display:block; white-space:nowrap; }
 #venue .inv-reception { border-top:0; padding:12px 0 0; }
 #venue .inv-kicker { color:var(--venue-card-gold); font-size:11px; letter-spacing:.14em; margin:0 0 12px; }
 #venue .inv-time { display:flex; flex-direction:column; gap:4px; }
@@ -71,12 +72,12 @@
   #venue .venue-content { width:min(440px,calc(100% - 32px)); min-height:0; padding:40px 24px 36px; }
   #venue .venue-content .royal-couple-names { font-size:clamp(44px,13vw,60px); }
   #venue .venue-eyebrow { font-size:10px; letter-spacing:.16em; }
-  #venue .inv-welcome { font-size:16px; }
+  #venue .inv-welcome { font-size:clamp(12px,3.4vw,16px); }
   #venue .inv-events { gap:12px; }
   #venue .inv-reception { padding-top:8px; }
   #venue .inv-time .royal-time { font-size:34px; }
   #venue .inv-time .royal-date { font-size:23px; }
   #venue .inv-lunar { font-size:12px; }
   #venue .venue-content address { font-size:15px; }
-  #venue .venue-note { font-size:25px; }
+  #venue .venue-note { font-size:clamp(16px,4.6vw,24px); white-space:nowrap; }
 }
