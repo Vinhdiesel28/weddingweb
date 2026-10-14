@@ -129,9 +129,9 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
    browser owns vertical scrolling instead of snapping one slide at a time. */
 #presentation { min-height:100dvh; }
 .deck { position:relative; width:100%; overflow:visible; touch-action:auto; }
-.slide { position:relative; min-height:100dvh; visibility:visible; opacity:1; pointer-events:auto; background:var(--paper) url("assets/webp/paper.webp") center/cover; outline:none; overflow:clip; }
+.slide { position:relative; min-height:100svh; visibility:visible; opacity:1; pointer-events:auto; background:var(--paper) url("assets/webp/paper.webp") center/cover; outline:none; overflow:clip; }
 .slide.is-active { z-index:1; }
-.slide-scroll { width:min(1160px,90vw); min-height:100dvh; height:auto; margin:0 auto; padding:28px 8px; overflow:visible; touch-action:auto; }
+.slide-scroll { width:min(1160px,90vw); min-height:100svh; height:auto; margin:0 auto; padding:28px 8px; overflow:visible; touch-action:auto; }
 
 /* 01 */
 .welcome-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:9%; position:relative; padding-right:50px; }
@@ -149,7 +149,7 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
 
 /* Full-bleed photographic cover, with live text rather than text baked into the photo. */
 #welcome { background:#597a89; }
-.slide-scroll.welcome-cover { position:relative; width:100%; height:100dvh; min-height:100dvh; padding:0; overflow:hidden; color:#fffaf0; isolation:isolate; }
+.slide-scroll.welcome-cover { position:relative; width:100%; height:100svh; min-height:100svh; padding:0; overflow:hidden; color:#fffaf0; isolation:isolate; }
 /* The couple's midpoint is 43.5% across the current source photograph.
    Anchor that point to the viewport center; retain enough width to cover both edges. */
 .hero-background { position:absolute; top:0; left:50%; width:max(118%,150dvh); height:100%; max-width:none; transform:translateX(-43.5%); object-fit:cover; object-position:50% 70%; z-index:-2; pointer-events:none; opacity:0; transition:opacity .8s ease; }

@@ -1,5 +1,16 @@
 const pending = new WeakMap();
 
+// Account for the extra source pixels needed when a landscape photo is cropped
+// into a tall album tile, as well as high-density phone and desktop displays.
+export function albumImageSource(image, photo) {
+  const box = image.parentElement.getBoundingClientRect();
+  const aspect = image.naturalWidth && image.naturalHeight ? image.naturalWidth / image.naturalHeight : 1.5;
+  const needed = Math.max(box.width, box.height * aspect) * (window.devicePixelRatio || 1);
+  if (needed > 1024) return photo.src || photo.mobileSrc || photo.thumb;
+  if (needed > 640) return photo.mobileSrc || photo.src || photo.thumb;
+  return photo.thumb || photo.mobileSrc || photo.src;
+}
+
 // Each source owns its listeners and decode result; obsolete loads cannot reveal it.
 export function prepareImage(image, source) {
   pending.get(image)?.();

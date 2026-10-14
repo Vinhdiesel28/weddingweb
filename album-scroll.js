@@ -10,6 +10,7 @@ if (scroller && verse) {
   });
   verse.replaceChildren(...lines);
   const images = [...scroller.querySelectorAll('.memory-stamp')];
+  const entranceProgress = new WeakMap();
   const story = scroller.querySelector('.album-story');
   const mountainScene = scroller.querySelector('.album-mountain-scene');
   const mountain = scroller.querySelector('.album-mountain-front');
@@ -49,7 +50,8 @@ if (scroller && verse) {
     }
     images.forEach((image, i) => {
       const entrance = Math.max(0, Math.min(1, (viewportHeight - storyRect.top - positions[i] - groundShift) / Math.max(1, viewportHeight * .7)));
-      const eased = entrance * entrance * (3 - 2 * entrance);
+      const eased = Math.max(entranceProgress.get(image) || 0, entrance * entrance * (3 - 2 * entrance));
+      entranceProgress.set(image, eased);
       const scale = .84 + .16 * eased;
       image.style.transform = i === 0 || reduced.matches ? 'none' : 'scale(' + scale.toFixed(4) + ')';
     });

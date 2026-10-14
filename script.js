@@ -1,5 +1,5 @@
 import { Gesture, consumeScroll, verticalPose, IntentQueue } from "./slide-navigation.js?v=92";
-import { prepareImage } from "./image-loading.js";
+import { prepareImage, albumImageSource } from "./image-loading.js?v=sharp-album-v138";
 const $ = selector => document.querySelector(selector);
 const slides = [...document.querySelectorAll(".slide")];
 const deck = $(".deck");
@@ -7,6 +7,8 @@ deck.setAttribute('aria-label', 'Thiệp cưới gồm ' + slides.length + ' ph�
 slides.forEach((slide, i) => slide.setAttribute('aria-label', (i + 1) + ' trên ' + slides.length + ': ' + slide.dataset.title));
 const slideContents = slides.map(slide => slide.querySelector("[data-scroll]"));
 const continuousFlow = true;
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+let flowInitialized = false;
 const intentQueue = new IntentQueue();
 let visualProgress = 0;
 const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
@@ -25,13 +27,13 @@ function syncSlideVideos() {
     const rect = slide.getBoundingClientRect();
     const visible = opening.hidden && !document.hidden && rect.top < innerHeight && rect.bottom > 0;
     const previous = slides[slides.indexOf(slide) - 1];
-    const near = opening.hidden && (previous?.classList.contains('is-active') || (rect.top < innerHeight + 400 && rect.bottom > 0));
+    const near = opening.hidden && (previous?.classList.contains('is-current') || (rect.top < innerHeight + 400 && rect.bottom > 0));
     if (near && !motionPreference.matches && !navigator.connection?.saveData && !video.getAttribute('src')) {
       video.preload = 'auto';
       video.src = video.dataset.src;
       video.load();
     }
-    if (!visible || motionPreference.matches || navigator.connection?.saveData) { video.pause(); return; }
+    if (!visible || motionPreference.matches || navigator.connection?.saveData) { if (!video.paused) video.pause(); return; }
     if (!video.getAttribute("src")) video.src = video.dataset.src;
     video.muted = true;
     if (video.paused) video.play().catch(() => {}); // Keep the poster if mobile autoplay is unavailable.
@@ -89,6 +91,20 @@ traceSwipe("Chờ thao tác: kéo trong trang rồi thả.");
 const editable = target => !!target.closest("input,textarea,select,[contenteditable]");
 const interactive = target => !!target.closest("button,a,input,textarea,select,label,[contenteditable]");
 function activate(next, focus = false) {
+  if (continuousFlow) {
+    index = next;
+    preview = next;
+    if (!flowInitialized) {
+      slides.forEach(slide => { slide.inert = false; slide.setAttribute('aria-hidden', 'false'); });
+      flowInitialized = true;
+    }
+    slides.forEach((slide, i) => slide.classList.toggle('is-current', i === next));
+    slides[next].classList.add('is-active');
+    $('#slideAnnouncement').textContent = (next + 1) + ' / ' + slides.length + ' — ' + slides[next].dataset.title;
+    syncSlideVideos();
+    if (focus) slides[next].focus({ preventScroll:true });
+    return;
+  }
   cancelAnimationFrame(followFrame); followFrame = 0;
   index = next; preview = next; visualProgress = 0; gesture.reset(index);
   slides.forEach((slide, i) => {
@@ -436,7 +452,7 @@ const albumLoaded = (async () => {
       const n = i % photos.length, photo = photos[n];
       button.dataset.photo = String(n);
       button.setAttribute('aria-label', 'Xem ảnh: ' + photo.alt);
-      const img = button.querySelector('img'); img.alt = photo.alt; prepareImage(img, photo.thumb || photo.src);
+      const img = button.querySelector('img'); img.alt = photo.alt; prepareImage(img, albumImageSource(img, photo));
     });
     const openButton = $('.album-view-hint');
     openButton.disabled = !photos.length;
