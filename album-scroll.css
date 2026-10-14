@@ -23,6 +23,12 @@
 .album-ground-block { position:relative; z-index:3; margin-top:-112svh; margin-bottom:-32svh; background:linear-gradient(to bottom,transparent var(--mountain-height,48svh),var(--album-ground) var(--mountain-height,48svh)); will-change:transform; }
 .album-mountain-front { position:relative; width:100%; overflow:clip; pointer-events:none; }
 .album-mountain-front img { position:relative; width:max(100%,200svh); margin-left:calc((100% - max(100%,200svh)) / 2); height:auto; max-width:none; filter:brightness(.6); }
+/* The iOS Meta in-app browser uses native flow for the joined foreground. */
+.ios-messenger .album-mountain-scene { height:100svh; }
+.ios-messenger .album-mountain-stage { position:relative; }
+.ios-messenger .album-ground-block { margin-top:-32svh; margin-bottom:0; transform:none !important; will-change:auto; }
+.ios-messenger #album .memory-stamp { transform:none !important; }
+.ios-messenger #album::after { content:none; }
 @media (prefers-reduced-motion:reduce) {
   .album-mountain-scene { height:100svh; }
   .album-mountain-front { transform:none !important; }

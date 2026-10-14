@@ -1,6 +1,9 @@
 const scroller = document.querySelector('#album [data-scroll]');
 const verse = document.querySelector('.album-verse');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const iosDevice = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const messengerBrowser = iosDevice && /FBAN|FBAV|FB_IAB|Messenger/i.test(navigator.userAgent);
+document.documentElement.classList.toggle('ios-messenger', messengerBrowser);
 if (scroller && verse) {
   const lines = verse.innerHTML.split(/<br\s*\/?\s*>/i).map(text => {
     const line = document.createElement('span');
@@ -35,6 +38,11 @@ if (scroller && verse) {
   let frame = 0;
   function paint() {
     frame = 0;
+    if (messengerBrowser) {
+      ground.style.transform = 'none';
+      images.forEach(image => { image.style.transform = 'none'; });
+      return;
+    }
     const storyRect = story?.getBoundingClientRect();
     const { viewportHeight, positions } = layout;
     let groundShift = 0;
@@ -57,7 +65,7 @@ if (scroller && verse) {
     });
   }
   function schedule() { if (!frame) frame = requestAnimationFrame(paint); }
-  window.addEventListener('scroll', schedule, { passive: true });
+  if (!messengerBrowser) window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', () => {
     if (window.innerWidth !== layout.width) { measure(); schedule(); }
   });
