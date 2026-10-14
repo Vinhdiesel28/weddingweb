@@ -15,15 +15,12 @@ function warmAlbumLayers() {
 let venuePosterRequested = false;
 function warmVenuePoster() {
   if (venuePosterRequested) return;
-  const video = document.querySelector('#venue video[data-poster]');
-  if (!video) return;
+  const image = document.querySelector('#venue .venue-still[data-src]');
+  if (!image) return;
   venuePosterRequested = true;
-  video.poster = video.dataset.poster;
-  video.parentElement.style.backgroundImage = `url("${video.dataset.poster}")`;
-  const poster = new Image();
-  poster.decoding = 'async';
-  poster.src = video.dataset.poster;
-  poster.decode?.().catch(() => {});
+  warmedImages.add(image);
+  image.fetchPriority = 'high';
+  prepareImage(image, image.dataset.src);
 }
 function loadSlide(slide) {
   if (!slide || loaded.has(slide)) return;
