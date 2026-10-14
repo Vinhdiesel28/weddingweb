@@ -34,8 +34,7 @@ if (scroller && verse) {
     if (widestLine > availableWidth) {
       verse.style.fontSize = (parseFloat(getComputedStyle(verse).fontSize) * availableWidth / widestLine * .97) + 'px';
     }
-    const viewportHeight = mountainScene.querySelector('.album-mountain-stage').offsetHeight;
-    ground.style.setProperty('--mountain-height', mountain.offsetHeight + 'px');
+    const viewportHeight = window.innerHeight;
     mosaic.style.transform = '';
     mosaic.style.marginBottom = '';
     mosaic.style.marginTop = '';
@@ -52,17 +51,7 @@ if (scroller && verse) {
     }
     const storyRect = story?.getBoundingClientRect();
     const { viewportHeight, positions } = layout;
-    let groundShift = 0;
-    if (mountainScene && ground) {
-      const sceneRect = mountainScene.getBoundingClientRect();
-      const stageHeight = mountainScene.querySelector('.album-mountain-stage').offsetHeight;
-      const travel = Math.max(1, mountainScene.offsetHeight - stageHeight);
-      const progress = Math.max(0, Math.min(1, -sceneRect.top / travel));
-      // Native document scrolling supplies the rest of the movement. Apply
-      // the original mountain speed to the shared mountain/gallery block.
-      groundShift = reduced.matches ? 0 : progress * (travel - stageHeight * 1.12);
-      ground.style.transform = 'translate3d(0,' + groundShift + 'px,0)';
-    }
+    const groundShift = 0;
     images.forEach((image, i) => {
       const entrance = Math.max(0, Math.min(1, (viewportHeight - storyRect.top - positions[i] - groundShift) / Math.max(1, viewportHeight * .7)));
       const eased = Math.max(entranceProgress.get(image) || 0, entrance * entrance * (3 - 2 * entrance));

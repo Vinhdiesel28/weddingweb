@@ -1,5 +1,5 @@
 /* Static poem introduction followed by the photo album. */
-#album { --album-sky-height:max(320px,36.3vw); --album-ground:#3d451c; --album-heading-font:"Dela Gothic One",var(--sans); --album-body-font:var(--album-heading-font); --album-text:#ffdc62; background:var(--album-ground); color:var(--album-text); isolation:isolate; }
+#album { --album-sky-height:max(320px,36.3vw); --album-ground:#40533f; --album-heading-font:"Lora",Georgia,serif; --album-body-font:var(--album-heading-font); --album-text:#f6f3e9; background:var(--album-ground); color:var(--album-text); isolation:isolate; }
 #album .album-split { display:block; width:100%; padding:0; }
 .album-story { position:relative; isolation:isolate; }
 #album .album-lyrics {
@@ -75,4 +75,14 @@
   position: relative;
   margin: 0 auto;
   z-index: 4;
+}
+/* Plain moss background: no sticky scenery or foreground displacement. */
+#album .album-mountain-scene { height:auto; }
+#album .album-mountain-stage { position:relative; height:auto; overflow:visible; }
+#album .album-mountain-stage .album-lyrics { height:auto; min-height:0; padding:64px 16px 48px; }
+#album .album-ground-block { margin:0; background:var(--album-ground); transform:none !important; will-change:auto; }
+#album .album-verse { font-size:clamp(24px,2.8vw,40px); font-weight:400; line-height:1.65; letter-spacing:.015em; text-shadow:none; }
+#album .album-view-hint { background:transparent; border-color:#f6f3e980; }
+@media (max-width:720px) {
+  #album .album-verse { font-size:clamp(17px,4.4vw,26px); line-height:1.7; }
 }
