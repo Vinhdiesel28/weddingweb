@@ -15,7 +15,7 @@
 .couple-portrait h3 { margin:4px 0 0; font:400 clamp(18px,3.8vw,28px)/1.4 var(--serif); text-transform:uppercase; }
 .couple-motion [data-couple-reveal] { opacity:0; transform:translate3d(0,24px,0); transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1.2s cubic-bezier(.16,1,.3,1); }
 .couple-motion [data-couple-reveal].is-revealed { opacity:1; transform:none; }
-.couple-motion .couple-portrait[data-couple-reveal] { opacity:var(--portrait-reveal,0); transform:translate3d(0,var(--portrait-shift,28px),0); transition:none; }
+.couple-motion .couple-portrait[data-couple-reveal] { opacity:1; transform:none; transition:none; }
 @media (max-width:720px) {
   #couple .couple-portraits { padding:40px 24px 48px; }
   .couple-intro { margin-bottom:28px; }

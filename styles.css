@@ -344,7 +344,6 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
 .album-mosaic .memory-stamp:nth-child(5) { grid-area:18/1/24/13; }
 .memory-stamp img { width:100%; height:100%; object-fit:cover; object-position:center; pointer-events:none; opacity:0; transform:scale(1.001); transition:opacity .7s ease,transform .45s cubic-bezier(.16,1,.3,1); }
 .memory-stamp img.is-loaded { opacity:1; }
-.memory-stamp:hover img.is-loaded { transform:scale(1.018); }
 .memory-stamp.image-failed { position:relative; background:#52624a; }
 .memory-stamp.image-failed::after { content:"Ảnh chưa tải được · Nhấn để xem"; position:absolute; inset:12px; display:grid; place-items:center; color:#fff6df; font:14px/1.5 var(--serif); text-align:center; }
 .welcome-cover.image-failed { background:linear-gradient(160deg,#8197a1,#344e55); }
