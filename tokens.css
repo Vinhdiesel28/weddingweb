@@ -1,5 +1,19 @@
 /* Invitation-only tokens: preserve the existing wedding type pairing. */
 :root {
+  --font-guest-display:"Lora",Georgia,serif;
+  --font-guest-body:system-ui,sans-serif;
+  --color-guest-paper:oklch(95% .025 85);
+  --color-guest-field:oklch(98% .012 85);
+  --color-guest-ink:oklch(33% .035 150);
+  --color-guest-muted:oklch(46% .025 150);
+  --color-guest-rule:oklch(72% .025 85);
+  --color-guest-hover:oklch(40% .04 150);
+  --color-guest-focus:oklch(45% .08 145);
+  --color-guest-error:oklch(46% .16 25);
+  --space-guest-sm:8px;
+  --space-guest-md:16px;
+  --space-guest-lg:24px;
+  --space-guest-xl:40px;
   --font-inv-display:var(--script);
   --font-inv-body:var(--serif);
   --color-inv-text:oklch(96% .025 85);

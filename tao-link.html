@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Tạo link mời — Thiệp & Trang</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&display=swap" />
+  <link rel="stylesheet" href="tao-link.css?v=1" />
+  <script type="module" src="tao-link.js?v=1"></script>
+</head>
+<body>
+  <header><a href="./">Thiệp & Trang</a><span>Link mời cá nhân</span></header>
+  <main>
+    <h1>Gửi lời mời riêng.</h1>
+    <p>Nhập tên và cách xưng hô. Link sẽ mở thiệp cưới hiện tại với đúng tên người nhận.</p>
+    <form id="guestForm">
+      <label for="guestName">Tên hiển thị trên thiệp</label>
+      <input id="guestName" name="guest" maxlength="80" required autocomplete="off" placeholder="Ví dụ: Anh Minh và Chị Hà" aria-describedby="nameHelp" />
+      <small id="nameHelp">Ghi cả Anh, Chị, Bạn hoặc Gia đình nếu muốn. Tối đa 80 ký tự.</small>
+      <button type="submit">Tạo link mời</button>
+    </form>
+    <section class="preview" aria-label="Xem trước lời mời">
+      <p>Trân trọng kính mời</p>
+      <strong id="guestPreview">Anh/chị/bạn</strong>
+      <p>tới dự lễ thành hôn<br />chung vui cùng chúng tôi.</p>
+    </section>
+    <section id="result" hidden aria-label="Link đã tạo">
+      <label for="guestLink">Link gửi cho khách</label>
+      <textarea id="guestLink" rows="3" readonly spellcheck="false"></textarea>
+      <div class="actions"><button id="copyLink" type="button">Sao chép link</button><a id="openLink" target="_blank" rel="noopener noreferrer">Mở thiệp</a></div>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+  <footer>Tên khách nằm trong link. Trang này không lưu danh sách khách.</footer>
+</body>
+</html>
