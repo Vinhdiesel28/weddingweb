@@ -41,7 +41,7 @@
 #venue .venue-content::before,#venue .venue-content::after { content:none; }
 #venue .venue-content .royal-couple-names { display:flex; flex-direction:column; align-items:center; gap:0; font:400 64px/1.1 var(--script); color:var(--venue-card-ink); margin:0 0 16px; }
 #venue .royal-couple-names .royal-person { font:inherit; color:inherit; white-space:nowrap; padding:.08em .12em; }
-#venue .royal-couple-names .royal-amp { font:400 22px/1.2 var(--serif); color:var(--venue-card-gold); margin:2px 0; }
+#venue .royal-couple-names .royal-amp { font:italic 400 22px/1.2 var(--serif); color:var(--venue-card-ink); margin:2px 0; }
 #venue .venue-flourish { color:var(--venue-card-gold); font-size:32px; margin:24px 0 8px; }
 #venue .inv-events { width:100%; gap:16px; }
 #venue .inv-divider { color:var(--venue-card-gold); margin:8px auto 24px; }

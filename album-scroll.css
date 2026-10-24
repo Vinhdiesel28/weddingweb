@@ -1,4 +1,12 @@
 /* Static poem introduction followed by the photo album. */
+/* Respondent: personal-use font. See assets/fonts/Respondent-LICENSE.txt. */
+@font-face {
+  font-family:"Respondent";
+  src:url("assets/fonts/RespondentMedium_PERSONAL_USE_ONLY.otf") format("opentype");
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
 #album { --album-sky-height:max(320px,36.3vw); --album-ground:#40533f; --album-heading-font:"Lora",Georgia,serif; --album-body-font:var(--album-heading-font); --album-text:#f6f3e9; background:var(--album-ground); color:var(--album-text); isolation:isolate; }
 #album .album-split { display:block; width:100%; padding:0; }
 .album-story { position:relative; isolation:isolate; }
@@ -81,8 +89,8 @@
 #album .album-mountain-stage { position:relative; height:auto; overflow:visible; }
 #album .album-mountain-stage .album-lyrics { height:auto; min-height:0; padding:64px 16px 48px; }
 #album .album-ground-block { margin:0; background:var(--album-ground); transform:none !important; will-change:auto; }
-#album .album-verse { font-size:clamp(24px,2.8vw,40px); font-weight:400; line-height:1.65; letter-spacing:.015em; text-shadow:none; }
+#album .album-verse { font-family:"Respondent",var(--script); font-size:clamp(36px,4.4vw,64px); font-weight:400; font-style:normal; text-transform:none; line-height:1.5; letter-spacing:0; text-shadow:none; }
 #album .album-view-hint { background:transparent; border-color:#f6f3e980; }
 @media (max-width:720px) {
-  #album .album-verse { font-size:clamp(17px,4.4vw,26px); line-height:1.7; }
+  #album .album-verse { font-size:clamp(28px,7.5vw,40px); line-height:1.6; }
 }
