@@ -154,7 +154,6 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
    The crop stays fixed; scrolling never changes the image scale. */
 .hero-background { position:absolute; top:0; left:50%; width:max(115%,150svh); height:100%; max-width:none; transform:translateX(-43.5%); object-fit:cover; object-position:center; z-index:-2; pointer-events:none; opacity:0; transition:opacity .8s ease; }
 .hero-background.is-loaded { opacity:1; }
-.hero-shade { position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,rgba(20,41,49,.10),rgba(20,41,49,.18) 40%,transparent 62%,rgba(14,25,25,.28)); pointer-events:none; }
 .hero-monogram { position:absolute; top:7%; left:50%; transform:translateX(-50%); width:76px; height:96px; border:1px solid #f5efdb; border-radius:50%; background:#f4f0dfed; display:flex; align-items:center; justify-content:center; color:#667048; box-shadow:0 0 0 3px #f4f0df55; font:35px var(--script); }
 .hero-monogram::before { content:""; position:absolute; inset:-7px; border:3px dotted #f6f0dc; border-radius:50%; }
 .hero-monogram::after { content:""; position:absolute; inset:5px; border:1px solid #a8ac8c88; border-radius:50%; }

@@ -90,7 +90,10 @@
 #album .album-mountain-stage .album-lyrics { height:auto; min-height:0; padding:64px 16px 48px; }
 #album .album-ground-block { margin:0; background:var(--album-ground); transform:none !important; will-change:auto; }
 #album .album-verse { font-family:"Respondent",var(--script); font-size:clamp(36px,4.4vw,64px); font-weight:400; font-style:normal; text-transform:none; line-height:1.5; letter-spacing:0; text-shadow:none; }
-#album .album-view-hint { background:transparent; border-color:#f6f3e980; }
+#album .album-view-hint { min-height:52px; padding:14px 28px; background:#f3d987; color:#24351f; border:2px solid #f3d987; font-size:16px; font-weight:700; letter-spacing:.02em; }
+#album .album-view-hint:hover { background:#fff0b5; border-color:#fff0b5; }
+#album .album-view-hint:active { background:#dfc16c; border-color:#dfc16c; }
+#album .album-view-hint:focus-visible { outline:3px solid #fffaf0; outline-offset:5px; }
 @media (max-width:720px) {
   #album .album-verse { font-size:clamp(28px,7.5vw,40px); line-height:1.6; }
 }

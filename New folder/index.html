@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10100f">
+  <meta name="description" content="Một không gian ảnh cưới liên tục để khám phá bằng cách kéo hoặc cuộn theo mọi hướng.">
+  <title>Một Ngày — Wedding Stories</title>
+  <link rel="stylesheet" href="styles.css?v=single-word-v2">
+</head>
+<body>
+  <main class="gallery" aria-label="Bộ ảnh cưới Một Ngày">
+    <canvas id="galleryCanvas" tabindex="0" aria-label="Lưới ảnh cưới. Kéo hoặc cuộn theo mọi hướng để khám phá. Dùng các phím mũi tên để di chuyển."></canvas>
+  </main>
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewerTitle" hidden>
+    <button class="viewer-backdrop" id="viewerBackdrop" type="button" aria-label="Đóng ảnh" tabindex="-1"></button>
+    <div class="viewer-layout">
+      <div class="viewer-top" aria-hidden="true"></div>
+      <button class="viewer-close" id="viewerClose" type="button" aria-label="Đóng ảnh">×</button>
+      <div class="viewer-media" id="viewerMedia">
+        <button class="viewer-nav viewer-nav--prev" id="viewerPrev" type="button" aria-label="Ảnh trước">&lt;</button>
+        <img id="viewerImage" src="" alt="" draggable="false">
+        <button class="viewer-nav viewer-nav--next" id="viewerNext" type="button" aria-label="Ảnh tiếp theo">&gt;</button>
+      </div>
+      <section class="viewer-info">
+        <div class="viewer-info-head"><h2 id="viewerTitle"></h2><span id="viewerCount"></span></div>
+      </section>
+    </div>
+  </div>
+  <script src="script.js?v=single-word-v2"></script>
+</body>
+</html>

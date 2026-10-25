@@ -454,9 +454,6 @@ const albumLoaded = (async () => {
       button.setAttribute('aria-label', 'Xem ảnh: ' + photo.alt);
       const img = button.querySelector('img'); img.alt = photo.alt; prepareImage(img, albumImageSource(img, photo));
     });
-    const openButton = $('.album-view-hint');
-    openButton.disabled = !photos.length;
-    if (!photos.length) openButton.textContent = 'Thêm ảnh vào thư mục album';
   } catch { /* An older/offline server keeps the existing sample album usable. */ }
 })();
 let photoIndex = 0;

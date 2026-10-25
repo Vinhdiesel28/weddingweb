@@ -10,14 +10,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pinyon+Script&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=no-hover-zoom-v150" />
+<link rel="stylesheet" href="styles.css?v=welcome-no-shade-v156" />
 <link rel="stylesheet" href="venue-card.css?v=green-amp-v11" />
 <script type="module" src="guest-name.js?v=1"></script>
+<link rel="stylesheet" href="album-explorer.css?v=1" />
+<script type="module" src="album-explorer.js?v=1"></script>
 <script type="module" src="opening-loading.js?v=77"></script>
-<link rel="stylesheet" href="album-scroll.css?v=respondent-v153" />
+<link rel="stylesheet" href="album-scroll.css?v=album-button-v155" />
 <script type="module" src="album-scroll.js?v=moss-background-v148"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.183.0/build/three.module.js"}}</script>
-<script type="module" src="script.js?v=sharp-album-v138"></script>
+<script type="module" src="script.js?v=album-explorer-v154"></script>
 <link rel="stylesheet" href="demo6-gallery.css?v=controls-v86" />
 <script type="module" src="deferred-media.js?v=venue-still-v139"></script>
 <link rel="stylesheet" href="couple-portraits.css?v=paper-texture-v152" />
@@ -44,7 +46,6 @@
     <section class="slide is-active" id="welcome" data-title="Chào mừng" aria-label="1 trên 6: Chào mừng" aria-roledescription="trang" tabindex="-1">
       <div class="slide-scroll welcome-cover" data-scroll>
         <img class="hero-background" data-src="assets/webp/welcome.webp" alt="Thiệp và Trang bên hồ Đà Lạt lúc bình minh" width="4528" height="3024" fetchpriority="high" decoding="async" draggable="false" />
-        <div class="hero-shade" aria-hidden="true"></div>
         <div class="hero-copy">
           <p class="hero-eyebrow"></p>
           <h2 class="hero-names script"><span class="hero-person">Đức Thiệp</span> <span class="hero-amp">&</span> <span class="hero-person">Mai Trang</span></h2>
@@ -155,7 +156,7 @@
           <button class="memory-stamp is-portrait" data-photo="7" aria-label="Xem ảnh album 08"><img data-src="album/webp/08-jpg-640.webp" alt="Ảnh album 08" decoding="async" draggable="false" /></button>
         </div>
         <div class="album-footer">
-          <button class="album-view-hint" type="button" data-photo="0" aria-haspopup="dialog" aria-controls="photoDialog">Ấn để xem thêm</button>
+          <button class="album-view-hint" type="button" data-open-album-explorer aria-haspopup="dialog" aria-controls="albumExplorer">Ấn để xem thêm</button>
         </div>
         </div>
         </div>
@@ -194,6 +195,10 @@
 </div>
 <dialog class="lightbox" id="photoDialog" aria-label="Album ảnh cưới"><p class="depth-hint">Vuốt hoặc cuộn để chuyển ảnh · Esc để đóng</p><button class="dialog-close" data-close="photoDialog" aria-label="Đóng ảnh">×</button><figure><img id="largePhoto" alt="" /><figcaption id="photoCaption"></figcaption></figure><div class="lightbox-controls"><button id="previousPhoto" aria-label="Ảnh trước">←</button><span id="photoCount" aria-live="polite">1 / 5</span><button id="nextPhoto" aria-label="Ảnh sau">→</button></div></dialog>
 <dialog class="map-dialog" id="mapDialog" aria-labelledby="mapTitle"><button class="dialog-close" data-close="mapDialog" aria-label="Đóng bản đồ">×</button><p class="eyebrow">Địa điểm tiệc cưới</p><h2 id="mapTitle">Royal Lotus</h2><p>120A Nguyễn Văn Thoại, phường Ngũ Hành Sơn, TP. Đà Nẵng</p><iframe id="venueMap" title="Bản đồ Royal Lotus Đà Nẵng" data-src="https://maps.google.com/maps?q=Royal%20Lotus%20120A%20Nguyen%20Van%20Thoai%20Da%20Nang&output=embed" referrerpolicy="no-referrer" loading="lazy"></iframe><a class="text-link" href="https://www.google.com/maps/search/?api=1&query=Royal+Lotus+120A+Nguyen+Van+Thoai+Da+Nang" target="_blank" rel="noopener noreferrer">Mở Google Maps </a></dialog>
+<dialog id="albumExplorer" aria-label="Khám phá album ảnh cưới">
+  <iframe id="albumExplorerFrame" title="Album ảnh cưới — kéo để khám phá, chạm để xem ảnh" data-src="New%20folder/index.html" tabindex="0"></iframe>
+  <button id="closeAlbumExplorer" type="button" aria-label="Đóng album và quay lại thiệp">← Quay lại thiệp</button>
+</dialog>
 <noscript><div class="noscript">Vui lòng bật JavaScript để mở thiệp và xem các trang.</div></noscript>
 </body>
 </html>
