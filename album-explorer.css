@@ -4,4 +4,4 @@
 #albumExplorerFrame { display:block; width:100%; height:100%; border:0; }
 #closeAlbumExplorer { position:absolute; top:max(12px,env(safe-area-inset-top)); left:max(12px,env(safe-area-inset-left)); width:48px; height:48px; padding:0; border:1px solid #fffaf066; border-radius:0; background:#10100fe8; color:#fffaf0; font:700 38px/1 Arial,sans-serif; cursor:pointer; }
 #closeAlbumExplorer:hover { background:#28351f; }
-#closeAlbumExplorer:focus-visible { outline:3px solid #ffdc62; outline-offset:3px; }
+#closeAlbumExplorer:focus-visible { outline:2px solid #fffaf0; outline-offset:3px; }

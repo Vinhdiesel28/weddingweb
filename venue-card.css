@@ -56,9 +56,9 @@
 #venue .inv-time .royal-date { color:var(--venue-card-ink); padding:0; font-size:26px; line-height:1.4; letter-spacing:.08em; }
 #venue .inv-lunar { font-size:13px; margin:8px 0 16px; line-height:1.6; }
 #venue .venue-content address { color:var(--venue-card-ink); font-size:17px; line-height:1.7; }
-#venue .venue-content .inv-map { color:var(--venue-card-ink); border:1px solid var(--venue-card-gold); border-radius:0; margin-top:16px; padding:10px 28px; min-height:44px; font-size:10px; white-space:nowrap; }
-#venue .inv-map:hover { background:var(--venue-card-ink); color:var(--venue-card-paper); }
-#venue .inv-map:active { background:var(--venue-card-gold); color:var(--venue-card-paper); }
+#venue .venue-content .inv-map { color:#28351f; background:#d7b458; border:1px solid #c4a04b; border-radius:3px; margin-top:16px; padding:12px 30px; min-height:44px; font-size:12px; font-weight:700; white-space:nowrap; box-shadow:0 3px 0 #9e803b,0 6px 12px #293e3226; }
+#venue .inv-map:hover { background:#e2c36b; color:#28351f; }
+#venue .inv-map:active { background:#cda84e; color:#28351f; transform:translateY(2px); box-shadow:0 1px 0 #9e803b; }
 #venue .inv-map:focus-visible { outline:2px solid var(--venue-card-ink); outline-offset:4px; }
 #venue .venue-note { color:var(--venue-card-ink); text-shadow:none; font-size:28px; line-height:1.4; margin:20px 0 0; }
 #venue.is-active .venue-note { text-shadow:none; }

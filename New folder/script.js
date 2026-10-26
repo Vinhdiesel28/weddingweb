@@ -68,6 +68,44 @@ let inertiaFrame = 0;
 let viewerIndex = 0;
 let viewerReturnFocus = null;
 let viewerSwipe = null;
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+let autoFrame = 0;
+let autoStopped = false;
+let autoLastTime = 0;
+
+function stopAutoDrift() {
+  autoStopped = true;
+  cancelAnimationFrame(autoFrame);
+  autoFrame = 0;
+}
+
+function startAutoDrift() {
+  if (autoStopped || autoFrame || document.hidden || motionPreference.matches) return;
+  autoLastTime = performance.now();
+  const drift = now => {
+    autoFrame = 0;
+    if (autoStopped || document.hidden || motionPreference.matches) return;
+    const dt = Math.min(40, Math.max(0, now - autoLastTime));
+    autoLastTime = now;
+    moveBy(dt * .014, 0); // 14 CSS pixels/second; independent of refresh rate.
+    autoFrame = requestAnimationFrame(drift);
+  };
+  autoFrame = requestAnimationFrame(drift);
+}
+
+document.addEventListener('pointerdown', stopAutoDrift, { passive:true });
+document.addEventListener('wheel', stopAutoDrift, { passive:true });
+document.addEventListener('keydown', stopAutoDrift);
+document.addEventListener('visibilitychange', () => {
+  stopInertia();
+  cancelAnimationFrame(autoFrame);
+  autoFrame = 0;
+  if (!document.hidden) startAutoDrift();
+});
+motionPreference.addEventListener('change', () => {
+  if (motionPreference.matches) { stopInertia(); cancelAnimationFrame(autoFrame); autoFrame = 0; }
+  else startAutoDrift();
+});
 
 function modulo(value, divisor) {
   return ((value % divisor) + divisor) % divisor;
@@ -192,6 +230,12 @@ function draw() {
     const fittedWidth = tile.image.naturalWidth * fit;
     const fittedHeight = tile.image.naturalHeight * fit;
     ctx.drawImage(tile.image, x + (w - fittedWidth) / 2, y + (h - fittedHeight) / 2, fittedWidth, fittedHeight);
+    // Smooth centre light and peripheral shade, without costly canvas filters.
+    const light = tile.focus * tile.focus * (3 - 2 * tile.focus);
+    ctx.fillStyle = `rgba(0, 0, 0, ${0.45 * (1 - light)})`;
+    ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = `rgba(255, 255, 255, ${0.27 * light})`;
+    ctx.fillRect(x, y, w, h);
     ctx.restore();
   }
 }
@@ -211,16 +255,16 @@ function startInertia(vx, vy) {
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
   const speed = Math.hypot(vx, vy);
   if (speed < 0.05) return;
-  if (speed > 1.2) {
-    vx *= 1.2 / speed;
-    vy *= 1.2 / speed;
+  if (speed > 2) {
+    vx *= 2 / speed;
+    vy *= 2 / speed;
   }
   let lastTime = performance.now();
   const coast = now => {
     const dt = Math.min(32, Math.max(1, now - lastTime));
     lastTime = now;
     moveBy(vx * dt, vy * dt);
-    const friction = Math.pow(0.84, dt / 16);
+    const friction = Math.pow(0.94, dt / 16);
     vx *= friction;
     vy *= friction;
     inertiaFrame = Math.hypot(vx, vy) > 0.025 ? requestAnimationFrame(coast) : 0;
@@ -288,6 +332,7 @@ viewerMedia.addEventListener('lostpointercapture', () => { viewerSwipe = null; }
 
 canvas.addEventListener('wheel', event => {
   if (!viewer.hidden) return;
+  stopInertia();
   event.preventDefault();
   const horizontal = event.deltaX || (event.shiftKey ? event.deltaY : 0);
   const vertical = event.shiftKey ? 0 : event.deltaY;
@@ -371,3 +416,21 @@ window.addEventListener('keydown', event => {
 
 window.addEventListener('resize', resize);
 resize();
+startAutoDrift();
+const intro = document.getElementById('galleryIntro');
+if (intro) {
+  const playIntro = () => {
+    const measure = document.createElement('span');
+    measure.textContent = intro.textContent;
+    intro.replaceChildren(measure);
+    const available = Math.max(1, intro.clientWidth - 32);
+    const textWidth = measure.getBoundingClientRect().width;
+    if (textWidth > available) {
+      intro.style.fontSize = (parseFloat(getComputedStyle(intro).fontSize) * available / textWidth * .97) + 'px';
+    }
+    intro.classList.add('is-playing');
+  };
+  if (document.fonts) document.fonts.ready.then(playIntro);
+  else playIntro();
+  intro.addEventListener('animationend', () => intro.remove(), { once:true });
+}
