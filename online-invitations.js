@@ -10,7 +10,7 @@ async function run(preview) {
   working = true; $('preview').disabled = $('publish').disabled = true;
   message(preview ? 'Đang tạo ảnh xem trước…' : 'Đang tạo ảnh và ghi lên GitHub. Vui lòng giữ trang mở…');
   try {
-    const response = await fetch('/api/publish-invitations',{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${$('password').value}`},body:JSON.stringify({names,preview})});
+    const response = await fetch('/api/publish-invitations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({names,preview})});
     if (!response.ok) throw new Error((await response.json()).error || 'Không xuất bản được.');
     if (preview) {
       if (imageUrl) URL.revokeObjectURL(imageUrl);

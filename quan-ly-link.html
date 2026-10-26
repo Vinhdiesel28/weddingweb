@@ -4,7 +4,6 @@
 <h1>Thiệp gửi riêng</h1>
 <p>Nhập tên, xem phong thư rồi xuất bản lên GitHub. Thiệp cưới vẫn dùng website hiện tại.</p>
 <form id="onlineForm">
-<label for="password">Mật khẩu quản trị</label><input id="password" type="password" autocomplete="current-password" required>
 <label for="names">Tên người nhận — mỗi người một dòng</label><textarea id="names" rows="6" maxlength="2100" placeholder="Anh Minh và chị Lan" required></textarea>
 <p>Mỗi lần tối đa 25 người. Cả danh sách được đưa lên GitHub trong một commit.</p>
 <div class="actions"><button id="preview" type="button">Xem trước tên đầu tiên</button><button id="publish" type="submit">Xuất bản lên GitHub</button></div>
@@ -12,5 +11,5 @@
 <p id="status" role="status" aria-live="polite"></p>
 <figure id="previewFigure" hidden><img id="previewImage" width="1200" height="630" style="width:100%;height:auto" alt="Phong thư có tên người nhận"></figure>
 <section id="results" hidden><h2>Link vừa xuất bản</h2><p>Chờ GitHub Pages triển khai hoàn tất rồi mới gửi. Tên người nhận sẽ công khai với người có link.</p><a id="deployment" target="_blank" rel="noopener">Xem tiến trình triển khai</a><button id="csv" type="button">Tải danh sách CSV</button><ul id="list"></ul></section>
-<p>Mật khẩu chỉ giữ trong trang đang mở, không lưu vào trình duyệt. Sau khi xuất bản online, hãy git pull trước khi sửa/push từ máy.</p>
+<p>Truy cập bằng tài khoản Vercel được cấp quyền. Sau khi xuất bản online, hãy git pull trước khi sửa/push từ máy.</p>
 </main><script type="module" src="online-invitations.js"></script></body></html>

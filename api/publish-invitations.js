@@ -1,17 +1,15 @@
-import { createHash, timingSafeEqual } from 'node:crypto';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createInvitationGenerator } from '../invitation-generator.js';
 
-const digest = value => createHash('sha256').update(value).digest();
 export default async function handler(req, res) {
   res.setHeader('Cache-Control','no-store');
   if (req.method !== 'POST') return res.status(405).json({error:'Chỉ hỗ trợ POST.'});
-  const password = process.env.INVITATION_ADMIN_PASSWORD;
-  if (!password || password.length < 24 || !process.env.INVITATION_GITHUB_TOKEN) return res.status(503).json({error:'Cần cấu hình mật khẩu ít nhất 24 ký tự và GitHub token trên Vercel.'});
-  const supplied = String(req.headers.authorization || '').replace(/^Bearer /,'');
-  if (!timingSafeEqual(digest(supplied),digest(password))) return res.status(401).json({error:'Mật khẩu không đúng.'});
+  // Access is enforced by Vercel Authentication in front of this function.
+  // This flag is operator confirmation, not authentication or automatic detection.
+  if (process.env.VERCEL !== '1' || process.env.INVITATION_PROTECTED_DEPLOYMENT !== 'true') return res.status(503).json({error:'Bật Vercel Authentication cho All Deployments, rồi đặt INVITATION_PROTECTED_DEPLOYMENT=true và redeploy.'});
+  if (!process.env.INVITATION_GITHUB_TOKEN) return res.status(503).json({error:'Chưa cấu hình GitHub token trên Vercel.'});
   // Browser requests must originate on this admin deployment. No cross-origin API access.
   if (req.headers.origin && req.headers.origin !== `https://${req.headers.host}`) return res.status(403).json({error:'Nguồn truy cập không hợp lệ.'});
   let directory;
