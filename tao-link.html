@@ -6,20 +6,25 @@
   <meta name="robots" content="noindex,nofollow" />
   <title>Tạo link mời — Thiệp & Trang</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&display=swap" />
-  <link rel="stylesheet" href="tao-link.css?v=1" />
-  <script type="module" src="tao-link.js?v=1"></script>
+  <link rel="stylesheet" href="tao-link.css?v=personal-preview-v2" />
+  <script type="module" src="tao-link.js?v=personal-preview-v2"></script>
 </head>
 <body>
   <header><a href="./">Thiệp & Trang</a><span>Link mời cá nhân</span></header>
   <main>
     <h1>Gửi lời mời riêng.</h1>
-    <p>Nhập tên và cách xưng hô. Link sẽ mở thiệp cưới hiện tại với đúng tên người nhận.</p>
+    <p>Nhập tên và cách xưng hô. Khách mở link vẫn vào thiệp cưới hiện tại với đúng tên người nhận.</p>
+    <p id="localNotice" class="local-notice" hidden>Chế độ local: tạo ảnh phong thư có tên và link riêng. Xuất xong cần push thư mục moi lên GitHub, đợi triển khai rồi mới gửi khách.</p>
     <form id="guestForm">
       <label for="guestName">Tên hiển thị trên thiệp</label>
       <input id="guestName" name="guest" maxlength="80" required autocomplete="off" placeholder="Ví dụ: Anh Minh và Chị Hà" aria-describedby="nameHelp" />
       <small id="nameHelp">Ghi cả Anh, Chị, Bạn hoặc Gia đình nếu muốn. Tối đa 80 ký tự.</small>
-      <button type="submit">Tạo link mời</button>
+      <div class="actions"><button id="createInvitation" type="submit">Tạo link mời</button><button id="previewEnvelope" type="button" hidden>Xem ảnh phong thư</button></div>
     </form>
+    <figure id="envelopePreview" hidden>
+      <img id="envelopeImage" width="1200" height="630" alt="Ảnh xem trước phong thư có tên người nhận" />
+      <figcaption>Ảnh xem trước link · 1200 × 630</figcaption>
+    </figure>
     <section class="preview" aria-label="Xem trước lời mời">
       <p>Trân trọng kính mời</p>
       <strong id="guestPreview">Anh/chị/bạn</strong>
@@ -31,7 +36,21 @@
       <div class="actions"><button id="copyLink" type="button">Sao chép link</button><a id="openLink" target="_blank" rel="noopener noreferrer">Mở thiệp</a></div>
     </section>
     <p id="status" role="status" aria-live="polite"></p>
+    <section id="bulkInvitations" class="bulk-invitations" hidden>
+      <h2>Tạo cho nhiều khách</h2>
+      <label for="guestNames">Mỗi dòng một người nhận hoặc một gia đình</label>
+      <textarea id="guestNames" rows="6" placeholder="Anh Minh và Chị Hà&#10;Gia đình bác Hùng&#10;Bạn Linh" aria-describedby="bulkHelp"></textarea>
+      <small id="bulkHelp">Tối đa 200 dòng, mỗi tên 80 ký tự. Ghi đủ cách xưng hô. Các dòng trùng được gộp lại.</small>
+      <button id="generateBulk" type="button">Xuất link cả danh sách</button>
+      <progress id="invitationProgress" max="1" value="0" hidden aria-label="Tiến độ tạo thiệp cá nhân"></progress>
+    </section>
+    <section id="generatedInvitations" class="generated-invitations" hidden>
+      <h2>Link đã xuất trên máy</h2>
+      <p>Chưa tự đưa lên web thật. Mỗi lần xuất tạo link mới; không ghi đè link đã gửi.</p>
+      <button id="downloadLinks" type="button">Tải bảng tên–link CSV</button>
+      <ul id="invitationList"></ul>
+    </section>
   </main>
-  <footer>Tên khách nằm trong link. Trang này không lưu danh sách khách.</footer>
+  <footer>Tên trên ảnh và trong thiệp là công khai với người có link. Người khác chuyển tiếp link vẫn thấy tên đó. Giữ link đã xuất hoặc tải bảng CSV trước khi đóng trang.</footer>
 </body>
 </html>

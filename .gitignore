@@ -3,3 +3,7 @@ New folder/ảnh/
 .album-cache/
 .album-admin/
 .npm-cache/
+online-admin-dist/
+.vercel/
+.env
+.env.*

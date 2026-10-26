@@ -2,6 +2,7 @@ import { randomUUID, timingSafeEqual } from 'node:crypto';
 import { mkdir, readFile, writeFile, rename, copyFile, readdir, rm } from 'node:fs/promises';
 import { join, basename, resolve, relative, isAbsolute } from 'node:path';
 import sharp from 'sharp';
+import { createInvitationGenerator } from './invitation-generator.js';
 
 const sizes = [['thumb',640], ['mobileSrc',1024], ['src',1920]];
 const idPattern = /^[a-f0-9-]{36}$/;
@@ -10,6 +11,7 @@ const MAX_UPLOAD = 16 * 1024 * 1024;
 const escape = text => String(text).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 
 export function createAlbumAdmin(root) {
+  const invitations = createInvitationGenerator(root);
   const privateRoot = join(root, '.album-admin');
   const drafts = new Map();
   const token = randomUUID();
@@ -154,6 +156,18 @@ export function createAlbumAdmin(root) {
       if (busy) throw fail('Đang xử lý tác vụ khác. Hãy chờ một chút.',409);
       busy = true;
       try {
+        if (url.pathname === '/api/admin/invitation-preview') {
+          const data = await object(req);
+          const jpeg = await invitations.preview(data.name);
+          res.writeHead(200,{'Content-Type':'image/jpeg','Cache-Control':'no-store'});
+          res.end(jpeg);
+          return true;
+        }
+        if (url.pathname === '/api/admin/invitations') {
+          const data = await object(req);
+          json(res,201,{invitations:await invitations.generate(data.names)});
+          return true;
+        }
         if (url.pathname === '/api/admin/drafts') {
           const id = randomUUID();
           const folder = join(privateRoot,'drafts',id);
