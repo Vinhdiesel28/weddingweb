@@ -37,24 +37,26 @@ export function createInvitationGenerator(root, outputRoot = root) {
     try { return await artwork; }
     catch (error) { artwork = null; throw error; }
   }
-  async function textLayer(text, width, height) {
-    return sharp({text:{
-      text:`<span foreground="#fff4dc">${escape(text)}</span>`,
-      font:fontFamily,
+  async function textLayer(text, width, height, size) {
+    // Render without a wrapping width, then fit proportionally on one line.
+    const line = await sharp({text:{
+      text:`<span foreground="#fff4dc" weight="bold">${escape(text)}</span>`,
+      font:`${fontFamily} ${size}`,
       fontfile:resolve(root,'assets/fonts/RespondentMedium_PERSONAL_USE_ONLY.otf'),
-      width,height,align:'centre',rgba:true
-    }}).png().toBuffer({resolveWithObject:true});
+      rgba:true
+    }}).png().toBuffer();
+    return sharp(line).resize({width,height,fit:'inside',withoutEnlargement:true}).png().toBuffer({resolveWithObject:true});
   }
   async function preview(value) {
     const name = guestName(value);
     if (previews.has(name)) return previews.get(name);
     const job = (async () => {
       const base = await prepareArtwork();
-      const greeting = await textLayer('Kính gửi',230,35);
-      const recipient = await textLayer(name,535,85);
+      const greeting = await textLayer('Kính mời',300,52,62);
+      const recipient = await textLayer(name,660,96,100);
       return sharp(base).composite([
-        {input:greeting.data,left:Math.round((1200-greeting.info.width)/2),top:420},
-        {input:recipient.data,left:Math.round((1200-recipient.info.width)/2),top:465}
+        {input:greeting.data,left:Math.round((1200-greeting.info.width)/2),top:155},
+        {input:recipient.data,left:Math.round((1200-recipient.info.width)/2),top:475}
       ]).jpeg({quality:90,mozjpeg:true}).toBuffer();
     })();
     previews.set(name,job);
@@ -80,23 +82,21 @@ export function createInvitationGenerator(root, outputRoot = root) {
 <html lang="vi"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Thiệp và Trang — Kính gửi ${escape(name)}</title>
+<title>Thiệp và Trang — Kính mời ${escape(name)}</title>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Thiệp và Trang — Kính gửi ${escape(name)}">
+<meta property="og:title" content="Thiệp và Trang — Kính mời ${escape(name)}">
 <meta property="og:description" content="Trân trọng kính mời bạn chung vui trong ngày thành hôn của chúng mình.">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${imageUrl}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Phong thư kính gửi ${escape(name)}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Thiệp và Trang — Kính gửi ${escape(name)}">
+<meta property="og:image:alt" content="Phong thư kính mời ${escape(name)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Thiệp và Trang — Kính mời ${escape(name)}">
 <meta name="twitter:image" content="${imageUrl}">
 <link rel="canonical" href="${url}">
-<style>body{margin:24px;background:#f0ede6;color:#293e32;text-align:center;font:18px/1.6 Georgia,serif}img{max-width:100%;width:720px;height:auto}a{display:inline-block;padding:12px 24px;background:#293e32;color:#fff4dc}a:focus-visible{outline:3px solid #8a713f;outline-offset:4px}</style>
-</head><body>
-<p>Trân trọng kính mời ${escape(name)}</p>
-<img src="preview.jpg" width="1200" height="630" alt="Phong thư kính gửi ${escape(name)}">
-<p><a href="${escape(target)}">Mở thiệp cưới</a></p>
 <script>location.replace(new URL(${JSON.stringify(target)},location.href).href);</script>
+<style>body{margin:0;background:#f0ede6;color:#293e32;text-align:center;font:18px/1.6 Georgia,serif}a{display:inline-block;margin:24px;padding:12px 24px;background:#293e32;color:#fff4dc}</style>
+</head><body>
+<noscript><a href="${escape(target)}">Mở thiệp cưới</a></noscript>
 </body></html>\n`;
       await mkdir(folder,{recursive:true});
       await writeFile(join(folder,'preview.jpg'),jpeg);
