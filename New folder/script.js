@@ -41,16 +41,21 @@ const images = sources.map(src => {
   return image;
 });
 
-const imageHeight = 300;
-const verticalGap = 14;
-const horizontalGap = 14;
-const rowStep = imageHeight + verticalGap;
-const photoWidths = sourceSizes.map(([width, height]) => imageHeight * width / height);
-const patternWidth = photoWidths.reduce((sum, width) => sum + width + horizontalGap, 0);
-const widestPhoto = Math.max(...photoWidths);
-const rowOffsets = [0, -150, -280];
-const horizontalPeriod = patternWidth;
-const verticalPeriod = rowStep * 24;
+let imageHeight, rowStep, photoWidths, patternWidth, widestPhoto;
+let rowOffsets, horizontalPeriod, verticalPeriod;
+function measureTiles(width, height) {
+  // Around two landscape tiles across and three to four rows on a phone.
+  // Balance tile area against the screen rather than using width alone.
+  imageHeight = width <= 600 ? Math.max(width * .44, Math.min(width * .62, Math.sqrt(width * height / 9))) : 300;
+  const gap = 0;
+  rowStep = imageHeight + gap;
+  photoWidths = sourceSizes.map(([w, h]) => imageHeight * w / h);
+  patternWidth = photoWidths.reduce((sum, w) => sum + w + gap, 0);
+  widestPhoto = Math.max(...photoWidths);
+  rowOffsets = [0, -imageHeight * .5, -imageHeight * .93];
+  horizontalPeriod = patternWidth;
+  verticalPeriod = rowStep * 24;
+}
 
 let viewWidth = 0;
 let viewHeight = 0;
@@ -79,6 +84,12 @@ function requestDraw() {
 
 function resize() {
   const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+  if (viewWidth !== window.innerWidth) {
+    const previousHeight = imageHeight || 300;
+    measureTiles(window.innerWidth, window.innerHeight);
+    cameraX *= imageHeight / previousHeight;
+    cameraY *= imageHeight / previousHeight;
+  }
   viewWidth = window.innerWidth;
   viewHeight = window.innerHeight;
   canvas.width = Math.round(viewWidth * pixelRatio);
@@ -89,12 +100,15 @@ function resize() {
   requestDraw();
 }
 
-// The row bends through tile positions; each photograph remains a flat rectangle.
-function curveAt(centerX) {
-  const half = Math.max(viewWidth / 2, 1);
-  const distance = Math.min(1, Math.abs((centerX - half) / half));
-  const bend = Math.min(32, Math.max(16, viewWidth * 0.025));
-  return -bend * (1 - distance * distance);
+// One shared surface for all tile edges, rather than unrelated cutouts.
+// Upper seams bow up, lower seams bow down, and side seams fan outward.
+function surfacePoint(x, y) {
+  const dx = x - viewWidth / 2;
+  const dy = y - viewHeight / 2;
+  const radiusX = Math.max(viewWidth * .6, 220);
+  const radiusY = Math.max(viewHeight * .6, 240);
+  const bulge = .23 * Math.exp(-((dx / radiusX) ** 2 + (dy / radiusY) ** 2));
+  return [x + dx * bulge, y + dy * bulge];
 }
 
 function focusAt(centerX, centerY) {
@@ -124,21 +138,25 @@ function draw() {
         const imageIndex = modulo(row * 3 + column * 5, images.length);
         const width = photoWidths[imageIndex];
         const centerX = tileX + width / 2;
-        const tileY = row * rowStep - cameraY + curveAt(centerX);
+        const tileY = row * rowStep - cameraY;
         const centerY = tileY + imageHeight / 2;
         const focus = focusAt(centerX, centerY);
-        const scale = 1 + 0.14 * focus;
-        const drawWidth = width * scale;
-        const drawHeight = imageHeight * scale;
-        const drawX = centerX - drawWidth / 2;
-        const drawY = centerY - drawHeight / 2 - 4 * focus;
+        // Tiny overlap hides antialiasing seams; all corners use the same lens.
+        const seam = 3;
+        const corners = [[tileX - seam, tileY - seam], [tileX + width + seam, tileY - seam],
+          [tileX + width + seam, tileY + imageHeight + seam], [tileX - seam, tileY + imageHeight + seam]]
+          .map(([x, y]) => surfacePoint(x, y));
+        const drawX = Math.min(...corners.map(point => point[0]));
+        const drawY = Math.min(...corners.map(point => point[1]));
+        const drawWidth = Math.max(...corners.map(point => point[0])) - drawX;
+        const drawHeight = Math.max(...corners.map(point => point[1])) - drawY;
 
         if (drawX < viewWidth && drawX + drawWidth > 0 &&
             drawY < viewHeight && drawY + drawHeight > 0) {
           tiles.push({ image: images[imageIndex], imageIndex, x: drawX, y: drawY,
-            width: drawWidth, height: drawHeight, focus });
+            width: drawWidth, height: drawHeight, focus, corners });
         }
-        tileX += width + horizontalGap;
+        tileX += width + (rowStep - imageHeight);
       }
     }
   }
@@ -148,29 +166,21 @@ function draw() {
   visibleTiles = tiles.filter(tile => tile.image.complete && tile.image.naturalWidth > 0);
   for (const tile of tiles) {
     if (!tile.image.complete || tile.image.naturalWidth === 0) continue;
-    const normalizedX = Math.max(-1, Math.min(1,
-      ((tile.x + tile.width / 2) - viewWidth / 2) / Math.max(viewWidth / 2, 1)
-    ));
-    const lean = normalizedX * 8;
-    const tilt = normalizedX * 6;
     const x = tile.x;
     const y = tile.y;
     const w = tile.width;
     const h = tile.height;
 
-    // A small four-corner cut changes the frame, not the photo's proportions.
+    // Crop each photograph into the projected quadrilateral without warping it.
     ctx.save();
     ctx.beginPath();
-    ctx.moveTo(x + 3 + Math.max(lean, 0), y + 2 + Math.max(tilt, 0));
-    ctx.lineTo(x + w - 2 + Math.min(lean, 0), y + Math.max(-tilt, 0));
-    ctx.lineTo(x + w - 4 - Math.max(lean, 0), y + h - 2 - Math.max(tilt, 0));
-    ctx.lineTo(x + 1 - Math.min(lean, 0), y + h - Math.max(-tilt, 0));
+    tile.corners.forEach(([px, py], index) => index ? ctx.lineTo(px, py) : ctx.moveTo(px, py));
     ctx.closePath();
 
     if (tile.focus > 0.15) {
       ctx.shadowColor = `rgba(0, 0, 0, ${0.43 * tile.focus})`;
-      ctx.shadowBlur = 24 * tile.focus;
-      ctx.shadowOffsetY = 9 * tile.focus;
+      ctx.shadowBlur = 10 * tile.focus;
+      ctx.shadowOffsetY = 3 * tile.focus;
       ctx.fillStyle = '#10100f';
       ctx.fill();
       ctx.shadowColor = 'transparent';
@@ -178,7 +188,10 @@ function draw() {
       ctx.shadowOffsetY = 0;
     }
     ctx.clip();
-    ctx.drawImage(tile.image, x, y, w, h);
+    const fit = Math.max(w / tile.image.naturalWidth, h / tile.image.naturalHeight);
+    const fittedWidth = tile.image.naturalWidth * fit;
+    const fittedHeight = tile.image.naturalHeight * fit;
+    ctx.drawImage(tile.image, x + (w - fittedWidth) / 2, y + (h - fittedHeight) / 2, fittedWidth, fittedHeight);
     ctx.restore();
   }
 }
@@ -218,8 +231,10 @@ function startInertia(vx, vy) {
 function hitPhoto(x, y) {
   for (let index = visibleTiles.length - 1; index >= 0; index--) {
     const tile = visibleTiles[index];
-    if (x >= tile.x && x <= tile.x + tile.width &&
-        y >= tile.y && y <= tile.y + tile.height) return tile.imageIndex;
+    if (tile.corners?.every(([ax, ay], i, corners) => {
+      const [bx, by] = corners[(i + 1) % corners.length];
+      return (bx - ax) * (y - ay) - (by - ay) * (x - ax) >= 0;
+    })) return tile.imageIndex;
   }
   return null;
 }

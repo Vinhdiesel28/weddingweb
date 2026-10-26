@@ -21,8 +21,8 @@
   --space-inv-sm:8px;
   --space-inv-md:12px;
   --space-inv-lg:24px;
-  --text-inv-name:clamp(88px,12.5dvh,126px);
-  --text-inv-bride:clamp(59.8px,8.84dvh,88.4px);
+  --text-inv-name:clamp(88px,calc(var(--layout-vh, 1svh) * 12.5),126px);
+  --text-inv-bride:clamp(59.8px,calc(var(--layout-vh, 1svh) * 8.84),88.4px);
   --ease-inv-out:cubic-bezier(.16,1,.3,1);
   --dur-inv-reveal:420ms;
 }

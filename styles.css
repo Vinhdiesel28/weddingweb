@@ -1,7 +1,7 @@
 /* Hallmark · scope: Wedding story · editorial album · existing wedding palette
  * pre-emit critique: P5 H5 E4 S5 R5 V4
  */
-@import url("tokens.css?v=52");
+@import url("tokens.css?v=stable-viewport-v157");
 :root {
   --paper:#f0ede6; --ink:#38412c; --olive:#57613d; --rose:#9a5e60; --line:rgba(73,80,48,.23);
   --serif:"Lora",Georgia,serif; --script:"Pinyon Script","Segoe Script",cursive; --sans:var(--serif);
@@ -19,8 +19,8 @@
 #swipe-debug { position:fixed; z-index:9999; bottom:8px; left:8px; right:8px; max-width:550px; margin:0; padding:10px; background:#132019ed; color:#fff; border:1px solid #93b59d; border-radius:6px; font:11px/1.5 var(--sans); white-space:pre-wrap; pointer-events:none; }
 html,body { width:100%; min-height:100%; margin:0; overflow-x:clip; }
 html { scroll-behavior:auto; }
-body { min-height:100dvh; overflow-y:auto; overscroll-behavior-y:auto; background:var(--paper) url("assets/webp/paper.webp") center/cover; color:var(--ink); font:20px/1.5 var(--serif); }
-body.is-locked { height:100dvh; overflow:hidden; }
+body { min-height:calc(var(--layout-vh, 1svh) * 100); overflow-y:auto; overscroll-behavior-y:auto; background:var(--paper) url("assets/webp/paper.webp") center/cover; color:var(--ink); font:20px/1.5 var(--serif); }
+body.is-locked { height:calc(var(--layout-vh, 1svh) * 100); overflow:hidden; }
 button,input,select,textarea { font:inherit; }
 button,a { -webkit-tap-highlight-color:transparent; }
 button { color:inherit; cursor:pointer; }
@@ -101,7 +101,7 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
 .opening-film { position:absolute; inset:0; pointer-events:none; overflow:hidden; background:url("assets/webp/intro-poster.webp") center/cover; }
 .opening-film video { width:100%; height:100%; object-fit:cover; transform:scale(1.16); }
 .opening-film::after { content:""; position:absolute; inset:0; background:linear-gradient(rgba(244,241,234,.7),rgba(244,241,234,.18) 42%,rgba(244,241,234,.25) 72%,rgba(244,241,234,.65)); transition:opacity .9s ease; }
-.opening__copy { position:absolute; top:max(35px,9svh); z-index:2; text-align:center; transition:opacity .4s; }
+.opening__copy { position:absolute; top:max(35px,calc(var(--layout-vh, 1svh) * 9)); z-index:2; text-align:center; transition:opacity .4s; }
 .opening__copy h1 { margin:18px 0 0; color:var(--rose); font-size:clamp(62px,9vw,120px); line-height:.9; }
 .opening__copy h1 span { font-size:.55em; }
 .envelope-button { position:relative; z-index:3; width:min(460px,78vw); margin-top:100px; padding:0 0 50px; border:0; background:none; }
@@ -127,11 +127,11 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
 
 /* Continuous document flow: sections remain full-screen compositions, but the
    browser owns vertical scrolling instead of snapping one slide at a time. */
-#presentation { min-height:100dvh; }
+#presentation { min-height:calc(var(--layout-vh, 1svh) * 100); }
 .deck { position:relative; width:100%; overflow:visible; touch-action:auto; }
-.slide { position:relative; min-height:100svh; visibility:visible; opacity:1; pointer-events:auto; background:var(--paper) url("assets/webp/paper.webp") center/cover; outline:none; overflow:clip; }
+.slide { position:relative; min-height:calc(var(--layout-vh, 1svh) * 100); visibility:visible; opacity:1; pointer-events:auto; background:var(--paper) url("assets/webp/paper.webp") center/cover; outline:none; overflow:clip; }
 .slide.is-active { z-index:1; }
-.slide-scroll { width:min(1160px,90vw); min-height:100svh; height:auto; margin:0 auto; padding:28px 8px; overflow:visible; touch-action:auto; }
+.slide-scroll { width:min(1160px,90vw); min-height:calc(var(--layout-vh, 1svh) * 100); height:auto; margin:0 auto; padding:28px 8px; overflow:visible; touch-action:auto; }
 
 /* 01 */
 .welcome-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:9%; position:relative; padding-right:50px; }
@@ -141,7 +141,7 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
 .names br { display:none; }
 .welcome-line { font-size:clamp(24px,2.6vw,38px); line-height:1.1; margin:0 0 18px; }
 .welcome-note { font-size:18px; line-height:1.5; margin:0 0 20px; }
-.welcome-photo { position:relative; height:min(560px,calc(100dvh - 240px)); max-width:92%; margin:0; padding:12px 12px 44px; background:#faf7f0; box-shadow:8px 12px 24px #3d36231a; transform:rotate(2deg); justify-self:center; aspect-ratio:.75; }
+.welcome-photo { position:relative; height:min(560px,calc(calc(var(--layout-vh, 1svh) * 100) - 240px)); max-width:92%; margin:0; padding:12px 12px 44px; background:#faf7f0; box-shadow:8px 12px 24px #3d36231a; transform:rotate(2deg); justify-self:center; aspect-ratio:.75; }
 .welcome-photo > img:first-child { width:100%; height:100%; object-fit:cover; }
 .welcome-photo figcaption { position:absolute; bottom:7px; left:0; width:100%; text-align:center; font-size:28px; color:var(--brown,#785840); }
 .welcome-photo .photo-flower { position:absolute; right:-12%; bottom:-2%; width:28%; transform:rotate(15deg); pointer-events:none; }
@@ -149,10 +149,10 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
 
 /* Full-bleed photographic cover, with live text rather than text baked into the photo. */
 #welcome { background:#597a89; }
-.slide-scroll.welcome-cover { position:relative; width:100%; height:100svh; min-height:100svh; padding:0; overflow:hidden; color:#fffaf0; isolation:isolate; }
+.slide-scroll.welcome-cover { position:relative; width:100%; height:calc(var(--layout-vh, 1svh) * 100); min-height:calc(var(--layout-vh, 1svh) * 100); padding:0; overflow:hidden; color:#fffaf0; isolation:isolate; }
 /* Keep the couple's midpoint (43.5% of the source) at the screen center.
    The crop stays fixed; scrolling never changes the image scale. */
-.hero-background { position:absolute; top:0; left:50%; width:max(115%,150svh); height:100%; max-width:none; transform:translateX(-43.5%); object-fit:cover; object-position:center; z-index:-2; pointer-events:none; opacity:0; transition:opacity .8s ease; }
+.hero-background { position:absolute; top:0; left:50%; width:max(115%,calc(var(--layout-vh, 1svh) * 150)); height:100%; max-width:none; transform:translateX(-43.5%); object-fit:cover; object-position:center; z-index:-2; pointer-events:none; opacity:0; transition:opacity .8s ease; }
 .hero-background.is-loaded { opacity:1; }
 .hero-monogram { position:absolute; top:7%; left:50%; transform:translateX(-50%); width:76px; height:96px; border:1px solid #f5efdb; border-radius:50%; background:#f4f0dfed; display:flex; align-items:center; justify-content:center; color:#667048; box-shadow:0 0 0 3px #f4f0df55; font:35px var(--script); }
 .hero-monogram::before { content:""; position:absolute; inset:-7px; border:3px dotted #f6f0dc; border-radius:50%; }
@@ -326,7 +326,7 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
 /* Album becomes a long editorial contact sheet instead of a fitted card grid. */
 #album { background:linear-gradient(90deg,#25312488,#29332222 65%),url("assets/webp/album-background.webp") center/cover; color:#fff6e5; }
 .slide-scroll.album-split { width:100%; height:100%; padding:0 clamp(8px,2vw,32px) clamp(28px,5vw,72px); display:flex; flex-direction:column; align-items:center; gap:clamp(16px,2vw,28px); }
-.album-lyrics { flex:0 0 auto; min-height:min(72dvh,720px); width:min(760px,100%); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:clamp(56px,9dvh,110px) 12px 32px; text-shadow:0 2px 8px #18261966; }
+.album-lyrics { flex:0 0 auto; min-height:min(calc(var(--layout-vh, 1svh) * 72),720px); width:min(760px,100%); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:clamp(56px,calc(var(--layout-vh, 1svh) * 9),110px) 12px 32px; text-shadow:0 2px 8px #18261966; }
 .album-lyrics h2 { font-size:clamp(40px,4.8vw,78px); line-height:1.2; margin:0 0 30px; }
 .album-verse { font-size:clamp(16px,1.4vw,23px); line-height:2; margin:0; }
 .album-view-hint { font:500 10px/1.6 var(--sans); letter-spacing:.08em; margin:32px 0 0; min-height:44px; padding:12px 24px; border:1px solid #fff2d5a6; border-radius:0; color:inherit; background:#22312633; transition:background .2s ease; }
@@ -351,7 +351,7 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
 @media (max-width:720px) {
   #album { background-image:linear-gradient(#25312477,#29332222),url("assets/webp/album-background.webp"); }
   .slide-scroll.album-split { gap:12px; padding:0 6px 28px; }
-  .album-lyrics { min-height:72dvh; padding:48px 14px 24px; }
+  .album-lyrics { min-height:calc(var(--layout-vh, 1svh) * 72); padding:48px 14px 24px; }
   .album-lyrics h2 { font-size:clamp(34px,8.7vw,48px); margin-bottom:12px; }
   .album-verse { font-size:clamp(15px,3.9vw,19px); line-height:1.8; }
   .album-view-hint { font-size:9px; margin-top:14px; }
@@ -359,7 +359,7 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
 }
 @media (max-height:480px) and (orientation:landscape) {
   .slide-scroll.album-split { padding-inline:8px; gap:8px; }
-  .album-lyrics { min-height:100dvh; padding:24px 12px; }
+  .album-lyrics { min-height:calc(var(--layout-vh, 1svh) * 100); padding:24px 12px; }
   .album-lyrics h2 { font-size:34px; margin-bottom:10px; }
   .album-verse { font-size:15px; line-height:1.7; }
   .album-view-hint { margin-top:12px; }
@@ -383,7 +383,7 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
 .album-hint { margin:12px 0 0; font:10px var(--sans); color:var(--olive); }
 
 /* 04 */
-#rsvp { background:linear-gradient(90deg,#0f1b2559,#0f1b2526),url("assets/webp/rsvp.webp") right bottom/max(135vw,202.5dvh) auto no-repeat; color:#fff3de; --ink:#fff3de; --line:#fff3de66; --olive:#fff3de; --rose:#fff3de; }
+#rsvp { background:linear-gradient(90deg,#0f1b2559,#0f1b2526),url("assets/webp/rsvp.webp") right bottom/max(135vw,calc(var(--layout-vh, 1svh) * 202.5)) auto no-repeat; color:#fff3de; --ink:#fff3de; --line:#fff3de66; --olive:#fff3de; --rose:#fff3de; }
 #rsvp .rsvp-copy { text-shadow:0 2px 8px #0c182a99; }
 #rsvp .rsvp-copy .section-script { font-size:clamp(76px,7.6vw,118px); line-height:1.05; }
 #rsvp .rsvp-copy .small-note { font-size:clamp(20px,1.65vw,25px); line-height:1.55; }
@@ -584,13 +584,13 @@ dialog.lightbox { --depth-color:#53645a; width:100vw; height:100dvh; max-width:n
 }
 /* Mobile composition: readable text, intentional line breaks and photo focal points. */
 @media (max-width:720px) and (orientation:portrait) {
-  .hero-copy { top:clamp(64px,13dvh,130px); left:6%; width:88%; }
+  .hero-copy { top:clamp(64px,calc(var(--layout-vh, 1svh) * 13),130px); left:6%; width:88%; }
   .hero-names { font-size:clamp(62px,17vw,98px); line-height:1.06; white-space:normal; }
   .hero-names > .hero-person { display:block; white-space:nowrap; }
   .hero-names > .hero-amp { display:block; font-size:.4em; line-height:1; margin:4px 0; }
   .hero-details { font-size:13px; letter-spacing:.18em; margin-top:22px; }
   .hero-background { object-position:center; }
-  .hero-enter { bottom:max(20px,4dvh); }
+  .hero-enter { bottom:max(20px,calc(var(--layout-vh, 1svh) * 4)); }
   .hero-arrow { width:40px; height:40px; font-size:25px; }
   #rsvp { background-size:auto,cover; background-position:center,58% bottom; }
   #rsvp .rsvp-layout { width:100%; max-width:500px; display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto; align-content:safe center; justify-content:normal; gap:24px; padding:36px 24px; }
@@ -628,7 +628,7 @@ dialog.lightbox { --depth-color:#53645a; width:100vw; height:100dvh; max-width:n
 }
 /* Compact mobile cards leave the photograph visible and the closing QR in view. */
 @media (max-width:720px) and (orientation:portrait) {
-  #rsvp .rsvp-layout { max-width:420px; align-content:start; padding:clamp(20px,4dvh,36px) 24px 24px; gap:14px; }
+  #rsvp .rsvp-layout { max-width:420px; align-content:start; padding:clamp(20px,calc(var(--layout-vh, 1svh) * 4),36px) 24px 24px; gap:14px; }
   #rsvp .rsvp-copy .section-script { font-size:clamp(38px,10.5vw,50px); line-height:1.04; margin:6px 0 0; }
   #rsvp .rsvp-copy .eyebrow { font-size:9px; }
   #rsvp .rsvp-form { padding:16px 18px; gap:11px; }
@@ -679,7 +679,7 @@ dialog.lightbox { --depth-color:#53645a; width:100vw; height:100dvh; max-width:n
 #rsvp .field input:focus-visible,#rsvp .field textarea:focus-visible { outline:2px solid #fff3de; outline-offset:1px; }
 
 /* Text directly over the original shaded photograph. */
-#invitation .invitation-full { padding:clamp(24px,5dvh,60px) clamp(18px,6vw,110px); }
+#invitation .invitation-full { padding:clamp(24px,calc(var(--layout-vh, 1svh) * 5),60px) clamp(18px,6vw,110px); }
 #invitation .formal-invitation { width:100%; margin:0 auto; height:100%; min-height:620px; padding:32px clamp(20px,4vw,64px); border:0; border-radius:0; background:transparent; color:#f5edda; text-shadow:0 1px 5px #07141b66; display:grid; grid-template-rows:minmax(0,1fr) auto minmax(0,1fr); }
 #invitation .inv-top-copy { align-self:center; display:grid; gap:14px; }
 #invitation .inv-couple { margin:0; align-self:center; }
@@ -693,7 +693,7 @@ dialog.lightbox { --depth-color:#53645a; width:100vw; height:100dvh; max-width:n
   #invitation .inv-closing { align-self:start; padding-top:24px; font-size:24px; }
 }
 
-#invitation .invitation-full { padding:clamp(20px,3dvh,36px) 24px 24px; }
+#invitation .invitation-full { padding:clamp(20px,calc(var(--layout-vh, 1svh) * 3),36px) 24px 24px; }
 #invitation .formal-invitation { width:min(980px,100%); height:auto; min-height:0; padding:0; display:flex; flex-direction:column; justify-content:flex-start; gap:var(--space-inv-md); color:var(--color-inv-text); }
 #invitation .inv-top-copy { width:100%; display:flex; flex-direction:column; gap:6px; padding:0; align-self:auto; text-align:center; }
 /* Nhà trai + Nhà gái nằm ngang 1 hàng */
@@ -705,7 +705,7 @@ dialog.lightbox { --depth-color:#53645a; width:100vw; height:100dvh; max-width:n
 #invitation .inv-announcement { display:grid; gap:3px; }
 #invitation .inv-announcement > .inv-kicker,#invitation .inv-announcement > h2 { position:static; margin:0; font:400 11px/1.4 var(--font-inv-body); letter-spacing:.1em; text-transform:uppercase; }
 #invitation .inv-announcement > .inv-kicker { font-size:8px; line-height:1.6; letter-spacing:.12em; }
-#invitation .inv-couple { gap:0; margin:clamp(24px,4dvh,48px) 0 0; min-width:0; text-align:center; }
+#invitation .inv-couple { gap:0; margin:clamp(24px,calc(var(--layout-vh, 1svh) * 4),48px) 0 0; min-width:0; text-align:center; }
 #invitation .inv-couple > div { min-width:0; max-width:100%; }
 #invitation .inv-couple p { font:400 var(--text-inv-name)/1.12 var(--font-inv-display); color:var(--color-inv-text); white-space:nowrap; }
 #invitation .inv-couple > div:last-child p { font-size:var(--text-inv-name); }
@@ -721,7 +721,7 @@ dialog.lightbox { --depth-color:#53645a; width:100vw; height:100dvh; max-width:n
 /* Dòng kết → fade in sau cùng */
 #invitation.is-active .inv-closing { animation:text-block-reveal 1.4s cubic-bezier(.16,1,.3,1) 3s both; opacity:0; }
 @media (orientation:portrait) {
-  #invitation .invitation-full { padding:clamp(24px,5dvh,56px) 16px 24px; }
+  #invitation .invitation-full { padding:clamp(24px,calc(var(--layout-vh, 1svh) * 5),56px) 16px 24px; }
   #invitation .formal-invitation { gap:var(--space-inv-lg); }
   #invitation .inv-family-lines { flex-direction:row; gap:20px; flex-wrap:wrap; }
   #invitation .inv-family-lines p { font-size:12px; }
@@ -813,7 +813,7 @@ dialog.lightbox { --depth-color:#53645a; width:100vw; height:100dvh; max-width:n
 
   #invitation .inv-couple {
     width: 100%;
-    margin: clamp(20px, 3dvh, 40px) auto 0;
+    margin: clamp(20px, calc(var(--layout-vh, 1svh) * 3), 40px) auto 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -903,7 +903,7 @@ dialog.lightbox { --depth-color:#53645a; width:100vw; height:100dvh; max-width:n
 }
 @media (max-width:720px) {
   #invitation .formal-invitation { gap:12px; }
-  #invitation .inv-couple { margin-top:clamp(24px,4dvh,40px); gap:8px; }
+  #invitation .inv-couple { margin-top:clamp(24px,calc(var(--layout-vh, 1svh) * 4),40px); gap:8px; }
   #invitation .inv-couple > div:first-child p,
   #invitation .inv-couple > div:last-child p {
     font-size:clamp(58px,18vw,110px) !important;
