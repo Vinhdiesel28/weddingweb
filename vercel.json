@@ -5,7 +5,7 @@
   "functions": {
     "api/publish-invitations.js": {
       "maxDuration": 300,
-      "includeFiles": "{CNAME,assets/fonts/RespondentMedium_PERSONAL_USE_ONLY.otf,assets/webp/intro-poster.webp,assets/webp/envelope-closed.webp,assets/webp/wax-seal.webp,assets/webp/envelope-flower.webp,assets/webp/envelope-butterfly.webp}"
+      "includeFiles": "{CNAME,assets/fonts/Lora-Variable.ttf,assets/webp/intro-poster.webp,assets/webp/envelope-closed.webp,assets/webp/wax-seal.webp,assets/webp/envelope-flower.webp,assets/webp/envelope-butterfly.webp}"
     }
   }
 }
