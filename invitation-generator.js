@@ -54,9 +54,11 @@ export function createInvitationGenerator(root, outputRoot = root) {
       const base = await prepareArtwork();
       const greeting = await textLayer('Kính mời',300,52,62);
       const recipient = await textLayer(name,660,96,100);
+      // Keep the entire rendered line (including descenders) inside the envelope.
+      const recipientTop = Math.min(430, 530 - recipient.info.height);
       return sharp(base).composite([
         {input:greeting.data,left:Math.round((1200-greeting.info.width)/2),top:155},
-        {input:recipient.data,left:Math.round((1200-recipient.info.width)/2),top:475}
+        {input:recipient.data,left:Math.round((1200-recipient.info.width)/2),top:recipientTop}
       ]).jpeg({quality:90,mozjpeg:true}).toBuffer();
     })();
     previews.set(name,job);
