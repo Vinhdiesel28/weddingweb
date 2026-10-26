@@ -6,11 +6,6 @@ const appUserAgent = /FBAN|FBAV|FB_IAB|Messenger/i.test(navigator.userAgent);
 const standaloneBrowser = /Version\/[\d.]+.*Safari\/|CriOS\/|FxiOS\/|EdgiOS\//i.test(navigator.userAgent);
 const messengerBrowser = iosDevice && (appUserAgent || !standaloneBrowser);
 document.documentElement.classList.toggle('ios-messenger', messengerBrowser);
-let appViewportWidth = window.innerWidth;
-function freezeAppViewport() {
-  document.documentElement.style.setProperty('--album-app-height', window.innerHeight + 'px');
-}
-if (messengerBrowser) freezeAppViewport();
 if (scroller && verse) {
   const lines = verse.innerHTML.split(/<br\s*\/?\s*>/i).map(text => {
     const line = document.createElement('span');
@@ -19,11 +14,24 @@ if (scroller && verse) {
     return line;
   });
   verse.replaceChildren(...lines);
+  if ('IntersectionObserver' in window && !reduced.matches) {
+    lines.forEach((line, i) => line.style.setProperty('--line-delay', i * .75 + 's'));
+    verse.classList.add('verse-reveal');
+    const revealObserver = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      verse.classList.add('is-revealed');
+      revealObserver.disconnect();
+    }, { threshold:.3 });
+    revealObserver.observe(verse);
+    reduced.addEventListener('change', () => {
+      if (!reduced.matches) return;
+      verse.classList.remove('verse-reveal');
+      revealObserver.disconnect();
+    });
+  }
   const images = [...scroller.querySelectorAll('.memory-stamp')];
   const entranceProgress = new WeakMap();
   const story = scroller.querySelector('.album-story');
-  const mountainScene = scroller.querySelector('.album-mountain-scene');
-  const mountain = scroller.querySelector('.album-mountain-front');
   const mosaic = scroller.querySelector('.album-mosaic');
   const ground = scroller.querySelector('.album-ground-block');
   let layout;
@@ -35,9 +43,6 @@ if (scroller && verse) {
       verse.style.fontSize = (parseFloat(getComputedStyle(verse).fontSize) * availableWidth / widestLine * .97) + 'px';
     }
     const viewportHeight = window.innerHeight;
-    mosaic.style.transform = '';
-    mosaic.style.marginBottom = '';
-    mosaic.style.marginTop = '';
     const positions = images.map(image => image.offsetTop + mosaic.offsetTop + ground.offsetTop);
     layout = { viewportHeight, positions, width: window.innerWidth };
   }
@@ -45,15 +50,13 @@ if (scroller && verse) {
   function paint() {
     frame = 0;
     if (messengerBrowser) {
-      ground.style.transform = 'none';
       images.forEach(image => { image.style.transform = 'none'; });
       return;
     }
     const storyRect = story?.getBoundingClientRect();
     const { viewportHeight, positions } = layout;
-    const groundShift = 0;
     images.forEach((image, i) => {
-      const entrance = Math.max(0, Math.min(1, (viewportHeight - storyRect.top - positions[i] - groundShift) / Math.max(1, viewportHeight * .7)));
+      const entrance = Math.max(0, Math.min(1, (viewportHeight - storyRect.top - positions[i]) / Math.max(1, viewportHeight * .7)));
       const eased = Math.max(entranceProgress.get(image) || 0, entrance * entrance * (3 - 2 * entrance));
       entranceProgress.set(image, eased);
       const scale = .84 + .16 * eased;
@@ -64,14 +67,9 @@ if (scroller && verse) {
   if (!messengerBrowser) window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', () => {
     if (window.innerWidth !== layout.width) {
-      if (messengerBrowser && window.innerWidth !== appViewportWidth) {
-        appViewportWidth = window.innerWidth;
-        freezeAppViewport();
-      }
       measure(); schedule();
     }
   });
-  mountain?.querySelector('img').addEventListener('load', () => { measure(); schedule(); });
   document.addEventListener('visibilitychange', schedule);
   document.fonts?.ready.then(() => { measure(); schedule(); });
   reduced.addEventListener('change', () => { measure(); schedule(); });

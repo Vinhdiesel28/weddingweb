@@ -1,17 +1,29 @@
+(async () => {
 const canvas = document.getElementById('galleryCanvas');
 const ctx = canvas.getContext('2d', { alpha: false });
 
-const sources = [
-  '../album/webp/01-jpg-1024.webp',
-  '../album/webp/02-jpg-1024.webp',
-  '../album/webp/03-jpg-1024.webp',
-  '../album/webp/04-jpg-1024.webp',
-  '../album/webp/05-jpg-1024.webp',
-  '../album/webp/06-jpg-1024.webp',
-  '../album/webp/07-jpg-1024.webp',
-  '../album/webp/08-jpg-1024.webp'
-];
-const viewerSources = sources.map(src => src.replace('1024.webp', '1920.webp'));
+let sharedPhotos = [];
+try {
+  if (window.parent !== window) sharedPhotos = window.parent.albumExplorerPhotos || [];
+} catch { /* Standalone gallery retains its ordinary image sources. */ }
+if (!sharedPhotos.length) {
+  const response = await fetch(new URL('../album/manifest.json',location.href), {cache:'no-cache'});
+  if (!response.ok) throw new Error('Không tải được danh sách album.');
+  const library = await response.json();
+  if (!Array.isArray(library) || !library.length) throw new Error('Album chưa có ảnh.');
+  sharedPhotos = library.map(photo => ({...photo,
+    src:new URL('../' + (photo.mobileSrc || photo.thumb || photo.src),location.href).href,
+    fullSrc:new URL('../' + photo.src,location.href).href
+  }));
+}
+const sources = sharedPhotos.map(photo => photo.src);
+const viewerSources = sources.map((src,i) => {
+  if (sharedPhotos[i]?.fullSrc) return sharedPhotos[i].fullSrc;
+  const url = new URL(src, document.baseURI);
+  if (url.pathname.endsWith('/api/album/image')) url.searchParams.set('size', '1920');
+  else url.pathname = url.pathname.replace(/-(640|1024)\.webp$/, '-1920.webp');
+  return url.href;
+});
 const photoInfo = [
   { title: 'Ánh sáng đầu ngày', description: 'Cặp đôi bên hồ dưới ánh nắng dịu.' },
   { title: 'Dưới tán cây', description: 'Một bước đi cùng nhau dưới tán cây lớn.' },
@@ -28,18 +40,28 @@ const viewerImage = document.getElementById('viewerImage');
 const viewerTitle = document.getElementById('viewerTitle');
 const viewerCount = document.getElementById('viewerCount');
 const viewerMedia = document.getElementById('viewerMedia');
-const sourceSizes = [
+const fallbackSizes = [
   [1024, 684], [1024, 683], [1024, 683], [1024, 684],
   [1024, 684], [819, 1024], [1024, 683], [640, 427]
 ];
-const images = sources.map(src => {
+const sourceSizes = sources.map((_,i) => sharedPhotos[i]?.width && sharedPhotos[i]?.height
+  ? [sharedPhotos[i].width,sharedPhotos[i].height] : fallbackSizes[i % fallbackSizes.length]);
+const images = sources.map((src, i) => {
+  const shared = sharedPhotos[i]?.image;
+  if (shared?.getAttribute('src')) {
+    shared.addEventListener('load', requestDraw);
+    shared.addEventListener('error', requestDraw);
+    return shared;
+  }
   const image = new Image();
   image.decoding = 'async';
   image.onload = requestDraw;
   image.onerror = requestDraw;
-  image.src = src;
+  image.gallerySource = src; // Request only when this photo enters the visible grid.
   return image;
 });
+function gcd(a,b) { return b ? gcd(b,a % b) : a; }
+const imageStride = [5,7,3,1].find(step => gcd(step,images.length) === 1);
 
 let imageHeight, rowStep, photoWidths, patternWidth, widestPhoto;
 let rowOffsets, horizontalPeriod, verticalPeriod;
@@ -54,7 +76,7 @@ function measureTiles(width, height) {
   widestPhoto = Math.max(...photoWidths);
   rowOffsets = [0, -imageHeight * .5, -imageHeight * .93];
   horizontalPeriod = patternWidth;
-  verticalPeriod = rowStep * 24;
+  verticalPeriod = rowStep * images.length * 24;
 }
 
 let viewWidth = 0;
@@ -62,6 +84,8 @@ let viewHeight = 0;
 let cameraX = 235;
 let cameraY = 160;
 let scheduled = false;
+let drawFrame = 0;
+let galleryActive = true;
 let pointer = null;
 let visibleTiles = [];
 let inertiaFrame = 0;
@@ -80,11 +104,11 @@ function stopAutoDrift() {
 }
 
 function startAutoDrift() {
-  if (autoStopped || autoFrame || document.hidden || motionPreference.matches) return;
+  if (!galleryActive || autoStopped || autoFrame || document.hidden || motionPreference.matches) return;
   autoLastTime = performance.now();
   const drift = now => {
     autoFrame = 0;
-    if (autoStopped || document.hidden || motionPreference.matches) return;
+    if (!galleryActive || autoStopped || document.hidden || motionPreference.matches) return;
     const dt = Math.min(40, Math.max(0, now - autoLastTime));
     autoLastTime = now;
     moveBy(dt * .014, 0); // 14 CSS pixels/second; independent of refresh rate.
@@ -112,15 +136,17 @@ function modulo(value, divisor) {
 }
 
 function requestDraw() {
-  if (scheduled) return;
+  if (!galleryActive || scheduled) return;
   scheduled = true;
-  requestAnimationFrame(() => {
+  drawFrame = requestAnimationFrame(() => {
     scheduled = false;
-    draw();
+    drawFrame = 0;
+    if (galleryActive) draw();
   });
 }
 
 function resize() {
+  if (!galleryActive || !window.innerWidth || !window.innerHeight) return;
   const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
   if (viewWidth !== window.innerWidth) {
     const previousHeight = imageHeight || 300;
@@ -173,7 +199,7 @@ function draw() {
     for (let cycle = firstCycle; cycle <= lastCycle; cycle++) {
       let tileX = cycle * patternWidth + rowOffset - cameraX;
       for (let column = 0; column < images.length; column++) {
-        const imageIndex = modulo(row * 3 + column * 5, images.length);
+        const imageIndex = modulo(row * 3 + column * imageStride, images.length);
         const width = photoWidths[imageIndex];
         const centerX = tileX + width / 2;
         const tileY = row * rowStep - cameraY;
@@ -201,6 +227,9 @@ function draw() {
 
   // The closest image is painted last and rises over the surrounding tiles.
   tiles.sort((a, b) => a.focus - b.focus);
+  for (const tile of tiles) {
+    if (!tile.image.getAttribute('src') && tile.image.gallerySource) tile.image.src = tile.image.gallerySource;
+  }
   visibleTiles = tiles.filter(tile => tile.image.complete && tile.image.naturalWidth > 0);
   for (const tile of tiles) {
     if (!tile.image.complete || tile.image.naturalWidth === 0) continue;
@@ -232,9 +261,9 @@ function draw() {
     ctx.drawImage(tile.image, x + (w - fittedWidth) / 2, y + (h - fittedHeight) / 2, fittedWidth, fittedHeight);
     // Smooth centre light and peripheral shade, without costly canvas filters.
     const light = tile.focus * tile.focus * (3 - 2 * tile.focus);
-    ctx.fillStyle = `rgba(0, 0, 0, ${0.45 * (1 - light)})`;
+    ctx.fillStyle = `rgba(0, 0, 0, ${0.6 * (1 - light)})`;
     ctx.fillRect(x, y, w, h);
-    ctx.fillStyle = `rgba(255, 255, 255, ${0.27 * light})`;
+    ctx.fillStyle = `rgba(255, 255, 255, ${0.10 * light})`;
     ctx.fillRect(x, y, w, h);
     ctx.restore();
   }
@@ -252,6 +281,7 @@ function stopInertia() {
 }
 
 function startInertia(vx, vy) {
+  if (!galleryActive) return;
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
   const speed = Math.hypot(vx, vy);
   if (speed < 0.05) return;
@@ -283,12 +313,37 @@ function hitPhoto(x, y) {
   return null;
 }
 
+const largeImages = new Map();
+let viewerRequest = 0;
+function loadLargeImage(index) {
+  const src = viewerSources[index];
+  if (!largeImages.has(src)) {
+    const large = new Image();
+    large.decoding = 'async';
+    const ready = new Promise((resolve, reject) => {
+      large.onload = async () => {
+        try { await large.decode(); resolve(large); }
+        catch (error) { reject(error); }
+      };
+      large.onerror = () => reject(new Error('Large image unavailable'));
+    });
+    large.src = src;
+    largeImages.set(src, { image:large, ready });
+    ready.catch(() => largeImages.delete(src));
+  }
+  return largeImages.get(src);
+}
 function updateViewer() {
-  const item = photoInfo[viewerIndex];
-  viewerImage.src = viewerSources[viewerIndex];
-  viewerImage.alt = item.description;
+  const item = photoInfo[viewerIndex % photoInfo.length];
+  const request = ++viewerRequest;
+  const cached = largeImages.get(viewerSources[viewerIndex])?.image;
+  viewerImage.src = cached?.complete && cached.naturalWidth ? cached.src : (images[viewerIndex].currentSrc || images[viewerIndex].src);
+  viewerImage.alt = sharedPhotos[viewerIndex]?.alt || item.description;
   viewerTitle.textContent = photoTitles[viewerIndex % photoTitles.length];
   viewerCount.textContent = `${String(viewerIndex + 1).padStart(2, '0')} / ${String(images.length).padStart(2, '0')}`;
+  loadLargeImage(viewerIndex).ready.then(large => {
+    if (request === viewerRequest && galleryActive && !viewer.hidden) viewerImage.src = large.src;
+  }).catch(() => { /* Keep the already-loaded photo if high resolution fails. */ });
 }
 
 function openViewer(index) {
@@ -414,6 +469,23 @@ window.addEventListener('keydown', event => {
   event.preventDefault();
 });
 
+window.setGalleryActive = active => {
+  galleryActive = Boolean(active);
+  if (!galleryActive) {
+    stopInertia();
+    cancelAnimationFrame(autoFrame);
+    cancelAnimationFrame(drawFrame);
+    autoFrame = drawFrame = 0;
+    scheduled = false;
+    pointer = viewerSwipe = null;
+    canvas.classList.remove('is-dragging');
+    viewer.hidden = true;
+    viewerRequest++;
+  } else {
+    resize();
+    startAutoDrift();
+  }
+};
 window.addEventListener('resize', resize);
 resize();
 startAutoDrift();
@@ -423,7 +495,7 @@ if (intro) {
     const measure = document.createElement('span');
     measure.textContent = intro.textContent;
     intro.replaceChildren(measure);
-    const available = Math.max(1, intro.clientWidth - 32);
+    const available = Math.max(1, intro.clientWidth - 16);
     const textWidth = measure.getBoundingClientRect().width;
     if (textWidth > available) {
       intro.style.fontSize = (parseFloat(getComputedStyle(intro).fontSize) * available / textWidth * .97) + 'px';
@@ -434,3 +506,10 @@ if (intro) {
   else playIntro();
   intro.addEventListener('animationend', () => intro.remove(), { once:true });
 }
+})().catch(error => {
+  const message = document.createElement('p');
+  message.textContent = 'Không mở được album. Hãy tải lại trang hoặc quay lại thiệp.';
+  message.style.cssText = 'position:fixed;inset:35% 16px auto;color:#fffaf0;text-align:center;font:18px/1.6 sans-serif';
+  document.body.append(message);
+  console.warn('Album:',error);
+});

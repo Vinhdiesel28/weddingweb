@@ -1,62 +1,74 @@
 [
   {
-    "alt": "Ảnh album 01",
-    "thumb": "album/webp/01-jpg-640.webp",
-    "mobileSrc": "album/webp/01-jpg-1024.webp",
-    "src": "album/webp/01-jpg-1920.webp"
+    "alt": "MIU_7400.JPG",
+    "width": 427,
+    "height": 640,
+    "thumb": "album/webp/4106941d-dcfb-47fe-8104-16ef93984b87-640.webp",
+    "mobileSrc": "album/webp/4106941d-dcfb-47fe-8104-16ef93984b87-1024.webp",
+    "src": "album/webp/4106941d-dcfb-47fe-8104-16ef93984b87-1920.webp"
   },
   {
-    "alt": "Ảnh album 02",
-    "thumb": "album/webp/02-jpg-640.webp",
-    "mobileSrc": "album/webp/02-jpg-1024.webp",
-    "src": "album/webp/02-jpg-1920.webp"
+    "alt": "NTT_5551.JPG",
+    "width": 427,
+    "height": 640,
+    "thumb": "album/webp/2679d4f5-022f-4c91-9cde-dc381b54c60f-640.webp",
+    "mobileSrc": "album/webp/2679d4f5-022f-4c91-9cde-dc381b54c60f-1024.webp",
+    "src": "album/webp/2679d4f5-022f-4c91-9cde-dc381b54c60f-1920.webp"
   },
   {
-    "alt": "Ảnh album 03",
-    "thumb": "album/webp/03-jpg-640.webp",
-    "mobileSrc": "album/webp/03-jpg-1024.webp",
-    "src": "album/webp/03-jpg-1920.webp"
+    "alt": "NTT_4465.JPG",
+    "width": 640,
+    "height": 427,
+    "thumb": "album/webp/9d074b34-a52e-4196-bd8d-88d61a57703c-640.webp",
+    "mobileSrc": "album/webp/9d074b34-a52e-4196-bd8d-88d61a57703c-1024.webp",
+    "src": "album/webp/9d074b34-a52e-4196-bd8d-88d61a57703c-1920.webp"
   },
   {
-    "alt": "Ảnh album 04",
-    "thumb": "album/webp/04-jpg-640.webp",
-    "mobileSrc": "album/webp/04-jpg-1024.webp",
-    "src": "album/webp/04-jpg-1920.webp"
+    "alt": "NTT_6191.JPG",
+    "width": 427,
+    "height": 640,
+    "thumb": "album/webp/3660508f-c6d5-4703-a088-2be6f2a72bb2-640.webp",
+    "mobileSrc": "album/webp/3660508f-c6d5-4703-a088-2be6f2a72bb2-1024.webp",
+    "src": "album/webp/3660508f-c6d5-4703-a088-2be6f2a72bb2-1920.webp"
   },
   {
-    "alt": "Ảnh album 05",
-    "thumb": "album/webp/05-jpg-640.webp",
-    "mobileSrc": "album/webp/05-jpg-1024.webp",
-    "src": "album/webp/05-jpg-1920.webp"
+    "alt": "NTT_8873.JPG",
+    "width": 427,
+    "height": 640,
+    "thumb": "album/webp/ca781a3a-42d8-4256-adf7-ff8ba57f112f-640.webp",
+    "mobileSrc": "album/webp/ca781a3a-42d8-4256-adf7-ff8ba57f112f-1024.webp",
+    "src": "album/webp/ca781a3a-42d8-4256-adf7-ff8ba57f112f-1920.webp"
   },
   {
-    "alt": "Ảnh album 06",
-    "thumb": "album/webp/06-jpg-640.webp",
-    "mobileSrc": "album/webp/06-jpg-1024.webp",
-    "src": "album/webp/06-jpg-1920.webp"
+    "alt": "NTT_8464.JPG",
+    "width": 640,
+    "height": 427,
+    "thumb": "album/webp/0aedc934-5c6d-4853-be43-53cce1b2cfb3-640.webp",
+    "mobileSrc": "album/webp/0aedc934-5c6d-4853-be43-53cce1b2cfb3-1024.webp",
+    "src": "album/webp/0aedc934-5c6d-4853-be43-53cce1b2cfb3-1920.webp"
   },
   {
-    "alt": "Ảnh album 07",
-    "thumb": "album/webp/07-jpg-640.webp",
-    "mobileSrc": "album/webp/07-jpg-1024.webp",
-    "src": "album/webp/07-jpg-1920.webp"
+    "alt": "NTT_9051.JPG",
+    "width": 640,
+    "height": 427,
+    "thumb": "album/webp/e2f5ad17-01eb-45ab-bd3a-c9c0bfac462f-640.webp",
+    "mobileSrc": "album/webp/e2f5ad17-01eb-45ab-bd3a-c9c0bfac462f-1024.webp",
+    "src": "album/webp/e2f5ad17-01eb-45ab-bd3a-c9c0bfac462f-1920.webp"
   },
   {
-    "alt": "Ảnh album 08",
-    "thumb": "album/webp/08-jpg-640.webp",
-    "mobileSrc": "album/webp/08-jpg-1024.webp",
-    "src": "album/webp/08-jpg-1920.webp"
+    "alt": "MIU_7270.JPG",
+    "width": 427,
+    "height": 640,
+    "thumb": "album/webp/775f07e0-e060-40e8-b4a7-69b9e447b929-640.webp",
+    "mobileSrc": "album/webp/775f07e0-e060-40e8-b4a7-69b9e447b929-1024.webp",
+    "src": "album/webp/775f07e0-e060-40e8-b4a7-69b9e447b929-1920.webp"
   },
   {
-    "alt": "Ảnh album 09",
-    "thumb": "album/webp/09-jpg-640.webp",
-    "mobileSrc": "album/webp/09-jpg-1024.webp",
-    "src": "album/webp/09-jpg-1920.webp"
-  },
-  {
-    "alt": "Ảnh album 010",
-    "thumb": "album/webp/010-jpg-640.webp",
-    "mobileSrc": "album/webp/010-jpg-1024.webp",
-    "src": "album/webp/010-jpg-1920.webp"
+    "alt": "MIU_7678.JPG",
+    "width": 427,
+    "height": 640,
+    "thumb": "album/webp/fd725a5d-bd2d-4e59-80ff-d481f9f5b338-640.webp",
+    "mobileSrc": "album/webp/fd725a5d-bd2d-4e59-80ff-d481f9f5b338-1024.webp",
+    "src": "album/webp/fd725a5d-bd2d-4e59-80ff-d481f9f5b338-1920.webp"
   }
 ]

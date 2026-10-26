@@ -12,33 +12,8 @@ let flowInitialized = false;
 const intentQueue = new IntentQueue();
 let visualProgress = 0;
 const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
-const mobileVideoLayout = matchMedia("(max-width: 720px)");
+const mobilePhotoLayout = matchMedia("(max-width: 720px)");
 const opening = $("#opening");
-const introVideo = $("#introVideo");
-const slideVideos = [...document.querySelectorAll("[data-slide-video]")];
-slideVideos.forEach(video => {
-  const reveal = () => video.classList.add('has-video-frame');
-  if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(reveal);
-  else video.addEventListener('playing', reveal, { once: true });
-});
-function syncSlideVideos() {
-  slideVideos.forEach(video => {
-    const slide = video.closest('.slide');
-    const rect = slide.getBoundingClientRect();
-    const visible = opening.hidden && !document.hidden && rect.top < innerHeight && rect.bottom > 0;
-    const previous = slides[slides.indexOf(slide) - 1];
-    const near = opening.hidden && (previous?.classList.contains('is-current') || (rect.top < innerHeight + 400 && rect.bottom > 0));
-    if (near && !motionPreference.matches && !navigator.connection?.saveData && !video.getAttribute('src')) {
-      video.preload = 'auto';
-      video.src = video.dataset.src;
-      video.load();
-    }
-    if (!visible || motionPreference.matches || navigator.connection?.saveData) { if (!video.paused) video.pause(); return; }
-    if (!video.getAttribute("src")) video.src = video.dataset.src;
-    video.muted = true;
-    if (video.paused) video.play().catch(() => {}); // Keep the poster if mobile autoplay is unavailable.
-  });
-}
 const weddingMusic = $("#weddingMusic");
 let musicContext = null;
 let musicGain = null;
@@ -101,7 +76,6 @@ function activate(next, focus = false) {
     slides.forEach((slide, i) => slide.classList.toggle('is-current', i === next));
     slides[next].classList.add('is-active');
     $('#slideAnnouncement').textContent = (next + 1) + ' / ' + slides.length + ' — ' + slides[next].dataset.title;
-    syncSlideVideos();
     if (focus) slides[next].focus({ preventScroll:true });
     return;
   }
@@ -117,7 +91,6 @@ function activate(next, focus = false) {
   });
   deck.classList.remove("is-moving");
   $("#slideAnnouncement").textContent = (index + 1) + " / " + slides.length + " — " + slides[index].dataset.title;
-  syncSlideVideos();
   history.replaceState(null, "", location.pathname + location.search + "#" + slides[index].id);
   if (focus) slides[index].focus({ preventScroll: true });
 }
@@ -374,7 +347,6 @@ let continuousSectionFrame = 0;
 function syncContinuousSection() {
   continuousSectionFrame = 0;
   if (!continuousFlow || !ready || document.querySelector("dialog[open]")) return;
-  syncSlideVideos();
   const marker = Math.min(innerHeight - 1, Math.max(1, innerHeight * .42));
   const next = slides.findIndex(slide => {
     const rect = slide.getBoundingClientRect();
@@ -390,17 +362,6 @@ if (continuousFlow) {
     if (!continuousSectionFrame) continuousSectionFrame = requestAnimationFrame(syncContinuousSection);
   });
 }
-function syncIntroVideo() {
-  if (!opening.classList.contains('is-opening') || opening.hidden || document.hidden || motionPreference.matches || navigator.connection?.saveData) { introVideo.pause(); return; }
-  const source = mobileVideoLayout.matches ? introVideo.dataset.mobileSrc : introVideo.dataset.src;
-  if (introVideo.getAttribute("src") !== source) introVideo.src = source;
-  introVideo.muted = true; introVideo.play().catch(() => {});
-}
-document.addEventListener("visibilitychange", syncIntroVideo);
-document.addEventListener("visibilitychange", syncSlideVideos);
-motionPreference.addEventListener("change", syncSlideVideos);
-mobileVideoLayout.addEventListener("change", syncIntroVideo);
-motionPreference.addEventListener("change", syncIntroVideo);
 function revealPage() {
   ready = true; opening.classList.add("is-open");
   $("#presentation").inert = false;
@@ -408,8 +369,6 @@ function revealPage() {
   try { sessionStorage.setItem("invitationOpened", "true"); } catch {}
   setTimeout(() => {
     opening.hidden = true;
-    introVideo.pause();
-    syncSlideVideos();
     slides[index].focus({ preventScroll: true });
   }, motionPreference.matches ? 0 : 920);
 }
@@ -420,14 +379,13 @@ $("#openInvitation").addEventListener("click", async () => {
   // Assets decode before reveal; do not block entry on a slow image.
   activate(0);
   opening.classList.add("is-opening");
-  syncIntroVideo();
   await new Promise(resolve => setTimeout(resolve, 500));
   revealPage();
 });
 activate(index);
 let opened = false;
 try { opened = sessionStorage.getItem("invitationOpened") === "true"; } catch {}
-if (opened && !new URLSearchParams(location.search).has("intro")) revealPage(); else syncIntroVideo();
+if (opened && !new URLSearchParams(location.search).has("intro")) revealPage();
 
 let photos = [...document.querySelectorAll("[data-photo] img")].map(image => ({ src: image.dataset.src || image.src, alt: image.alt }));
 document.querySelectorAll(".hero-background[src], .memory-stamp img[src]").forEach(image => prepareImage(image));
@@ -435,17 +393,21 @@ const albumLoaded = (async () => {
   await new Promise(resolve => document.addEventListener('album-needed', resolve, { once: true }));
   try {
     let library = null;
-    const sources = location.hostname?.endsWith('github.io') ? ['album/manifest.json'] : ['/api/album', 'album/manifest.json'];
+    const draft = new URLSearchParams(location.search).get('albumDraft');
+    const sources = draft && ['127.0.0.1','localhost'].includes(location.hostname)
+      ? ['/api/album?draft=' + encodeURIComponent(draft)]
+      : ['album/manifest.json'];
     for (const source of sources) {
       try {
-        const response = await fetch(source);
+        const response = await fetch(source, {cache:'no-cache'});
         if (!response.ok) continue;
         const candidate = await response.json();
         if (Array.isArray(candidate)) { library = candidate; break; }
       } catch {}
     }
     if (!library) return;
-    photos = library.slice(0, 8);
+    photos = library;
+    window.weddingAlbum = library;
     document.querySelectorAll('.album-mosaic [data-photo]').forEach((button, i) => {
       button.hidden = !photos.length;
       if (!photos.length) return;
@@ -456,6 +418,7 @@ const albumLoaded = (async () => {
     });
   } catch { /* An older/offline server keeps the existing sample album usable. */ }
 })();
+window.weddingAlbumReady = albumLoaded;
 let photoIndex = 0;
 let depthViewer = null, photoSession = 0;
 // Warm local libraries only when Album is near, never during envelope loading.
@@ -477,7 +440,7 @@ photoDialog.addEventListener('focusin', revealPhotoControls);
 function showPhoto(i) {
   if (!photos.length) return;
   photoIndex = (i + photos.length) % photos.length;
-  $("#largePhoto").src = mobileVideoLayout.matches ? (photos[photoIndex].mobileSrc || photos[photoIndex].src) : photos[photoIndex].src;
+  $("#largePhoto").src = mobilePhotoLayout.matches ? (photos[photoIndex].mobileSrc || photos[photoIndex].src) : photos[photoIndex].src;
   $("#largePhoto").alt = photos[photoIndex].alt;
   $("#photoCaption").textContent = photos[photoIndex].alt;
   $("#photoCount").textContent = (photoIndex + 1) + " / " + photos.length;

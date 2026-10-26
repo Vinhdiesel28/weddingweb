@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Quản lý album — Thiệp & Trang</title>
+  <link rel="stylesheet" href="tao-link.css?v=1" />
+  <link rel="stylesheet" href="album-admin.css?v=replace-only-v2" />
+  <script type="module" src="album-admin.js?v=replace-only-v3"></script>
+</head>
+<body>
+  <header><a href="./" target="_blank" rel="noopener">Mở thiệp</a><a href="tao-link.html">Tạo link mời</a></header>
+  <main>
+    <h1>Thay album ảnh.</h1>
+    <p>Thêm từng ảnh hoặc chọn nhiều ảnh mỗi lần, tối đa 60 ảnh JPG, PNG, WebP hoặc AVIF, mỗi ảnh tối đa 16 MB. Cần đủ 8 ảnh trước khi xử lý. Tám ảnh đầu dùng cho mosaic; trình xem mới hiển thị toàn bộ album.</p>
+    <p class="notice">Áp dụng sẽ thay toàn bộ album local và xóa ảnh album cũ sau khi thành công. Không sao lưu, không có chức năng khôi phục. Chưa tự commit hoặc push GitHub.</p>
+    <form id="uploadForm">
+      <label for="albumFiles">Chọn các ảnh cho album mới</label>
+      <input type="file" id="albumFiles" accept="image/jpeg,image/png,image/webp,image/avif" multiple />
+      <p id="selectionCount">Chưa chọn ảnh. Kéo thả các ô hoặc dùng nút ↑ ↓ để sắp thứ tự.</p>
+      <ol id="photoQueue" aria-label="Thứ tự ảnh album"></ol>
+      <div class="actions">
+        <button id="processAlbum" type="submit" disabled>Xử lý ảnh thành WebP</button>
+        <button id="previewAlbum" type="button" disabled>Xem thử thiệp</button>
+        <button id="publishAlbum" type="button" disabled>Áp dụng vào web local</button>
+      </div>
+    </form>
+    <progress id="uploadProgress" max="1" value="0" hidden aria-label="Tiến độ xử lý ảnh"></progress>
+    <p id="adminStatus" role="status" aria-live="polite">Đang kết nối máy chủ local…</p>
+  </main>
+  <footer>Nếu trang không kết nối: dừng server cũ bằng Ctrl+C, rồi chạy lại npm run start.</footer>
+</body>
+</html>

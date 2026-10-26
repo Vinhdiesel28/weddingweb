@@ -4,9 +4,14 @@ const frame = document.querySelector('#albumExplorerFrame');
 const closeButton = document.querySelector('#closeAlbumExplorer');
 let savedScroll = 0;
 let savedStyles;
+let openingGallery = false;
 
-trigger.addEventListener('click', () => {
-  if (dialog.open) return;
+trigger.addEventListener('click', async () => {
+  if (dialog.open || openingGallery) return;
+  openingGallery = true;
+  document.dispatchEvent(new Event('album-needed'));
+  try { await window.weddingAlbumReady; }
+  finally { openingGallery = false; }
   savedScroll = window.scrollY;
   savedStyles = {
     position:document.body.style.position,
@@ -19,14 +24,29 @@ trigger.addEventListener('click', () => {
   document.body.style.top = -savedScroll + 'px';
   document.body.style.width = '100%';
   document.documentElement.style.overflow = 'hidden';
-  // Load only on demand; unloading on close stops canvas work and releases images.
-  frame.src = frame.dataset.src;
+  // Same-origin child can draw these already-loaded image elements directly.
+  const outerImages = [...document.querySelectorAll('.album-mosaic .memory-stamp img')];
+  const library = window.weddingAlbum || outerImages.map(image => ({thumb:image.dataset.src,src:image.currentSrc || image.src}));
+  window.albumExplorerPhotos = library.map((photo,i) => {
+    const image = outerImages[i];
+    const loaded = image?.complete && image.naturalWidth;
+    return {
+      image:image?.getAttribute('src') ? image : null,
+      src:new URL(image?.getAttribute('src') || photo.mobileSrc || photo.thumb || photo.src, document.baseURI).href,
+      fullSrc:new URL(photo.src || photo.mobileSrc || photo.thumb,document.baseURI).href,
+      width:loaded ? image.naturalWidth : photo.width,
+      height:loaded ? image.naturalHeight : photo.height,
+      alt:photo.alt
+    };
+  });
+  if (!frame.getAttribute('src')) frame.src = frame.dataset.src;
+  else frame.contentWindow.setGalleryActive?.(true);
   closeButton.focus();
 });
 
 closeButton.addEventListener('click', () => dialog.close());
 dialog.addEventListener('close', () => {
-  frame.removeAttribute('src');
+  frame.contentWindow.setGalleryActive?.(false);
   if (savedStyles) {
     Object.assign(document.body.style, {
       position:savedStyles.position, top:savedStyles.top, width:savedStyles.width
@@ -39,7 +59,8 @@ dialog.addEventListener('close', () => {
 });
 
 frame.addEventListener('load', () => {
-  if (!dialog.open || !frame.getAttribute('src')) return;
+  if (!frame.getAttribute('src')) return;
+  frame.contentWindow.setGalleryActive?.(dialog.open);
   const child = frame.contentDocument;
   if (!child) return;
   // Escape first closes the gallery's single-photo viewer; a second Escape

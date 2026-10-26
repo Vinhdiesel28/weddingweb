@@ -18,7 +18,8 @@
 * { box-sizing: border-box; }
 html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 body { background: var(--color-ground); }
-.gallery-intro { position:fixed; inset:0; z-index:5; display:flex; align-items:center; justify-content:center; margin:0; padding:16px; color:var(--color-paper); font:700 clamp(20px,5vw,76px)/1.45 'Respondent',cursive; white-space:nowrap; text-align:center; text-shadow:0 2px 20px var(--color-nav-shadow); pointer-events:none; opacity:0; }
+.gallery-intro { position:fixed; inset:0; z-index:5; display:flex; align-items:center; justify-content:center; margin:0; padding:8px; color:var(--color-paper); font:700 clamp(32px,8vw,100px)/1.45 'Respondent',cursive; white-space:nowrap; text-align:center; text-shadow:0 2px 20px var(--color-nav-shadow); pointer-events:none; opacity:0; }
+.gallery-intro > span { flex:none; }
 .gallery-intro.is-playing { animation:gallery-intro-fade 4.5s ease-in-out both; }
 @keyframes gallery-intro-fade { 0% { opacity:0; } 18%,65% { opacity:1; } 100% { opacity:0; visibility:hidden; } }
 .gallery { position: fixed; inset: 0; overflow: hidden; }

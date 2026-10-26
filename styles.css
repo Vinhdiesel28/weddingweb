@@ -85,7 +85,7 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
 .fine-rule { width:50px; height:1px; background:var(--rose); margin:26px 0; }
 .section-script { font-size:clamp(44px,6vw,88px); line-height:1; color:var(--rose); margin:10px 0 18px; }
 
-/* The intro retains the supplied artwork and the two responsive videos. */
+/* Static opening artwork and envelope interaction. */
 .opening { position:fixed; z-index:900; inset:0; display:grid; place-items:center; overflow:hidden; background:var(--paper) url("assets/webp/paper.webp") center/cover; transition:transform .9s cubic-bezier(.65,0,.25,1); }
 .opening[hidden] { display:none; }
 .opening-loader { position:absolute; inset:0; z-index:20; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; background:var(--paper); color:var(--ink); text-align:center; padding:24px; }
@@ -98,12 +98,8 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
 .opening.opening-assets-ready .open-label { background:transparent; }
 @keyframes opening-assets-fade { from { opacity:0; } to { opacity:1; } }
 .opening.is-open { transform:translate3d(0,-100%,0); pointer-events:none; }
-.opening-film { position:absolute; inset:0; pointer-events:none; overflow:hidden; background:url("assets/webp/intro-poster.webp") center/cover; }
-.opening-film video { width:100%; height:100%; object-fit:cover; transform:scale(1.16); }
-.opening-film::after { content:""; position:absolute; inset:0; background:linear-gradient(rgba(244,241,234,.7),rgba(244,241,234,.18) 42%,rgba(244,241,234,.25) 72%,rgba(244,241,234,.65)); transition:opacity .9s ease; }
-.opening__copy { position:absolute; top:max(35px,calc(var(--layout-vh, 1svh) * 9)); z-index:2; text-align:center; transition:opacity .4s; }
-.opening__copy h1 { margin:18px 0 0; color:var(--rose); font-size:clamp(62px,9vw,120px); line-height:.9; }
-.opening__copy h1 span { font-size:.55em; }
+.opening-backdrop { position:absolute; inset:0; pointer-events:none; background:url("assets/webp/intro-poster.webp") center/cover; }
+.opening-backdrop::after { content:""; position:absolute; inset:0; background:linear-gradient(rgba(244,241,234,.7),rgba(244,241,234,.18) 42%,rgba(244,241,234,.25) 72%,rgba(244,241,234,.65)); }
 .envelope-button { position:relative; z-index:3; width:min(460px,78vw); margin-top:100px; padding:0 0 50px; border:0; background:none; }
 .envelope-button:disabled { opacity:1; }
 .envelope { position:relative; display:block; aspect-ratio:799/593; transform:rotate(-1deg); transition:transform .7s cubic-bezier(.22,1,.36,1); }
@@ -120,10 +116,7 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
 .opening.is-opening .envelope-photo--open { opacity:1; }
 .opening.is-opening .envelope { transform:translate3d(0,24px,0); }
 .opening.is-opening .wax-seal { opacity:0; transform:translate(-50%,-40%) rotate(24deg) scale(.7); }
-.opening.is-opening .opening__copy { opacity:0; }
 .opening .envelope-button { transition:opacity .8s ease; }
-.opening .opening-film::after { transition:opacity .8s ease; }
-.opening.is-film-only .envelope-button,.opening.is-film-only .opening-film::after { opacity:0; pointer-events:none; }
 
 /* Continuous document flow: sections remain full-screen compositions, but the
    browser owns vertical scrolling instead of snapping one slide at a time. */
@@ -295,11 +288,9 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
   .inv-closing { font-size:20px; }
 }
 
-/* Venue video stays behind the gesture/scroll surface and never captures input. */
+/* Venue still image stays behind the invitation card. */
 #venue { background:#18272d; color:#fff3de; }
 .venue-film { position:absolute; inset:0; pointer-events:none; overflow:hidden; background-size:cover; background-position:center; }
-.venue-film video { width:100%; height:100%; object-fit:cover; opacity:0; }
-.venue-film video.has-video-frame { opacity:1; }
 .venue-film::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,#101e281a,#101e2859 55%,#101e2873); }
 .slide-scroll.venue-layout { position:relative; width:100%; padding:32px 24px; display:flex; }
 .venue-content { width:min(1060px,100%); position:relative; margin:auto; text-align:center; padding:40px 24px; border:1px solid #deca9270; text-shadow:0 2px 6px #000c,0 1px 2px #0009; }
@@ -500,7 +491,6 @@ dialog.lightbox { --depth-color:#53645a; width:100vw; height:100dvh; max-width:n
   body { font-size:17px; }
   .slide-scroll { width:100%; padding:18px 24px; }
   .section-script { font-size:46px; }
-  .opening__copy h1 { font-size:clamp(56px,17vw,100px); }
   .welcome-layout { display:flex; flex-direction:column; gap:14px; justify-content:center; }
   .welcome-copy { padding:0; text-align:center; flex:0 0 auto; }
   .welcome-copy .eyebrow { font-size:9px; }

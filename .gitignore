@@ -1,4 +1,5 @@
 node_modules/
 New folder/ảnh/
 .album-cache/
+.album-admin/
 .npm-cache/
