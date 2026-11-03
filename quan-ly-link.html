@@ -1,15 +1,44 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Xuất bản thiệp cá nhân</title><link rel="stylesheet" href="tao-link.css"></head>
-<body><main class="card">
-<h1>Thiệp gửi riêng</h1>
-<p>Nhập tên, xem phong thư rồi xuất bản lên GitHub. Thiệp cưới vẫn dùng website hiện tại.</p>
-<form id="onlineForm">
-<label for="names">Tên người nhận — mỗi người một dòng</label><textarea id="names" rows="6" maxlength="2100" placeholder="Anh Minh và chị Lan" required></textarea>
-<p>Mỗi lần tối đa 25 người. Cả danh sách được đưa lên GitHub trong một commit.</p>
-<div class="actions"><button id="preview" type="button">Xem trước tên đầu tiên</button><button id="publish" type="submit">Xuất bản lên GitHub</button></div>
-</form>
-<p id="status" role="status" aria-live="polite"></p>
-<figure id="previewFigure" hidden><img id="previewImage" width="1200" height="630" style="width:100%;height:auto" alt="Phong thư có tên người nhận"></figure>
-<section id="results" hidden><h2>Link vừa xuất bản</h2><p>Chờ GitHub Pages triển khai hoàn tất rồi mới gửi. Tên người nhận sẽ công khai với người có link.</p><a id="deployment" target="_blank" rel="noopener">Xem tiến trình triển khai</a><button id="csv" type="button">Tải danh sách CSV</button><ul id="list"></ul></section>
-<p>Truy cập bằng tài khoản Vercel được cấp quyền. Sau khi xuất bản online, hãy git pull trước khi sửa/push từ máy.</p>
-</main><script type="module" src="online-invitations.js"></script></body></html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Tạo link thiệp cá nhân</title>
+  <link rel="stylesheet" href="tao-link.css">
+  <script defer src="online-invitations.js?v=live-preview"></script>
+</head>
+<body>
+<main>
+  <h1>Tạo link thiệp cá nhân</h1>
+  <p>Nhập tên khách và chọn buổi tiệc để lấy link gửi ngay.</p>
+  <form id="onlineForm" action="https://thuongiu.com/" method="get">
+    <label for="guest">Tên hiển thị trên thiệp</label>
+    <input id="guest" name="guest" maxlength="80" required placeholder="Anh Hoàng và gia đình">
+    <label for="tiec">Buổi tiệc</label>
+    <select id="tiec" name="tiec">
+      <option value="nha-trai-14">Nhà trai · 18:00 · 14/11/2026</option>
+      <option value="nha-trai-15">Nhà trai · 12:00 · 15/11/2026</option>
+      <option value="nha-gai-15">Nhà gái · 12:00 · 15/11/2026</option>
+    </select>
+    <div class="actions"><button type="submit">Tạo link mời</button></div>
+  </form>
+  <section id="result" hidden>
+    <label for="guestLink">Link gửi cho khách</label>
+    <textarea id="guestLink" rows="2" readonly></textarea>
+    <div class="actions">
+      <button id="copyLink" type="button">Sao chép link</button>
+      <a id="openLink" target="_blank" rel="noopener">Mở thiệp</a>
+    </div>
+  </section>
+  <section class="preview" aria-label="Xem trước thiệp mời">
+    <p>Trân trọng kính mời</p>
+    <strong id="previewGuest">Anh/chị/bạn</strong>
+    <p>tới dự lễ thành hôn<br>chung vui cùng chúng tôi.</p>
+    <p id="previewReception"></p>
+    <p id="previewAddress"></p>
+  </section>
+  <p id="status" role="status"></p>
+</main>
+</body>
+</html>

@@ -420,11 +420,6 @@ const albumLoaded = (async () => {
 })();
 window.weddingAlbumReady = albumLoaded;
 let photoIndex = 0;
-let depthViewer = null, photoSession = 0;
-// Warm local libraries only when Album is near, never during envelope loading.
-document.addEventListener('album-needed', () => {
-  import('./demo6-gallery.js?v=86').then(module => module.warmDemo6()).catch(() => {});
-}, { once: true });
 const photoDialog = $("#photoDialog");
 let photoControlsTimer;
 function revealPhotoControls() {
@@ -450,34 +445,20 @@ document.querySelectorAll("[data-photo]").forEach(button => button.addEventListe
   if (!photos.length) return;
   showPhoto(+button.dataset.photo); photoDialog.showModal();
   revealPhotoControls();
-  photoDialog.classList.add('demo6-viewer', 'demo6-loading');
-  photoDialog.querySelector('.depth-hint').textContent = 'Chạm để hiện nút · Vuốt ngang để chuyển ảnh · Esc để đóng';
-  const session = ++photoSession;
-  try {
-    const { warmDemo6 } = await import('./demo6-gallery.js?v=86');
-    const { createDemo6 } = await warmDemo6();
-    if (session !== photoSession || !photoDialog.open) return;
-    depthViewer = createDemo6({ dialog: photoDialog, photos, initial: photoIndex, onChange: showPhoto });
-  } catch (error) {
-    // The ordinary image viewer stays usable if WebGL or the module is unavailable.
-    photoDialog.classList.add('depth-fallback');
-    photoDialog.classList.remove('demo6-loading');
-    console.warn('Depth viewer unavailable; using the photo viewer.', error);
-  }
+  photoDialog.classList.add('demo6-viewer');
 }));
 photoDialog.addEventListener('close', () => {
   clearTimeout(photoControlsTimer);
   photoDialog.classList.remove('controls-hidden');
-  photoSession++; depthViewer?.dispose(); depthViewer = null; photoDialog.classList.remove('depth-fallback', 'demo6-ready', 'demo6-loading');
 });
 photoDialog.addEventListener('keydown', event => {
   if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
   event.preventDefault();
   const direction = event.key === 'ArrowLeft' ? -1 : 1;
-  if (depthViewer?.alive) depthViewer.go(direction); else showPhoto(photoIndex + direction);
+  showPhoto(photoIndex + direction);
 });
-$("#previousPhoto").addEventListener("click", () => depthViewer?.alive ? depthViewer.go(-1) : showPhoto(photoIndex - 1));
-$("#nextPhoto").addEventListener("click", () => depthViewer?.alive ? depthViewer.go(1) : showPhoto(photoIndex + 1));
+$("#previousPhoto").addEventListener("click", () => showPhoto(photoIndex - 1));
+$("#nextPhoto").addEventListener("click", () => showPhoto(photoIndex + 1));
 document.querySelectorAll("[data-close]").forEach(button => button.addEventListener("click", () => document.getElementById(button.dataset.close).close()));
 const rsvpEndpoint = "https://script.google.com/macros/s/AKfycbwEhrSjdu_WBvdB24Q9ziQUxF0k0tmdR7gD9WuoAQ8MehRa5CNYJTfSi1_FhXF0_ghH/exec";
 $("#rsvpForm").addEventListener("submit", async event => {
