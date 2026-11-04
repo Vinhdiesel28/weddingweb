@@ -1,8 +1,14 @@
 const event = new URLSearchParams(location.search).get('tiec');
-if (event === null || event === 'nha-trai-14' || event === 'nha-trai-15') {
+if (event === null || event === 'nha-trai-14' || event === 'nha-trai-15' || event === 'nha-gai-15') {
   const gift = document.querySelector('#saturdayGift');
   const qr = gift.querySelector('[data-gift-src]');
-  qr.src = qr.dataset.giftSrc;
+  if (event === 'nha-gai-15') {
+    qr.width = 282;
+    qr.height = 315;
+    qr.src = 'assets/wedding-qr-bride.png';
+  } else {
+    qr.src = qr.dataset.giftSrc;
+  }
   gift.hidden = false;
 }
 if (event === 'nha-trai-15' || event === 'nha-gai-15') {
