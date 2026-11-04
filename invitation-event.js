@@ -1,4 +1,10 @@
 const event = new URLSearchParams(location.search).get('tiec');
+if (event === null || event === 'nha-trai-14') {
+  const gift = document.querySelector('#saturdayGift');
+  const qr = gift.querySelector('[data-gift-src]');
+  qr.src = qr.dataset.giftSrc;
+  gift.hidden = false;
+}
 if (event === 'nha-trai-15' || event === 'nha-gai-15') {
   document.querySelector('.hero-details span').textContent = '15 . 11 . 2026';
   const reception = document.querySelector('.inv-reception');

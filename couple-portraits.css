@@ -28,3 +28,7 @@
   .couple-motion [data-couple-reveal] { opacity:1; transform:none; transition:none; }
   .couple-motion .couple-portrait[data-couple-reveal] { opacity:1; transform:none; }
 }
+.couple-portrait img[data-src$="bride-portrait-new.webp"] {
+  transform: scale(1.26);
+  transform-origin: 50% 40%;
+}

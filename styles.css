@@ -145,7 +145,7 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
 .slide-scroll.welcome-cover { position:relative; width:100%; height:calc(var(--layout-vh, 1svh) * 100); min-height:calc(var(--layout-vh, 1svh) * 100); padding:0; overflow:hidden; color:#fffaf0; isolation:isolate; }
 /* Keep the couple's midpoint (43.5% of the source) at the screen center.
    The crop stays fixed; scrolling never changes the image scale. */
-.hero-background { position:absolute; top:0; left:50%; width:max(115%,calc(var(--layout-vh, 1svh) * 150)); height:100%; max-width:none; transform:translateX(-43.5%); object-fit:cover; object-position:center; z-index:-2; pointer-events:none; opacity:0; transition:opacity .8s ease; }
+.hero-background { position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; object-position:center; z-index:-2; pointer-events:none; opacity:0; transition:opacity .8s ease; }
 .hero-background.is-loaded { opacity:1; }
 .hero-monogram { position:absolute; top:7%; left:50%; transform:translateX(-50%); width:76px; height:96px; border:1px solid #f5efdb; border-radius:50%; background:#f4f0dfed; display:flex; align-items:center; justify-content:center; color:#667048; box-shadow:0 0 0 3px #f4f0df55; font:35px var(--script); }
 .hero-monogram::before { content:""; position:absolute; inset:-7px; border:3px dotted #f6f0dc; border-radius:50%; }
@@ -217,9 +217,9 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
 .venue-times b { font-weight:500; color:var(--rose); padding-right:15px; }
 
 /* A naturally soft photograph, shaded without a costly animated blur layer. */
-#invitation { background:linear-gradient(180deg,rgba(13,25,34,.2),rgba(13,25,34,.15) 48%,rgba(13,25,34,.3)),url("assets/webp/invitation-wide.webp") center/cover no-repeat; background-color:#4a6070; color:#f5edda; }
+#invitation { background:linear-gradient(180deg,rgba(13,25,34,.2),rgba(13,25,34,.15) 48%,rgba(13,25,34,.3)),url("assets/webp/wedding-anh2.webp") center/cover no-repeat; background-color:#4a6070; color:#f5edda; }
 @media (orientation:portrait) {
-  #invitation { background-image:linear-gradient(180deg,rgba(13,25,34,.2),rgba(13,25,34,.15) 48%,rgba(13,25,34,.3)),url("assets/webp/invitation-portrait.webp"); background-position:center,center center; }
+  #invitation { background-image:linear-gradient(180deg,rgba(13,25,34,.2),rgba(13,25,34,.15) 48%,rgba(13,25,34,.3)),url("assets/webp/wedding-anh2.webp"); background-position:center,center center; }
 }
 .slide-scroll.invitation-full { width:100%; height:100%; padding:18px; }
 .formal-invitation { position:relative; min-height:100%; padding:42px clamp(28px,6vw,100px); display:flex; flex-direction:column; justify-content:space-evenly; gap:20px; text-align:center; background:transparent; text-shadow:0 1px 5px #07141b66; }
@@ -431,6 +431,15 @@ body:not(.is-ready) .slide.is-active :where(.formal-invitation > *, .venue-conte
 .thanks-qr p { margin:8px 0 0; font:12px/1.7 var(--sans); }
 .thanks-qr small { display:block; font-size:9px; opacity:.8; margin-top:5px; }
 .thanks-home { grid-column:1/-1; justify-self:center; color:#fff1d4; border-color:#fff1d466; }
+.wedding-gift-box { display:block; margin:6px auto 0; border-radius:12px; transform-origin:50% 85%; }
+#saturdayGift details:not([open]) .wedding-gift-box { animation:gift-sway 3s ease-in-out infinite; }
+@keyframes gift-sway {
+  0%, 100% { transform:rotate(-4deg); }
+  50% { transform:rotate(4deg); }
+}
+@media (prefers-reduced-motion:reduce) {
+  #saturdayGift details:not([open]) .wedding-gift-box { animation:none; }
+}
 @media (max-width:720px) {
   .slide-scroll.thanks-finale { width:100%; grid-template-columns:1fr; grid-template-rows:auto auto auto; align-content:start; gap:24px; padding:30px 24px; text-align:center; }
   .thanks-letter h2 { font-size:49px; margin:14px 0 20px; }
@@ -944,5 +953,37 @@ body.is-ready #invitation.is-active .formal-invitation .inv-couple .inv-amp {
   body.is-ready #invitation.is-active .formal-invitation .inv-top-copy,
   body.is-ready #invitation.is-active .formal-invitation .inv-couple .inv-amp {
     animation:none !important; opacity:1; clip-path:none; transform:none; filter:none;
+  }
+}
+
+#invitation { background-position:center,42% 65%; }
+
+@media (min-width:721px) {
+  #invitation .inv-couple {
+    display:flex;
+    flex-direction:row;
+    align-items:baseline;
+    justify-content:center;
+    gap:clamp(14px,2.5vw,44px);
+    max-width:none;
+  }
+  #invitation .inv-couple > div:first-child p,
+  #invitation .inv-couple > div:last-child p {
+    font-size:clamp(42px,7vw,118px) !important;
+    white-space:nowrap;
+  }
+  #invitation .inv-couple .inv-amp {
+    width:auto;
+    margin:0;
+  }
+}
+
+@media (max-width:720px) and (orientation:portrait) {
+  #invitation {
+    background-color:#628398;
+    background-image:linear-gradient(to bottom,#628398,transparent 40%),url("assets/webp/wedding-anh2.webp");
+    background-size:165% 110vw,165% auto;
+    background-position:42% bottom;
+    background-repeat:no-repeat;
   }
 }
