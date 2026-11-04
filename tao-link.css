@@ -24,7 +24,7 @@ a:hover { text-decoration-thickness:2px; }
 :focus-visible { outline:3px solid var(--color-guest-focus); outline-offset:3px; }
 .preview { margin-block:var(--space-guest-xl); padding-block:var(--space-guest-lg); border-block:1px solid var(--color-guest-rule); text-align:center; font-family:var(--font-guest-display); }
 .preview p { margin:0; }
-.preview strong { display:block; margin-block:var(--space-guest-md); text-transform:uppercase; font-size:22px; overflow-wrap:anywhere; }
+.preview strong { display:block; margin-block:var(--space-guest-md); font-size:22px; overflow-wrap:anywhere; }
 .actions { display:flex; flex-wrap:wrap; gap:var(--space-guest-md); margin-top:var(--space-guest-md); }
 .actions a { background:transparent; color:var(--color-guest-ink); }
 textarea { resize:vertical; overflow-wrap:anywhere; }

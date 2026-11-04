@@ -48,7 +48,7 @@
 #venue .inv-divider::before,#venue .inv-divider::after { background:var(--venue-card-rule); width:44px; }
 #venue .inv-welcome { font-size:19px; line-height:1.65; }
 #venue .inv-welcome > span { display:block; white-space:nowrap; }
-#venue .inv-welcome > .inv-recipient { margin:8px 0; font-family:var(--serif); font-size:1.15em; font-weight:600; text-transform:uppercase; letter-spacing:.04em; white-space:normal; overflow-wrap:anywhere; }
+#venue .inv-welcome > .inv-recipient { margin:8px 0; font-family:var(--serif); font-size:1.15em; font-weight:600; text-transform:none; letter-spacing:.04em; white-space:normal; overflow-wrap:anywhere; }
 #venue .inv-reception { border-top:0; padding:12px 0 0; }
 #venue .inv-kicker { color:var(--venue-card-gold); font-size:11px; letter-spacing:.14em; margin:0 0 12px; }
 #venue .inv-time { display:flex; flex-direction:column; gap:4px; }
