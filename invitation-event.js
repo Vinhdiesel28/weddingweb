@@ -1,5 +1,5 @@
 const event = new URLSearchParams(location.search).get('tiec');
-if (event === null || event === 'nha-trai-14') {
+if (event === null || event === 'nha-trai-14' || event === 'nha-trai-15') {
   const gift = document.querySelector('#saturdayGift');
   const qr = gift.querySelector('[data-gift-src]');
   qr.src = qr.dataset.giftSrc;
