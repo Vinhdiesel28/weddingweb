@@ -958,6 +958,13 @@ body.is-ready #invitation.is-active .formal-invitation .inv-couple .inv-amp {
 
 #invitation { background-position:center,42% 65%; }
 
+@media (min-width:721px) and (min-aspect-ratio:3/2) {
+  #invitation {
+    background-size:100% 100%,114% auto;
+    background-position:center,left 65%;
+  }
+}
+
 @media (min-width:721px) {
   #invitation .inv-couple {
     display:flex;
@@ -981,9 +988,9 @@ body.is-ready #invitation.is-active .formal-invitation .inv-couple .inv-amp {
 @media (max-width:720px) and (orientation:portrait) {
   #invitation {
     background-color:#628398;
-    background-image:linear-gradient(to bottom,#628398,transparent 40%),url("assets/webp/wedding-anh2.webp");
-    background-size:165% 110vw,165% auto;
-    background-position:42% bottom;
+    background-image:linear-gradient(to top,transparent 72vw,#628398 105vw),url("assets/webp/wedding-anh2.webp");
+    background-size:100% 100%,165% auto;
+    background-position:center,42% bottom;
     background-repeat:no-repeat;
   }
 }
